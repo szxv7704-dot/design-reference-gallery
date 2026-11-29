@@ -16,7 +16,7 @@
 | `kit/` | 스타일 파일: 공용 부품(`parts.css`) · 스타일 CSS(`{ID}.css`) · 디자인 규칙(`{ID}.design.md`) · 10장 예시(`{ID}-set.html`) · 구성 모음(`{ID}-var.html`) · 다른 주제 시험(`{ID}-set2.html`) · AI 적용 안내(`{ID}.md`) · 배포 CSS(`v1/`) |
 | `covers/` | 표지에서 넓힌 10장 덱 27벌(`scripts/covers.py`): `{번호}.html` · `{번호}.css` · 썸네일 |
 | `src/flows/` | 예시 발표의 원본(스타일 공용): `var.html`(구성 모음 — 역할마다 배치가 다른 구성 셋. 10장 예시는 여기서 스타일마다 다른 조합을 골라 만든다, `data/variants.json`) · `set2.html`(다른 주제) · `plan.html` · `share.html` |
-| `refs.html` · `deck.html` · `catalog/` · `light/` · `data/covers.json` | 참고 장표 모음(기존 장표 117개 · 아이콘) · 표지별 미리보기 · 참고 목록 · 가벼운 코드. `scripts/site.py` · `scripts/light.py`가 만든다 |
+| `refs.html` · `deck.html` · `catalog/` · `light/` · `data/covers.json` | 참고 장표 모음(기존 장표 118개 · 아이콘) · 표지별 미리보기 · 참고 목록 · 가벼운 코드. `scripts/site.py` · `scripts/light.py`가 만든다 |
 | `refs/NN.html` · `thumbs/NN.jpg` · `data/rounds.json` | 참고 장표 원본 · 썸네일 · 목록 |
 | `docs/worklog.md` | 작업 기록: 스타일 현황 · 한 검증 · 다음 시작점 |
 

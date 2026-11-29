@@ -142,3 +142,13 @@
 - 글꼴: 원본 포스터의 굵은 고딕 제목(사진에서 오린 조각) + IBM Plex Mono(뷰파인더)
 - 코드: https://szxv7704-dot.github.io/design-reference-gallery/light/109.html · 원본: https://szxv7704-dot.github.io/design-reference-gallery/refs/109.html
 
+### #122 분필로 쓰는 칠판
+- 쓰임: 발표 틀 · 인터랙션
+- 분위기: 정해지지 않음
+- 가져갈 장치: 빈 칠판에서 시작해 한 번 누르면 글자가 획순대로 써진다: 글꼴을 드러내지 말고 획 경로를 따라 분필 자국을 찍어야 ‘쓰는’ 느낌이 난다 / 분필 질감은 칠판이 아니라 글씨에만, 가로로 끊긴 결이 핵심
+- 설명: 나무 틀만 있는 빈 칠판에서 시작한다. 누르면 머리말 · 날짜가 왼쪽부터 써지고, 글자 칸 두 개가 분필 선으로 그어진 뒤 ‘한’(6획) · ‘글’(5획)이 획순대로 한 획씩 나타난다. 획은 중심선 경로를 따라 분필 자국을 찍어 그리며, 칠판 결을 따라 가로로 끊긴 틈 · 부서진 가장자리 · 누르는 힘 차이가 있다. 본문 네 장도 같은 분필 질감을 글자에 입혔고, 칠판 바탕은 깨끗하다.
+- 겉모습: 진한 초록 칠판(가장자리만 약간 어둡게) + 나무 틀 · 분필 받침 + 캔버스 분필 붓(잡음으로 만든 가로 결 · 패인 자국 · 거친 가장자리) + 같은 질감을 background-clip:text로 입힌 분필 글씨(흰 · 노랑 · 흐림), 글자 연습 칸(점선 십자), 아래 두 줄 자막…
+- 색: #1F2E26 #F1EFE4 #E9D58E #AEBBAE #6E4A2D
+- 글꼴: Nanum Pen Script(분필 글씨) + Gowun Batang(설명 · 자막) + EB Garamond Italic(영문 줄) / 표지의 ‘한’ ‘글’은 획 경로
+- 코드: https://szxv7704-dot.github.io/design-reference-gallery/light/122.html · 원본: https://szxv7704-dot.github.io/design-reference-gallery/refs/122.html
+

@@ -1,0 +1,610 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>레퍼런스 #122 분필로 쓰는 칠판</title>
+<style>
+/*@@FONTS@@*/
+/* 페이지 틀: 장표가 맨 위 주인공, 아래로 설명 칸이 차례로. 왼쪽 정렬 한 줄 기준 */
+:root{
+  --pg-bg:#EEF1F5; --pg-panel:#FFFFFF; --pg-ink:#17213A; --pg-sub:#596379; --pg-line:#D3D9E2;
+  --pg-accent:#2D4D85; --pg-code-bg:#141B2B; --pg-code-ink:#DCE3EF;
+  --pg-l1:#1B2E57; --pg-l2:#2D4D85; --pg-l3:#5474AB;
+  --pg-font:"IBM Plex Sans KR","Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --pg-head:"Gothic A1","Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --pg-mono:"IBM Plex Mono","SFMono-Regular",Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --pg-bg:#111827; --pg-panel:#1A2336; --pg-ink:#E6EBF3; --pg-sub:#A4AEC2; --pg-line:#2E3A52;
+  --pg-accent:#9DB6E6; --pg-code-bg:#0B111D; --pg-code-ink:#DCE3EF;
+  --pg-l1:#C9D6F0; --pg-l2:#9DB6E6; --pg-l3:#7C98CC; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --pg-bg:#111827; --pg-panel:#1A2336; --pg-ink:#E6EBF3; --pg-sub:#A4AEC2; --pg-line:#2E3A52;
+  --pg-accent:#9DB6E6; --pg-code-bg:#0B111D; --pg-code-ink:#DCE3EF;
+  --pg-l1:#C9D6F0; --pg-l2:#9DB6E6; --pg-l3:#7C98CC; color-scheme:dark}
+body{background:var(--pg-bg);color:var(--pg-ink);font-family:var(--pg-font);font-size:15px;line-height:1.65}
+.pg{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 64px;display:grid;gap:40px}
+.pg > *{min-width:0}
+.pg-top{display:grid;gap:6px}
+.pg-kicker{font-family:var(--pg-mono);font-size:12px;letter-spacing:.14em;color:var(--pg-sub)}
+.pg h1{font-family:var(--pg-head);font-weight:800;font-size:clamp(24px,3.4vw,34px);line-height:1.25;margin:0;text-wrap:balance}
+.pg-lead{margin:0;color:var(--pg-sub);max-width:68ch}
+.pg h2{font-family:var(--pg-head);font-weight:800;font-size:20px;margin:0 0 14px;display:flex;gap:10px;align-items:baseline}
+.pg h2 small{font-family:var(--pg-mono);font-size:12px;font-weight:500;color:var(--pg-sub);letter-spacing:.08em}
+.pg h3{font-size:15px;margin:18px 0 6px;font-weight:700}
+.pg p{margin:0 0 10px;max-width:72ch}
+.pg a{color:var(--pg-accent)}
+.stage{display:grid;gap:12px}
+.stage-frame{border:1px solid var(--pg-line);background:var(--pg-panel);padding:10px;border-radius:6px;overflow-x:auto}
+.stage-hint{display:none;font-size:12px;color:var(--pg-sub);margin:0}
+.pick{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pick span{font-size:13px;color:var(--pg-sub);margin-right:4px}
+.btn{font:inherit;font-size:13px;padding:6px 12px;border:1px solid var(--pg-line);background:var(--pg-panel);color:var(--pg-ink);border-radius:4px;cursor:pointer}
+.btn[aria-pressed="true"]{border-color:var(--pg-accent);box-shadow:inset 0 0 0 1px var(--pg-accent);font-weight:700}
+.btn:focus-visible{outline:2px solid var(--pg-accent);outline-offset:2px}
+.pick .btn-replay{margin-left:auto}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.two > *{min-width:0}
+.panel{background:var(--pg-panel);border:1px solid var(--pg-line);border-radius:6px;padding:20px}
+.raw{font-size:15px;line-height:2.1}
+.raw mark{background:none;color:inherit;padding-bottom:1px}
+.raw mark::after{content:attr(data-n);font-family:var(--pg-mono);font-size:11px;font-weight:600;vertical-align:super;margin-left:2px}
+.raw .o{border-bottom:2px dotted var(--pg-l3)}.raw .o::after{color:var(--pg-l3)}
+.raw .g{border-bottom:2px solid var(--pg-l3)}.raw .g::after{color:var(--pg-l3)}
+.raw .f{border-bottom:2px dashed var(--pg-l2)}.raw .f::after{color:var(--pg-l2)}
+.raw .k{border-bottom:4px double var(--pg-l1)}.raw .k::after{color:var(--pg-l1)}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--pg-sub);margin:10px 0 0}
+.key i{font-style:normal;display:inline-block;width:26px;height:9px;vertical-align:1px;margin-right:6px}
+.key .ko{border-bottom:2px dotted var(--pg-l3)}.key .kg{border-bottom:2px solid var(--pg-l3)}.key .kf{border-bottom:2px dashed var(--pg-l2)}.key .kk{border-bottom:4px double var(--pg-l1)}
+.grp{display:grid;gap:12px;margin:0;padding:0;list-style:none}
+.grp li{display:grid;grid-template-columns:62px 1fr;gap:10px;align-items:start}
+.grp .n{font-family:var(--pg-mono);font-weight:600;font-size:12px;height:26px;padding:0 4px;display:grid;place-items:center;border-radius:4px;border:1.5px solid var(--pg-l3);color:var(--pg-l2)}
+.grp .n1{background:var(--pg-l1);border-color:var(--pg-l1);color:var(--pg-panel)}
+.grp .n2{border-color:var(--pg-l2);border-width:2px}
+.grp b{display:block}
+.grp em{font-style:normal;color:var(--pg-sub);font-size:14px}
+.grp-h{font-family:var(--pg-mono);font-size:12px;letter-spacing:.1em;color:var(--pg-sub);margin:0 0 8px}
+.rels{margin:16px 0 0;padding:14px 0 0;border-top:1px solid var(--pg-line);display:grid;gap:6px;font-size:14px}
+.rels div{display:grid;grid-template-columns:120px 1fr;gap:10px}
+.rels .k{font-family:var(--pg-mono);font-size:12px;color:var(--pg-sub);padding-top:2px}
+.code{background:var(--pg-code-bg);color:var(--pg-code-ink);font-family:var(--pg-mono);font-size:12.5px;line-height:1.55;max-height:520px;overflow:auto;padding:18px;border-radius:6px;margin:0;white-space:pre}
+.code-bar{display:flex;gap:10px;align-items:center;margin-bottom:8px}
+.code-bar .msg{font-size:13px;color:var(--pg-sub)}
+.pg code{font-family:var(--pg-mono);font-size:.9em}
+ol.steps,ul.plain{margin:0;padding-left:20px;display:grid;gap:4px;max-width:78ch}
+.tbl-wrap{overflow-x:auto}
+table.spec{border-collapse:collapse;width:100%;font-size:13px;min-width:640px}
+.spec th,.spec td{border-bottom:1px solid var(--pg-line);padding:7px 8px;text-align:left;vertical-align:middle}
+.spec th{font-weight:700;color:var(--pg-sub);font-size:12px}
+.spec td code{font-family:var(--pg-mono);font-size:12px}
+.sw{display:inline-block;width:12px;height:12px;border-radius:2px;border:1px solid var(--pg-line);vertical-align:-1px;margin-right:6px}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:16px}
+.meta div{border-top:1px solid var(--pg-line);padding-top:8px;font-size:14px}
+.meta b{display:block;font-size:12px;color:var(--pg-sub);font-weight:600}
+@media (max-width:760px){
+  .two{grid-template-columns:1fr}.pick .btn-replay{margin-left:0}.rels div{grid-template-columns:1fr;gap:0}
+  .stage-frame [data-slide]{min-width:880px}.stage-hint{display:block}
+}
+
+.cover-note{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.cover-note > div{background:var(--pg-panel);border:1px solid var(--pg-line);border-radius:6px;padding:16px 18px}
+.cover-note b{display:block;font-family:var(--pg-head);font-size:15px;margin-bottom:6px}
+.cover-note p{margin:0;font-size:14px;color:var(--pg-sub)}
+table.keys{border-collapse:collapse;font-size:14px;margin-top:6px}
+.keys td{border-bottom:1px solid var(--pg-line);padding:7px 14px 7px 0}
+.keys kbd{font-family:var(--pg-mono);font-size:12px;border:1px solid var(--pg-line);border-bottom-width:2px;border-radius:4px;padding:1px 6px;background:var(--pg-panel)}
+@media (max-width:760px){.cover-note{grid-template-columns:1fr}.stage-frame .ps122{min-width:880px}}
+</style>
+<style id="ps122-css">
+/* 발표 틀 '분필로 쓰는 칠판' — 접두어 ps122 / 빈 칠판을 누르면 분필로 한 획씩 써지는 표지 + 칠판 본문 4장 */
+.ps122{
+  --c-chalk:#ECEADF; --c-dim:#AEBBAE; --c-faint:rgba(236,234,223,.42); --c-yellow:#E9D58E;
+  --f-pen:"Nanum Pen Script","Gowun Batang","Brush Script MT",cursive;
+  --f-print:"Gowun Batang",Georgia,serif;
+  --f-en:"EB Garamond Italic","EB Garamond",Georgia,serif;
+  position:relative;width:100%;max-width:100%;aspect-ratio:16/9;overflow:hidden;background:#0E1411;
+  cursor:pointer;user-select:none;-webkit-user-select:none;
+  font-family:var(--f-pen);color:var(--c-chalk);word-break:keep-all;line-height:1.2
+}
+.ps122:fullscreen{aspect-ratio:auto;width:100vw;height:100vh}
+.ps122 *{box-sizing:border-box}
+.ps122 p{margin:0;max-width:none}
+/* 1920×1080 무대를 틀 크기에 맞춰 줄인다(스크립트가 scale 을 넣음) */
+.ps122-stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0}
+.ps122-slide{position:absolute;inset:0;overflow:hidden;display:none;padding:120px 180px 250px 160px;
+  background:radial-gradient(ellipse at 50% 45%,#22332A 0%,#1F2E26 55%,#1A2721 100%)}
+.ps122-slide.on{display:block}
+
+/* 칠판 틀 · 분필 받침 */
+.ps122 .rail-top{position:absolute;left:0;top:0;width:1920px;height:22px;background:linear-gradient(180deg,#7C5636,#4E3420)}
+.ps122 .rail-right{position:absolute;right:0;top:0;width:30px;height:1080px;background:linear-gradient(90deg,#4E3420,#7C5636 60%,#5A3C25)}
+.ps122 .ledge{position:absolute;left:0;bottom:0;width:1920px;height:58px;background:linear-gradient(180deg,#93694A 0px,#6E4A2D 8px,#48301D 58px)}
+.ps122 .stick{position:absolute;bottom:58px;height:15px;border-radius:6px;background:#E7E4D6}
+.ps122 .stick.s1{left:360px;width:78px}.ps122 .stick.s2{left:470px;width:44px;background:#E9D58E}.ps122 .stick.s3{left:1460px;width:60px}
+
+/* 분필 글씨: 스크립트가 만든 분필 질감(가로로 끊긴 결 · 패인 자국 · 누르는 힘 차이)을 글자 모양으로 잘라 입힌다.
+   질감이 준비되기 전에는 그냥 분필색 글자로 보인다. */
+.ps122.tex .ct{color:transparent;background-image:var(--tex-w);background-size:256px 256px;-webkit-background-clip:text;background-clip:text;
+  filter:drop-shadow(0 0 .6px rgba(241,239,228,.55)) drop-shadow(0 0 7px rgba(241,239,228,.13))}
+.ps122.tex .ct.y{background-image:var(--tex-y);filter:drop-shadow(0 0 .6px rgba(233,213,142,.5)) drop-shadow(0 0 7px rgba(233,213,142,.12))}
+.ps122.tex .ct.dim{background-image:var(--tex-d);filter:drop-shadow(0 0 .6px rgba(174,187,174,.45))}
+.ps122.tex .ct .y{color:transparent;background-image:var(--tex-y);background-size:256px 256px;-webkit-background-clip:text;background-clip:text}
+.ps122.tex .chalk-fill{background:var(--tex-w);background-size:256px 256px}
+.ps122.tex .chalk-fill.y{background:var(--tex-y);background-size:256px 256px}
+
+/* 머리말 · 날짜 · 자막 */
+.ps122 .label{position:absolute;left:160px;top:76px;width:900px}
+.ps122 .label .ko{font-size:64px;line-height:1;color:var(--c-chalk)}
+.ps122 .label .en{font-family:var(--f-en);font-style:italic;font-synthesis:none;font-size:28px;line-height:1.2;margin:6px 0 0 4px;color:var(--c-dim)}
+.ps122 .date{position:absolute;right:110px;top:70px;width:420px;text-align:right;font-size:40px;line-height:1;color:var(--c-dim)}
+.ps122 .subtitle{position:absolute;left:260px;bottom:112px;width:1400px;text-align:center}
+.ps122 .subtitle .ko{font-family:var(--f-print);font-size:32px;line-height:1.3;color:var(--c-chalk)}
+.ps122 .subtitle .en{font-family:var(--f-en);font-style:italic;font-synthesis:none;font-size:24px;line-height:1.3;margin-top:4px;color:var(--c-dim)}
+
+/* 글자 연습 칸 */
+.ps122 .cell{position:relative;border:3px solid var(--c-faint);display:flex;align-items:center;justify-content:center}
+.ps122 .cell .h{position:absolute;left:0;top:50%;width:100%;border-top:2px dashed rgba(236,234,223,.16)}
+.ps122 .cell .v{position:absolute;top:0;left:50%;height:100%;border-left:2px dashed rgba(236,234,223,.16)}
+.ps122 .glyph{line-height:1;color:var(--c-chalk)}
+.ps122 .dot{width:46px;height:46px;border-radius:50%;background:var(--c-chalk)}
+
+/* 본문 장이 열릴 때 */
+@keyframes ps122-write{from{opacity:0;filter:blur(8px);transform:scale(.96)}}
+@keyframes ps122-fade{from{opacity:0}}
+.ps122-slide.on .w{animation:ps122-write .5s ease-out both}
+.ps122-slide.on .f{animation:ps122-fade .6s ease-out both}
+.ps122 .d1{animation-delay:.1s!important}.ps122 .d2{animation-delay:.22s!important}.ps122 .d3{animation-delay:.34s!important}
+.ps122 .d4{animation-delay:.46s!important}.ps122 .d5{animation-delay:.58s!important}.ps122 .d6{animation-delay:.7s!important}
+
+/* 표지: 빈 칠판 → 누르면 머리말이 왼쪽부터 써지고, 칸 → '한' → '글' 이 한 획씩 */
+.ps122 .chalk-canvas{position:absolute;left:520px;top:280px;width:860px;height:380px;
+  filter:drop-shadow(0 0 1px rgba(241,239,228,.5)) drop-shadow(0 0 9px rgba(241,239,228,.14))}
+.ps122 .guides{position:absolute;left:540px;top:300px;width:820px;height:340px;opacity:0;transition:opacity .5s}
+.ps122 .guides.on{opacity:1}
+.ps122 .guides div{position:absolute}
+.ps122 .guides .h{top:170px;width:340px;border-top:2px dashed rgba(236,234,223,.15)}
+.ps122 .guides .v{left:170px;height:340px;border-left:2px dashed rgba(236,234,223,.15)}
+.ps122 .guides .b2{left:480px}.ps122 .guides .v.b2{left:650px}
+.ps122 .cover .label .ko,.ps122 .cover .label .en,.ps122 .cover .date{clip-path:inset(-20% 100% -20% 0)}
+.ps122 .cover.writing .label .ko{animation:ps122-wipe .9s linear .05s forwards}
+.ps122 .cover.writing .label .en{animation:ps122-wipe .8s linear .75s forwards}
+.ps122 .cover.writing .date{animation:ps122-wipe .7s linear .4s forwards}
+@keyframes ps122-wipe{to{clip-path:inset(-20% -2% -20% 0)}}
+.ps122 .cover .subtitle{opacity:0;transition:opacity .8s}
+.ps122 .cover .subtitle.on{opacity:1}
+.ps122 .cover.done .label .ko,.ps122 .cover.done .label .en,.ps122 .cover.done .date{animation:none;clip-path:none}
+
+/* 목차 */
+.ps122 .toc-list{display:flex;flex-direction:column;margin-top:110px;width:1300px}
+.ps122 .toc-row{display:flex;align-items:center;gap:44px;padding:26px 0;border-bottom:2px dashed rgba(236,234,223,.22)}
+.ps122 .toc-num{width:96px;height:96px;border:3px solid rgba(233,213,142,.8);border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none}
+.ps122 .toc-num .n{font-size:64px;line-height:1;color:var(--c-yellow)}
+.ps122 .toc-text{display:flex;flex-direction:column}
+.ps122 .toc-text .t{font-size:84px;line-height:1}
+.ps122 .toc-text .s{font-family:var(--f-print);font-size:28px;line-height:1.3;margin-top:10px;color:var(--c-dim)}
+
+/* 본문 */
+.ps122 .row5{display:flex;gap:46px;margin-top:180px}
+.ps122 .unit{display:flex;flex-direction:column;align-items:center;width:270px}
+.ps122 .unit .cell{width:230px;height:230px}
+.ps122 .unit .glyph{font-size:330px;line-height:.68}
+.ps122 .cap-name{font-size:46px;line-height:1;margin-top:20px;color:var(--c-yellow)}
+.ps122 .cap-desc{font-family:var(--f-print);font-size:25px;line-height:1.35;margin-top:10px;text-align:center;color:var(--c-dim)}
+.ps122 .plus{display:flex;align-items:center;gap:40px;margin-top:48px;padding-top:26px;border-top:2px dashed rgba(236,234,223,.22);width:1560px}
+.ps122 .plus .lead{font-size:48px;line-height:1;white-space:nowrap;color:var(--c-yellow)}
+.ps122 .plus .seq{font-size:88px;line-height:1.1;white-space:nowrap;letter-spacing:4px}
+.ps122 .vowel-wrap{display:flex;gap:70px;margin-top:230px;align-items:flex-start}
+.ps122 .row3{display:flex;gap:20px}
+.ps122 .combine{display:flex;flex-direction:column;gap:34px;padding-left:60px;border-left:2px dashed rgba(236,234,223,.25)}
+.ps122 .combine .lead{font-size:50px;line-height:1;color:var(--c-yellow)}
+.ps122 .eq{display:flex;align-items:center;gap:26px}
+.ps122 .eq .mini{width:130px;height:130px}
+.ps122 .eq .mini .glyph{font-size:190px;line-height:.68}
+.ps122 .eq .mini .dot{width:32px;height:32px}
+.ps122 .eq .op{font-size:76px;line-height:1;color:var(--c-dim)}
+.ps122 .eq .res{border-color:rgba(233,213,142,.8)}
+
+/* 마무리 */
+.ps122 .close-body{display:flex;flex-direction:column;justify-content:center;height:100%;padding-top:40px}
+.ps122 .quote{font-size:92px;line-height:1.15}
+.ps122 .attrib{font-family:var(--f-print);font-size:30px;line-height:1.3;margin:34px 0 0 6px;color:var(--c-dim)}
+.ps122 .thanks{position:absolute;right:190px;bottom:210px;width:520px;text-align:right}
+.ps122 .thanks .t{font-size:96px;line-height:1}
+.ps122 .thanks .u{height:5px;background:var(--c-yellow);margin:10px 0 0 140px;opacity:.85;border-radius:3px}
+
+.ps122-pager{position:absolute;right:44px;bottom:20px;font:22px/1 var(--f-print);color:rgba(236,234,223,.5);letter-spacing:1px}
+@media (prefers-reduced-motion:reduce){
+  .ps122 .w,.ps122 .f,.ps122 .cover.writing .label .ko,.ps122 .cover.writing .label .en,.ps122 .cover.writing .date{animation:none!important}
+  .ps122 .guides,.ps122 .cover .subtitle{transition:none}
+}
+</style>
+</head><body>
+<main class="pg">
+  <header class="pg-top">
+    <div class="pg-kicker">REFERENCE 122 · 발표 틀 · 칠판 · 인터랙션 · 가상 예시</div>
+    <h1>분필로 쓰는 칠판</h1>
+    <p class="pg-lead">빈 칠판에서 시작해 누르면 제목이 써지고, 글자 칸이 그어진 뒤 ‘한’ ‘글’이 분필로 한 획씩 쓰입니다. 본문 네 장(목차 · 자음 · 모음 · 마무리)도 같은 칠판에 분필 글씨로 이어집니다. 칠판 바탕은 깨끗하게 두고, 질감은 분필 글씨에만 넣었습니다.</p>
+  </header>
+  <section class="stage" aria-label="장표">
+    <p class="stage-hint">좁은 화면에서는 장표를 옆으로 밀어 보세요.</p>
+    <div class="stage-frame"><div class="ps122" id="ps122" data-slide role="application" aria-label="한글 이야기 칠판 발표: 표지(분필로 한 획씩), 목차, 자음, 모음, 마무리">
+<div class="ps122-stage">
+<section class="ps122-slide cover" aria-label="표지: 한글 이야기">
+<div class="rail-top"></div><div class="rail-right"></div><div class="ledge"></div>
+<div class="stick s1"></div><div class="stick s2"></div><div class="stick s3"></div>
+<div class="label"><p class="ko ct">한글 이야기</p><p class="en ct dim">The Story of Hangul</p></div>
+<p class="date ct dim">11월 29일 일요일</p>
+<div class="guides" aria-hidden="true"><div class="h"></div><div class="v"></div><div class="h b2"></div><div class="v b2"></div></div>
+<canvas class="chalk-canvas" width="1720" height="760" role="img" aria-label="분필로 쓴 ‘한’ ‘글’"></canvas>
+<div class="subtitle"><p class="ko">세종이 만든 스물여덟 글자, 그 모양에는 저마다 이유가 있다.</p><p class="en">Every letter of Hangul was shaped for a reason.</p></div>
+</section>
+<section class="ps122-slide" aria-label="목차">
+<div class="rail-top"></div><div class="rail-right"></div><div class="ledge"></div>
+<div class="stick s1"></div><div class="stick s3"></div>
+<div class="label f"><p class="ko ct">오늘 배울 것</p><p class="en ct dim">Contents</p></div>
+<p class="date ct dim f d1">11월 29일 일요일</p>
+<div class="toc-list">
+<div class="toc-row w d1"><div class="toc-num"><p class="n ct y">1</p></div><div class="toc-text"><p class="t ct">자음 — 소리 내는 모양을 본뜨다</p><p class="s">ㄱ · ㄴ · ㅁ · ㅅ · ㅇ, 다섯 기본자와 획 더하기</p></div></div>
+<div class="toc-row w d3"><div class="toc-num"><p class="n ct y">2</p></div><div class="toc-text"><p class="t ct">모음 — 하늘, 땅, 사람을 담다</p><p class="s">세 기본자를 합쳐 만드는 모음</p></div></div>
+<div class="toc-row w d5"><div class="toc-num"><p class="n ct y">3</p></div><div class="toc-text"><p class="t ct">마무리 — 누구나 쉽게 쓰도록</p><p class="s">『훈민정음』 서문에 담긴 뜻</p></div></div>
+</div>
+<div class="subtitle f d6"><p class="ko">글자 하나하나를 칠판에 직접 써 보며 따라가 봅시다.</p><p class="en">Let’s write each letter on the board, stroke by stroke.</p></div>
+</section>
+<section class="ps122-slide" aria-label="본문 1: 자음">
+<div class="rail-top"></div><div class="rail-right"></div><div class="ledge"></div>
+<div class="stick s2"></div><div class="stick s3"></div>
+<div class="label f"><p class="ko ct">하나. 자음</p><p class="en ct dim">Consonants — drawn from the shape of speech</p></div>
+<p class="date ct dim f d1">11월 29일 일요일</p>
+<div class="row5">
+<div class="unit"><div class="cell"><div class="h"></div><div class="v"></div><p class="glyph ct w d1">ㄱ</p></div><p class="cap-name ct y f d2">어금닛소리</p><p class="cap-desc f d2">혀뿌리가 목구멍을 막는 모양</p></div>
+<div class="unit"><div class="cell"><div class="h"></div><div class="v"></div><p class="glyph ct w d2">ㄴ</p></div><p class="cap-name ct y f d3">혓소리</p><p class="cap-desc f d3">혀끝이 윗잇몸에 닿는 모양</p></div>
+<div class="unit"><div class="cell"><div class="h"></div><div class="v"></div><p class="glyph ct w d3">ㅁ</p></div><p class="cap-name ct y f d4">입술소리</p><p class="cap-desc f d4">입의 모양</p></div>
+<div class="unit"><div class="cell"><div class="h"></div><div class="v"></div><p class="glyph ct w d4">ㅅ</p></div><p class="cap-name ct y f d5">잇소리</p><p class="cap-desc f d5">이의 모양</p></div>
+<div class="unit"><div class="cell"><div class="h"></div><div class="v"></div><p class="glyph ct w d5">ㅇ</p></div><p class="cap-name ct y f d6">목구멍소리</p><p class="cap-desc f d6">목구멍의 모양</p></div>
+</div>
+<div class="plus f d6"><p class="lead ct y">획을 더하면 소리가 세진다</p><p class="seq ct">ㄱ→ㅋ</p><p class="seq ct">ㄴ→ㄷ→ㅌ</p><p class="seq ct">ㅁ→ㅂ→ㅍ</p></div>
+<div class="subtitle f d6"><p class="ko">기본자 다섯 개에 획을 더해 나머지 자음을 만들었다.</p><p class="en">Five basic letters, plus strokes, made all the rest.</p></div>
+</section>
+<section class="ps122-slide" aria-label="본문 2: 모음">
+<div class="rail-top"></div><div class="rail-right"></div><div class="ledge"></div>
+<div class="stick s1"></div><div class="stick s2"></div>
+<div class="label f"><p class="ko ct">둘. 모음</p><p class="en ct dim">Vowels — heaven, earth and people</p></div>
+<p class="date ct dim f d1">11월 29일 일요일</p>
+<div class="vowel-wrap">
+<div class="row3">
+<div class="unit"><div class="cell"><div class="h"></div><div class="v"></div><div class="dot chalk-fill w d1"></div></div><p class="cap-name ct y f d2">하늘 (ㆍ)</p><p class="cap-desc f d2">둥근 하늘을 본뜸</p></div>
+<div class="unit"><div class="cell"><div class="h"></div><div class="v"></div><p class="glyph ct w d2">ㅡ</p></div><p class="cap-name ct y f d3">땅</p><p class="cap-desc f d3">평평한 땅을 본뜸</p></div>
+<div class="unit"><div class="cell"><div class="h"></div><div class="v"></div><p class="glyph ct w d3">ㅣ</p></div><p class="cap-name ct y f d4">사람</p><p class="cap-desc f d4">서 있는 사람을 본뜸</p></div>
+</div>
+<div class="combine">
+<p class="lead ct y f d4">셋을 합치면</p>
+<div class="eq w d5"><div class="cell mini"><p class="glyph ct">ㅣ</p></div><p class="op ct dim">+</p><div class="cell mini"><div class="dot chalk-fill"></div></div><p class="op ct dim">=</p><div class="cell mini res"><p class="glyph ct y">ㅏ</p></div></div>
+<div class="eq w d6"><div class="cell mini"><div class="dot chalk-fill"></div></div><p class="op ct dim">+</p><div class="cell mini"><p class="glyph ct">ㅡ</p></div><p class="op ct dim">=</p><div class="cell mini res"><p class="glyph ct y">ㅗ</p></div></div>
+</div>
+</div>
+<div class="subtitle f d6"><p class="ko">하늘·땅·사람, 세 기본자를 합쳐 나머지 모음을 만들었다.</p><p class="en">Three marks combine into every vowel.</p></div>
+</section>
+<section class="ps122-slide" aria-label="마무리">
+<div class="rail-top"></div><div class="rail-right"></div><div class="ledge"></div>
+<div class="stick s1"></div><div class="stick s2"></div><div class="stick s3"></div>
+<div class="label f"><p class="ko ct">마무리</p><p class="en ct dim">Closing</p></div>
+<p class="date ct dim f d1">11월 29일 일요일</p>
+<div class="close-body">
+<p class="quote ct w d1">사람마다 <span class="y">쉽게 익혀</span><br>날마다 쓰기 <span class="y">편하게</span> 하고자 할 따름이다</p>
+<p class="attrib f d3">— 『훈민정음』 어제 서문 (1446, 현대어 풀이)</p>
+</div>
+<div class="thanks w d5"><p class="t ct">감사합니다</p><div class="u chalk-fill y"></div></div>
+<div class="subtitle f d6"><p class="ko">쉬운 글자는 백성을 아끼는 마음에서 시작되었다.</p><p class="en">An easy script, made for everyone.</p></div>
+</section>
+<div class="ps122-pager"></div>
+</div>
+</div></div>
+    <div class="pick"><span>칠판을 누르거나 → 키로 진행</span><button class="btn" type="button" id="b-prev">← 이전</button><button class="btn" type="button" id="b-next">다음 →</button><button class="btn btn-replay" type="button" id="b-home">빈 칠판으로</button><button class="btn" type="button" id="b-full">전체 화면</button></div>
+  </section>
+  <section>
+    <h2>설계 메모 <small>NOTES</small></h2>
+    <div class="cover-note">
+      <div><b>빈 칠판에서 시작</b><p>표지는 나무 틀만 있는 빈 칠판입니다. 한 번 누르면 머리말 · 날짜가 왼쪽부터 써지고, 글자 칸 두 개가 분필 선으로 그어진 뒤 ‘한’(6획) · ‘글’(5획)이 획순대로 나타납니다(약 9초). 자막은 다 쓴 뒤에 뜹니다.</p></div>
+      <div><b>획을 직접 긋는다</b><p>글꼴을 서서히 드러내는 방식이 아니라, 획마다 중심선 경로를 따라 분필 자국을 찍어 갑니다. 시작은 가볍게 눌렀다가 끝은 살짝 빠지고, 손떨림이 조금 섞여 사람이 쓴 획처럼 보입니다.</p></div>
+      <div><b>분필 질감</b><p>참고 영상의 분필은 점이 고르게 뿌려진 질감이 아니라 칠판 결을 따라 가로로 끊기고, 가장자리가 부서집니다. 가로로 길쭉한 잡음으로 끊긴 틈을, 고운 잡음으로 거친 가장자리를, 큰 잡음으로 누르는 힘 차이를 만들었습니다.</p></div>
+      <div><b>글자에도 같은 분필</b><p>본문 글자는 그대로 글자(복사 · 수정 가능)이고, 같은 분필 질감 그림을 글자 모양으로 잘라 입혔습니다(<code>background-clip:text</code>). 노란 분필 · 흐린 분필 세 가지입니다.</p></div>
+      <div><b>칠판은 깨끗하게</b><p>얼룩 · 지운 자국 · 먼지를 넣지 않았습니다. 바탕은 진한 초록 한 장에 가장자리만 아주 약간 어둡습니다. 칸 선은 글자보다 흐리게 그어 글자가 주인공이 되게 했습니다.</p></div>
+      <div><b>참고</b><p>사용자가 보낸 인스타그램 화면 녹화(OPUSCAR The Workbench ‘汉字的故事’ 칠판 영상)의 칠판 · 분필 · 글자 칸 · 날짜 · 두 줄 자막 구성을 한글 내용으로 옮겼습니다. 영상의 그림 · 글은 가져오지 않았습니다.</p></div>
+    </div>
+  </section>
+  <section class="panel">
+    <h2>발표할 때 <small>CONTROLS</small></h2>
+    <table class="keys"><tbody>
+      <tr><td><kbd>→</kbd> <kbd>PageDown</kbd> <kbd>Space</kbd> · 리모컨 다음 · 칠판 누르기</td><td>표지: 쓰기 시작 → (쓰는 중이면 바로 완성) → 다음 장</td></tr>
+      <tr><td><kbd>←</kbd> <kbd>PageUp</kbd> · 리모컨 이전</td><td>이전 장(표지로 돌아오면 다시 빈 칠판)</td></tr>
+      <tr><td><kbd>Home</kbd></td><td>빈 칠판으로</td></tr>
+      <tr><td><kbd>F</kbd></td><td>전체 화면 켜기 · 끄기</td></tr>
+    </tbody></table>
+  </section>
+  <section class="panel">
+    <h2>HTML로 가져다 쓰기 <small>COPY</small></h2>
+    <ol class="steps">
+      <li>아래 코드는 장표만 떼어 낸 완결 코드입니다. 빈 HTML 파일에 붙여 넣고 브라우저로 열면 됩니다(글꼴은 Google Fonts에서 불러옵니다).</li>
+      <li>본문 글은 HTML 그대로 고치면 됩니다. 분필 질감을 입힐 글자에는 <code>ct</code>(흰 분필), <code>ct y</code>(노란 분필), <code>ct dim</code>(흐린 분필) 클래스를 붙입니다.</li>
+      <li>표지 글자를 바꾸려면 스크립트의 <code>HAN</code> · <code>GEUL</code>에 340 × 340 칸 기준 획 경로(M · L · Q · C)를 <b>획순대로</b> 새로 적습니다. 경로 하나가 한 획입니다.</li>
+      <li>질감의 세기는 <code>chalkDensity</code>의 <code>smooth(.6, .73, st)</code>(끊긴 틈의 양)와 <code>pin &gt; .9</code>(패인 자국의 양)로 조절합니다.</li>
+      <li>AI 채팅에는 링크 대신 이 코드를 붙여 넣으세요.</li>
+    </ol>
+    <div class="code-bar" style="margin-top:14px"><button class="btn" type="button" id="copy">코드 복사</button><span class="msg" id="copy-msg" aria-live="polite"></span></div>
+    <pre class="code" id="code" tabindex="0"></pre>
+  </section>
+  <section class="panel">
+    <h2>PPT로 옮기기 <small>POWERPOINT</small></h2>
+    <ol class="steps">
+      <li><b>칠판</b>: 배경을 진한 초록(#1F2E26) 단색, 위 · 오른쪽 나무 틀과 아래 받침은 갈색 그라데이션 사각형.</li>
+      <li><b>분필 글씨</b>: 글꼴 나눔손글씨 펜. 이 장표를 전체 화면으로 띄워 분필 글자 부분을 캡처한 그림을 [글꼴 → 텍스트 채우기 → 그림]으로 넣거나, 텍스트 효과 [네온 2pt · 흰색 · 투명도 85%]로 가루 번짐을 흉내 냅니다.</li>
+      <li><b>한 획씩</b>: 획 하나를 [그리기 → 펜] 또는 [도형 → 자유형: 낙서]로 따라 긋고, 획마다 [애니메이션 → 나타내기 → 닦아내기](획 방향) 0.3~0.5초, [이전 효과 다음에]로 이어 붙입니다. 첫 획만 [클릭할 때].</li>
+      <li><b>칸</b>: 네모 선 2.25pt · 흰색 투명도 55%, 가운데 점선 십자 1pt.</li>
+    </ol>
+  </section>
+  <section class="panel">
+    <h2>스펙 <small>SPEC</small></h2>
+    <div class="meta">
+      <div><b>색</b><span class="sw" style="background:#1F2E26"></span>#1F2E26 칠판 · <span class="sw" style="background:#F1EFE4"></span>#F1EFE4 분필 · <span class="sw" style="background:#E9D58E"></span>#E9D58E 노란 분필 · <span class="sw" style="background:#AEBBAE"></span>#AEBBAE 흐린 분필 · <span class="sw" style="background:#6E4A2D"></span>#6E4A2D 나무 틀</div>
+      <div><b>글꼴</b>나눔손글씨 펜(분필 글씨) + 고운바탕(설명 · 자막) + EB Garamond Italic(영문 줄) · 표지의 ‘한’ ‘글’은 글꼴이 아니라 획 경로</div>
+      <div><b>장면</b>표지(빈 칠판 → 머리말 → 칸 → 한 6획 → 글 5획 → 자막, 약 9초) + 목차 · 자음 · 모음 · 마무리 4장</div>
+      <div><b>난이도</b>HTML 중(캔버스 분필 붓 · 잡음 질감) · PPT 중(획마다 닦아내기)</div>
+      <div><b>원본</b>사용자가 보낸 인스타그램 화면 녹화의 분위기 참고, 글 · 그림은 새로 씀. 내용은 훈민정음 해례본의 제자 원리</div>
+    </div>
+  </section>
+</main>
+<script>window.ps122Markup = document.getElementById("ps122").innerHTML.trim();</script>
+<script id="ps122-js">
+(function(){
+  'use strict';
+  var root = document.getElementById('ps122');
+  var stage = root.querySelector('.ps122-stage');
+  var REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // ── 무대 맞추기: 1920×1080 무대를 틀(또는 전체 화면)에 맞춰 줄인다 ──
+  function fit(){
+    var w = root.clientWidth, h = root.clientHeight, s = Math.min(w / 1920, h / 1080);
+    stage.style.transform = 'translate(' + (w - 1920 * s) / 2 + 'px,' + (h - 1080 * s) / 2 + 'px) scale(' + s + ')';
+  }
+  fit();
+  if (window.ResizeObserver) new ResizeObserver(fit).observe(root); else addEventListener('resize', fit);
+
+  // ── 잡음 ──
+  function hash(x, y, s){
+    var h = (Math.imul(x, 374761393) + Math.imul(y, 668265263) + Math.imul(s, 1442695041)) | 0;
+    h = Math.imul(h ^ (h >>> 13), 1274126177); h ^= h >>> 16;
+    return (h >>> 0) / 4294967296;
+  }
+  function vnoise(x, y, s, px, py){
+    var x0 = Math.floor(x), y0 = Math.floor(y), fx = x - x0, fy = y - y0;
+    var sx = fx * fx * (3 - 2 * fx), sy = fy * fy * (3 - 2 * fy);
+    var wx = function(a){ return px ? ((a % px) + px) % px : a; }, wy = function(a){ return py ? ((a % py) + py) % py : a; };
+    var a = hash(wx(x0), wy(y0), s), b = hash(wx(x0 + 1), wy(y0), s), c = hash(wx(x0), wy(y0 + 1), s), d = hash(wx(x0 + 1), wy(y0 + 1), s);
+    return a + (b - a) * sx + (c - a) * sy + (a - b - c + d) * sx * sy;
+  }
+  function fbm(x, y, s, oct, px, py){
+    var v = 0, amp = .5, f = 1, n = 0;
+    for (var i = 0; i < oct; i++){ v += amp * vnoise(x * f, y * f, s + i, px * f, py * f); n += amp; amp *= .5; f *= 2; }
+    return v / n;
+  }
+  function smooth(a, b, x){ var t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); }
+
+  // 칠판 위 한 점에 묻는 분필의 양(0~1). P = 이음매 없는 타일 크기(0 이면 타일 아님)
+  //  - 가로 결: 분필이 칠판 결을 타고 건너뛰어 가로로 끊긴 틈이 생긴다
+  //  - 패인 자국: 분필이 닿지 않는 작은 점
+  //  - 누르는 힘: 천천히 바뀌는 진하기
+  function chalkDensity(x, y, P){
+    var st = fbm(x / 4, y / 1.25, 11, 3, P ? P / 4 : 0, P ? P / 1.25 : 0);
+    var pr = fbm(x / 64, y / 64, 23, 2, P ? P / 64 : 0, P ? P / 64 : 0);
+    var pin = hash(P ? x % P : x, P ? y % P : y, 37);
+    var a = 1 - .8 * smooth(.6, .73, st);
+    if (pin > .9) a *= .3;
+    return a * (.76 + .24 * pr);
+  }
+
+  // ── 글자에 입힐 분필 질감(256px 타일) ──
+  function texture(rgb){
+    var N = 256, c = document.createElement('canvas'); c.width = c.height = N;
+    var ctx = c.getContext('2d'), img = ctx.createImageData(N, N), d = img.data;
+    for (var y = 0; y < N; y++) for (var x = 0; x < N; x++){
+      var a = chalkDensity(x, y, N), i = (y * N + x) * 4, tone = .92 + .08 * a;
+      d[i] = rgb[0] * tone; d[i + 1] = rgb[1] * tone; d[i + 2] = rgb[2] * tone; d[i + 3] = 255 * a;
+    }
+    ctx.putImageData(img, 0, 0);
+    return 'url(' + c.toDataURL() + ')';
+  }
+  root.style.setProperty('--tex-w', texture([241, 239, 228]));
+  root.style.setProperty('--tex-y', texture([236, 216, 146]));
+  root.style.setProperty('--tex-d', texture([186, 198, 186]));
+  root.classList.add('tex');
+
+  // ── 표지: 캔버스에 분필로 한 획씩 ──
+  var cv = root.querySelector('.chalk-canvas'), out = cv.getContext('2d');
+  var CW = 860, CH = 380, PAD = 20, SC = 2;                 // 캔버스 CSS 크기 · 여백 · 2배 해상도
+  var mask = document.createElement('canvas'); mask.width = CW * SC; mask.height = CH * SC;
+  var mctx = mask.getContext('2d'); mctx.scale(SC, SC);
+  var DENS = new Float32Array(CW * CH), ROUGH = new Float32Array(CW * CH);
+  for (var yy = 0; yy < CH; yy++) for (var xx = 0; xx < CW; xx++){
+    DENS[yy * CW + xx] = chalkDensity(xx + 500, yy + 300, 0);
+    ROUGH[yy * CW + xx] = fbm(xx / 2.2, yy / 2.2, 51, 2, 0, 0);
+  }
+
+  // 340×340 칸 안의 획(획순대로). 글자를 바꾸려면 이 경로를 새로 그린다(M · L · Q · C)
+  var BOX = ['M0 0 L340 0', 'M340 0 L340 340', 'M340 340 L0 340', 'M0 340 L0 0'];
+  var HAN = [
+    'M104 50 Q111 61 118 75',                                                       // ㅎ 꼭지
+    'M60 99 Q118 92 180 97',                                                        // ㅎ 가로획
+    'M118 117 C96 117 82 133 82 151 C82 171 98 185 118 185 C140 185 155 169 155 151 C155 131 140 117 118 117', // ㅎ 동그라미
+    'M232 42 Q237 130 233 216',                                                     // ㅏ 세로획
+    'M236 128 Q262 126 288 131',                                                    // ㅏ 점획
+    'M90 232 Q88 268 93 293 Q190 291 294 286'                                       // 받침 ㄴ
+  ];
+  var GEUL = [
+    'M76 52 Q170 45 262 50 Q259 90 236 130',                                        // ㄱ
+    'M42 162 Q170 152 300 158',                                                     // ㅡ
+    'M88 197 Q170 192 256 195 Q259 218 254 242',                                    // ㄹ 1획
+    'M92 244 Q172 239 254 243',                                                     // ㄹ 2획
+    'M92 244 Q89 268 92 294 Q178 291 268 289'                                       // ㄹ 3획
+  ];
+
+  // 경로 → 0.5px 간격 점
+  function sample(d, ox, oy){
+    var tk = d.match(/[MLQC]|-?\d*\.?\d+/g), i = 0, cx = 0, cy = 0, cmd = '', pts = [];
+    var num = function(){ return parseFloat(tk[i++]); }, push = function(x, y){ pts.push([x + ox, y + oy]); };
+    var steps = function(len){ return Math.max(4, Math.ceil(len / .5)); };
+    while (i < tk.length){
+      if (/[MLQC]/.test(tk[i])) cmd = tk[i++];
+      var k, n, t, u, x, y, x1, y1, x2, y2;
+      if (cmd === 'M'){ cx = num(); cy = num(); push(cx, cy); }
+      else if (cmd === 'L'){ x = num(); y = num(); n = steps(Math.hypot(x - cx, y - cy));
+        for (k = 1; k <= n; k++) push(cx + (x - cx) * k / n, cy + (y - cy) * k / n); cx = x; cy = y; }
+      else if (cmd === 'Q'){ x1 = num(); y1 = num(); x = num(); y = num(); n = steps(Math.hypot(x1 - cx, y1 - cy) + Math.hypot(x - x1, y - y1));
+        for (k = 1; k <= n; k++){ t = k / n; u = 1 - t; push(u * u * cx + 2 * u * t * x1 + t * t * x, u * u * cy + 2 * u * t * y1 + t * t * y); } cx = x; cy = y; }
+      else if (cmd === 'C'){ x1 = num(); y1 = num(); x2 = num(); y2 = num(); x = num(); y = num();
+        n = steps(Math.hypot(x1 - cx, y1 - cy) + Math.hypot(x2 - x1, y2 - y1) + Math.hypot(x - x2, y - y2));
+        for (k = 1; k <= n; k++){ t = k / n; u = 1 - t;
+          push(u*u*u*cx + 3*u*u*t*x1 + 3*u*t*t*x2 + t*t*t*x, u*u*u*cy + 3*u*u*t*y1 + 3*u*t*t*y2 + t*t*t*y); } cx = x; cy = y; }
+    }
+    var L = [0]; for (var j = 1; j < pts.length; j++) L.push(L[j - 1] + Math.hypot(pts[j][0] - pts[j - 1][0], pts[j][1] - pts[j - 1][1]));
+    return { pts: pts, L: L, len: L[L.length - 1] };
+  }
+  // 획 하나 = 분필 자국(점)들: 시작은 가볍게 눌렀다가, 끝은 살짝 빠지고, 손떨림을 조금
+  function makeStroke(d, ox, oy, width, seed, I){
+    var s = sample(d, ox, oy), dabs = [];
+    for (var k = 0; k < s.pts.length; k++){
+      var u = s.L[k] / (s.len || 1), p = s.pts[k];
+      var a = s.pts[Math.min(s.pts.length - 1, k + 1)], b = s.pts[Math.max(0, k - 1)];
+      var nx = -(a[1] - b[1]), ny = a[0] - b[0], nl = Math.hypot(nx, ny) || 1; nx /= nl; ny /= nl;
+      var wob = (vnoise(s.L[k] / 28, seed, 7, 0, 0) - .5) * 1.6;
+      var press = (.6 + .4 * smooth(0, .08, u)) * (.78 + .22 * (1 - smooth(.86, 1, u))) * (.88 + .24 * vnoise(s.L[k] / 22, seed, 9, 0, 0));
+      dabs.push({ x: p[0] + nx * wob, y: p[1] + ny * wob, r: width / 2 * press, at: s.L[k], I: I });
+    }
+    return { dabs: dabs, len: s.len };
+  }
+  var strokes = [], LEFT = PAD, RIGHT = PAD + 480, TOP = PAD;
+  function add(d, ox, w, gap, I){
+    var st = makeStroke(d, ox, TOP, w, strokes.length + 1, I || 1);
+    st.dur = Math.max(.16, st.len / (w < 6 ? 2600 : 430));   // 칸 선은 빠르게, 글자는 손 빠르기로
+    st.gap = gap; strokes.push(st);
+  }
+  BOX.forEach(function(d, i){ add(d, LEFT, 3.4, i ? .02 : .9, .6); });
+  BOX.forEach(function(d, i){ add(d, RIGHT, 3.4, i ? .02 : .08, .6); });
+  HAN.forEach(function(d, i){ add(d, LEFT, 13.5, i ? .16 : .45); });
+  GEUL.forEach(function(d, i){ add(d, RIGHT, 13.5, i ? .16 : .4); });
+  var GUIDE_AFTER = 7;   // 칸 두 개를 다 그은 뒤 점선 안내선
+
+  function dab(p){
+    var r = Math.max(.6, p.r), R = r + 1.2, v = Math.round(255 * p.I), g = mctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, R);
+    var c = 'rgba(' + v + ',' + v + ',' + v + ',';
+    g.addColorStop(0, c + '1)'); g.addColorStop(r / R * .8, c + '1)'); g.addColorStop(1, c + '0)');
+    mctx.fillStyle = g; mctx.beginPath(); mctx.arc(p.x, p.y, R, 0, Math.PI * 2); mctx.fill();
+  }
+  // 자국(mask) → 분필 픽셀. 바뀐 상자 안만 다시 칠한다
+  function paint(x0, y0, x1, y1){
+    x0 = Math.max(0, Math.floor(x0 * SC) - 4); y0 = Math.max(0, Math.floor(y0 * SC) - 4);
+    x1 = Math.min(CW * SC, Math.ceil(x1 * SC) + 4); y1 = Math.min(CH * SC, Math.ceil(y1 * SC) + 4);
+    var w = x1 - x0, h = y1 - y0; if (w <= 0 || h <= 0) return;
+    var m = mctx.getImageData(x0, y0, w, h).data, img = out.createImageData(w, h), o = img.data;
+    for (var y = 0; y < h; y++) for (var x = 0; x < w; x++){
+      var i = (y * w + x) * 4, ma = m[i + 3] / 255; if (!ma) continue;
+      var j = (((y + y0) / SC) | 0) * CW + (((x + x0) / SC) | 0);
+      var e = ma * 1.15 - ROUGH[j] * .5;                       // 거칠게 부서지는 가장자리
+      var a = smooth(.2, .48, e) * DENS[j] * (m[i] / 255), tone = .9 + .1 * DENS[j];
+      o[i] = 241 * tone; o[i + 1] = 239 * tone; o[i + 2] = 228 * tone; o[i + 3] = 255 * a;
+    }
+    out.putImageData(img, x0, y0);
+  }
+
+  var cover = root.querySelector('.cover'), guides = cover.querySelector('.guides'), sub = cover.querySelector('.subtitle');
+  var state = 'blank', run = 0;
+  function resetCover(){
+    run++; state = 'blank';
+    mctx.clearRect(0, 0, CW, CH); out.clearRect(0, 0, cv.width, cv.height);
+    cover.classList.remove('writing', 'done'); guides.classList.remove('on'); sub.classList.remove('on');
+  }
+  function finishCover(){
+    run++;
+    mctx.clearRect(0, 0, CW, CH);
+    strokes.forEach(function(st){ st.dabs.forEach(dab); });
+    paint(0, 0, CW, CH);
+    cover.classList.add('writing', 'done'); guides.classList.add('on'); sub.classList.add('on');
+    state = 'done';
+  }
+  function wait(sec, id){ return new Promise(function(res, rej){ setTimeout(function(){ id === run ? res() : rej(0); }, sec * 1000); }); }
+  function drawStroke(st, id){
+    return new Promise(function(res, rej){
+      var next = 0, t0 = null;
+      var ease = function(t){ return t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; };
+      function frame(now){
+        if (id !== run) return rej(0);
+        if (t0 === null) t0 = now;
+        var t = Math.min(1, (now - t0) / 1000 / st.dur), upto = (.15 * t + .85 * ease(t)) * st.len;
+        var bx0 = 1e9, by0 = 1e9, bx1 = -1e9, by1 = -1e9;
+        while (next < st.dabs.length && st.dabs[next].at <= upto + .01){
+          var p = st.dabs[next++]; dab(p);
+          bx0 = Math.min(bx0, p.x - p.r - 3); by0 = Math.min(by0, p.y - p.r - 3); bx1 = Math.max(bx1, p.x + p.r + 3); by1 = Math.max(by1, p.y + p.r + 3);
+        }
+        if (bx1 > bx0) paint(bx0, by0, bx1, by1);
+        if (t < 1) requestAnimationFrame(frame); else res();
+      }
+      requestAnimationFrame(frame);
+    });
+  }
+  function writeCover(){
+    if (REDUCE) return finishCover();
+    var id = ++run; state = 'drawing'; cover.classList.add('writing');
+    var k = 0;
+    (function step(){
+      if (k >= strokes.length) return wait(.4, id).then(function(){ sub.classList.add('on'); cover.classList.add('done'); state = 'done'; }, function(){});
+      var st = strokes[k];
+      wait(st.gap, id).then(function(){ return drawStroke(st, id); }).then(function(){ if (k === GUIDE_AFTER) guides.classList.add('on'); k++; step(); }, function(){});
+    })();
+  }
+
+  // ── 장 넘기기 ──
+  var slides = root.querySelectorAll('.ps122-slide'), pager = root.querySelector('.ps122-pager'), cur = -1;
+  function show(i){
+    i = Math.max(0, Math.min(slides.length - 1, i)); if (i === cur) return;
+    for (var k = 0; k < slides.length; k++) slides[k].classList.toggle('on', k === i);
+    cur = i; pager.textContent = (i + 1) + ' / ' + slides.length;
+    if (i === 0) resetCover();
+  }
+  function next(){
+    if (cur === 0 && state === 'blank') return writeCover();
+    if (cur === 0 && state === 'drawing') return finishCover();   // 쓰는 중에 누르면 바로 완성
+    show(cur + 1);
+  }
+  function prev(){ show(cur - 1); }
+  function home(){ if (cur === 0) resetCover(); else show(0); }
+  window.ps122 = { next: next, prev: prev, go: show, home: home, finish: function(){ show(0); finishCover(); } };
+  show(0);
+
+  root.tabIndex = 0;
+  var near = function(){ var r = root.getBoundingClientRect(); return document.fullscreenElement === root || (r.top < innerHeight * .6 && r.bottom > innerHeight * .4); };
+  document.addEventListener('keydown', function(e){
+    if (!near() || /input|textarea|select/i.test(e.target.tagName)) return;
+    if (['ArrowRight', 'PageDown', ' ', 'Enter'].indexOf(e.key) >= 0){ e.preventDefault(); next(); }
+    else if (['ArrowLeft', 'PageUp', 'Backspace'].indexOf(e.key) >= 0){ e.preventDefault(); prev(); }
+    else if (e.key === 'Home'){ e.preventDefault(); home(); }
+    else if (e.key === 'f' || e.key === 'F'){ if (document.fullscreenElement) document.exitFullscreen(); else if (root.requestFullscreen) root.requestFullscreen(); }
+  });
+  root.addEventListener('click', function(){ next(); });
+})();
+</script>
+<script>
+(function(){
+  var css = document.getElementById('ps122-css').textContent.replace(/^\n+|\s+$/g, '');
+  var js = document.getElementById('ps122-js').textContent.replace(/^\n+|\s+$/g, '');
+  var root = document.getElementById('ps122');
+  var FONT = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&family=Gowun+Batang&family=EB+Garamond:ital@1&display=swap">';
+  var code = '<meta charset="utf-8">\n' + FONT + '\n<style>\n' + css + '\n</style>\n<div class="ps122" id="ps122" role="application" aria-label="한글 이야기 칠판 발표">\n' + window.ps122Markup + '\n</div>\n<script>\n' + js + '\n<\/script>\n';
+  var pre = document.getElementById('code'); pre.textContent = code;
+  var msg = document.getElementById('copy-msg');
+  function sel(){ var r = document.createRange(); r.selectNodeContents(pre); var s = getSelection(); s.removeAllRanges(); s.addRange(r); msg.textContent = '복사가 막혀 전체 선택했습니다. Ctrl+C로 복사하세요.'; }
+  document.getElementById('copy').addEventListener('click', function(){ try { navigator.clipboard.writeText(code).then(function(){ msg.textContent = '복사했습니다.'; }, sel); } catch(e){ sel(); } });
+  document.getElementById('b-next').addEventListener('click', function(){ window.ps122.next(); });
+  document.getElementById('b-prev').addEventListener('click', function(){ window.ps122.prev(); });
+  document.getElementById('b-home').addEventListener('click', function(){ window.ps122.home(); });
+  document.getElementById('b-full').addEventListener('click', function(){ if (root.requestFullscreen) root.requestFullscreen(); });
+  window.ps122Code = code;
+})();
+</script>
+</body></html>
