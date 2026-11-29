@@ -39,6 +39,7 @@ def build(no, outdir, name=None, page=None):
     d = os.path.join(ROOT, 'src', str(no)); cfg = json.load(open(os.path.join(d, 'build.json')))
     s = page if page is not None else open(os.path.join(d, 'page.html'), encoding='utf-8').read()
     s = re.sub(r'/\*@@KIT:([A-L])@@\*/', lambda m: kit_css(m.group(1)), s)
+    s = re.sub(r'/\*@@JS:([\w.-]+)@@\*/', lambda m: open(os.path.join(d, m.group(1)), encoding='utf-8').read(), s)   # 덱 폴더의 스크립트 붙이기(예: 줌 스루 엔진 zt.js)
     if '/*@@KITJS@@*/' in s: s = s.replace('/*@@KITJS@@*/', open(os.path.join(ROOT, 'kit', 'deck.js'), encoding='utf-8').read())
     text = re.sub(r'@@[A-Z]+:[^@]+@@', '', s)
     notes = {}; faces = ''.join(face(f, w, text, notes) for f, w in cfg['fonts'])

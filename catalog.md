@@ -131,48 +131,49 @@
 
 ## 와우 포인트 (38가지, 기법 하나 = 덱 하나)
 
-발표 연출 기법. 덱마다 3장(표지 · 크게 보기 · 쓰는 법). 한 발표에 한두 번만 쓴다.
+발표 연출 기법. 덱마다 3장(표지 · 크게 보기 · 쓰는 법, 구조 보기가 있는 기법은 4장). 한 발표에 한두 번만 쓴다.
+**AI용 기법 카드**가 있는 기법은 그 카드(.md)를 먼저 읽는다: 원리 규칙 · 사용자 내용에 맞추는 법 · 재료와 그림 지시문 틀 · 그대로 쓰는 뼈대 코드 · PPT 단계 · 흔한 실수.
 
-| 번호 | 기법 | 묶음 | 한 줄 | 이럴 때 | 쓰는 곳 | 덱 |
-|---|---|---|---|---|---|---|
-| 01 | 리빌 | 드러내기·이동 | 가려 둔 만큼, 열릴 때 커진다. | "다음 단계로 넘어갑니다" / "새로 시작합니다" | 표지, 슬로건 공개, 새 출발 선언 | https://szxv7704-dot.github.io/design-reference-gallery/wow/01.html |
-| 02 | 점진적 공개 | 드러내기·이동 | 청중이 발표자 속도로 읽게 된다. | "구조가 복잡하지만 따라오세요" | 비전 체계도, 단계 절차, 복잡한 구조 | https://szxv7704-dot.github.io/design-reference-gallery/wow/02.html |
-| 03 | 줌 인 | 드러내기·이동 | 지도를 먼저 쥐여 주고 한 곳으로 데려간다. | "구조가 복잡하지만 따라오세요" | 공간·시설 계획, 세부 과제 설명 | https://szxv7704-dot.github.io/design-reference-gallery/wow/03.html |
-| 04 | 허브 이동 | 드러내기·이동 | 고른 곳으로 들어갔다 나온다. 질문에 바로 답한다. | — | 업무보고, 질의응답이 많은 자리 | https://szxv7704-dot.github.io/design-reference-gallery/wow/04.html |
-| 05 | 비포/애프터 | 대비·전환 | 구도가 같으면 눈은 바뀐 곳만 본다. | "이만큼 바뀝니다" | 현행 대비 개선, 공간·환경 개선, 서식 간소화 | https://szxv7704-dot.github.io/design-reference-gallery/wow/05.html |
-| 06 | 연속 변형 | 대비·전환 | 같은 도형이 모양만 바꿔 '같은 돈'임을 증명한다. | "이만큼 바뀝니다" | 예산 재분할, 구성비 변화, 조직 개편 | https://szxv7704-dot.github.io/design-reference-gallery/wow/06.html |
-| 07 | 수미상관 | 대비·전환 | 첫 장면으로 돌아오면 이야기가 닫힌다. | "해마다 돌며 나아집니다" | 순환·환류 체계, 덱의 마지막 장 | https://szxv7704-dot.github.io/design-reference-gallery/wow/07.html |
-| 08 | 큰 숫자 하나 | 숫자 체감 | 하나만 크게. 나머지는 조연으로 물린다. | "이 숫자가 심각합니다" / "이게 결론입니다" | 핵심 현황, 결론 장표 | https://szxv7704-dot.github.io/design-reference-gallery/wow/08.html |
-| 09 | 단위 차트 | 숫자 체감 | 41%를 '100칸 중 41칸'으로 바꿔 몸으로 느끼게. | "이 숫자가 심각합니다" | 비율, 발생률, 참여율 | https://szxv7704-dot.github.io/design-reference-gallery/wow/09.html |
-| 10 | 카운트업 | 숫자 체감 | 올라가는 동안 긴장이 쌓이고, 멈출 때 터진다. | "목표에 닿았습니다(닿을 겁니다)" | 참여 인원, 목표 달성, 누적 성과 | https://szxv7704-dot.github.io/design-reference-gallery/wow/10.html |
-| 11 | 데이터 레이스 | 숫자 체감 | 순위가 뒤집히는 순간이 곧 드라마다. | "순위·흐름이 뒤집혔습니다" | 연도별 추이, 기관·지역 순위 변화 | https://szxv7704-dot.github.io/design-reference-gallery/wow/11.html |
-| 12 | 시각 은유 | 은유·세계관 | 추상적인 정책이 사물 하나로 한 번에 이해된다. | "여럿이 함께 만듭니다" | 표지, 비전, 추진 체계 | https://szxv7704-dot.github.io/design-reference-gallery/wow/12.html |
-| 13 | 생활 서식 빌려 오기 | 은유·세계관 | 익숙한 틀을 엉뚱한 자리에 두면 눈이 멈춘다. | — | 표지, 홍보물, 연수 안내 | https://szxv7704-dot.github.io/design-reference-gallery/wow/13.html |
-| 14 | 게임화 | 은유·세계관 | 다년 계획을 레벨처럼 '깨 나가는' 이야기로. | "목표에 닿았습니다(닿을 겁니다)" | 다년 계획, 단계별 확대, 학생·연수 대상 | https://szxv7704-dot.github.io/design-reference-gallery/wow/14.html |
-| 15 | 물리 모션 | 은유·세계관 | 무게와 충돌이 '진짜 같다'는 실감을 준다. | "여럿이 함께 만듭니다" | 분류, 선후 관계, 결합 구조 | https://szxv7704-dot.github.io/design-reference-gallery/wow/15.html |
-| 16 | 키네틱 타이포 | 감각·형식 | 그림 없이 글자만으로 장면이 된다. | — | 제목, 슬로건, 간지 | https://szxv7704-dot.github.io/design-reference-gallery/wow/16.html |
-| 17 | 재질·질감 | 감각·형식 | 매끈한 화면 사이에서 만질 수 있을 것 같은 장면. | — | 친환경, 지역·문화, 아동 대상 | https://szxv7704-dot.github.io/design-reference-gallery/wow/17.html |
-| 18 | 3D·깊이 | 감각·형식 | 평면 장표들 사이에서 깊이 하나가 튀어 오른다. | "해마다 돌며 나아집니다" | 누적 지원, 층위 구조, 지형·분포 | https://szxv7704-dot.github.io/design-reference-gallery/wow/18.html |
-| 19 | 극단적 여백 | 감각·형식 | 남은 하나에 시선이 전부 모인다. | "새로 시작합니다" | 표지, 간지, 결론 한 문장 | https://szxv7704-dot.github.io/design-reference-gallery/wow/19.html |
-| 20 | 팡! 터뜨리기 | 소리가 보이는 모션 | 터지는 순간 화면이 축제가 된다. | "목표에 닿았습니다(닿을 겁니다)" | 목표 달성, 개막, 마무리 장 | https://szxv7704-dot.github.io/design-reference-gallery/wow/20.html |
-| 21 | 칙칙폭폭 지나가기 | 소리가 보이는 모션 | 입체 글자 하나하나가 객차가 되어 들어와 멈추며 읽힌다. | "다음 단계로 넘어갑니다" | 연도별 일정, 단계 전환, 슬로건 공개 | https://szxv7704-dot.github.io/design-reference-gallery/wow/21.html |
-| 22 | 또롱또롱 떨어지기 | 소리가 보이는 모션 | 같은 박자로 하나씩 생겨 개수와 순서가 몸에 남는다. | "구조가 복잡하지만 따라오세요" | 과제 목록, 절차 단계, 핵심어 나열 | https://szxv7704-dot.github.io/design-reference-gallery/wow/22.html |
-| 23 | 쿵! 내려앉기 | 소리가 보이는 모션 | 무거운 착지와 흔들림이 '이게 결론'이라고 알린다. | "이게 결론입니다" | 결론 한 문장, 핵심 숫자 | https://szxv7704-dot.github.io/design-reference-gallery/wow/23.html |
-| 24 | 타이포 조립 | 소리가 보이는 모션 | "무슨 글자지?" 하다가 한순간 맞춰지며 "아!" 하게 된다. | "새로 시작합니다" | 표지 제목, 연도·슬로건 공개, 간지 | https://szxv7704-dot.github.io/design-reference-gallery/wow/24.html |
-| 25 | 흐름 띠 | 흐름·시선 | 돈과 사람이 어디로 가는지 눈으로 따라간다. | "돈 · 사람이 어디로 가는지 보세요" | 예산 편성, 인력 배치, 졸업 후 진로 | https://szxv7704-dot.github.io/design-reference-gallery/wow/25.html |
-| 26 | 점 다시 모으기 | 흐름·시선 | 섞여 있던 점이 무리로 갈라지는 순간 비율이 보인다. | "돈 · 사람이 어디로 가는지 보세요" | 대상 · 학교급 분포, 설문 응답 나누기 | https://szxv7704-dot.github.io/design-reference-gallery/wow/26.html |
-| 27 | 시선 넘기기 | 흐름·시선 | 지금 말하는 항목만 밝다. 청중이 길을 잃지 않는다. | "구조가 복잡하지만 따라오세요" | 추진 과제 차례 설명, 목차 진행 | https://szxv7704-dot.github.io/design-reference-gallery/wow/27.html |
-| 28 | 한 바퀴 돌기 | 흐름·시선 | 시계가 한 바퀴 돌면 '1년 동안'이 몸으로 느껴진다. | "해마다 돌며 나아집니다" | 연간 추진 경과, 한 해 성과 돌아보기, 학사 일정 | https://szxv7704-dot.github.io/design-reference-gallery/wow/28.html |
-| 29 | 출발판 넘김 | 표시·뒤집기 | 숫자판이 넘어가는 소리가 들리는 듯해 '바뀌었다'가 남는다. | "이만큼 바뀝니다" | 기간 · 건수 단축, 새 일정 공개, 결과 발표 | https://szxv7704-dot.github.io/design-reference-gallery/wow/29.html |
-| 30 | 동그라미 치기 | 표시·뒤집기 | 발표자가 펜으로 짚어 주는 듯해 시선이 바로 그 숫자로 간다. | "바로 이 숫자입니다" · "짐작해 보세요" | 표 · 그래프에서 숫자 하나 짚기, 법령 문구 강조 | https://szxv7704-dot.github.io/design-reference-gallery/wow/30.html |
-| 31 | 카드 뒤집기 | 표시·뒤집기 | 답을 먼저 짐작해 본 사람은 그 답을 오래 기억한다. | "바로 이 숫자입니다" · "짐작해 보세요" | 퀴즈, 오해와 사실, 예상과 실제 | https://szxv7704-dot.github.io/design-reference-gallery/wow/31.html |
-| 32 | 줌 스루 | 장면 잇기 | 0 인 줄 알았던 구멍 속에 밤하늘이 있다. 그 속으로 들어가면 달이 다가와 내년의 0 이 된다. | "다음 단계로 넘어갑니다" | 표지 → 본론, 올해 → 내년, 현황 → 계획 | https://szxv7704-dot.github.io/design-reference-gallery/wow/32.html |
-| 33 | 사선 패널 교체 | 장면 잇기 | 차례로 바뀌던 판들이 한 번의 사선 칼질에 세 기둥으로 갈라진다. 따로 소개한 셋이 한 팀이 되는 순간. | "여럿을 차례로 소개합니다" | 담당 · 기관 · 사업 셋을 소개하고 '한 팀'으로 묶는 결론 | https://szxv7704-dot.github.io/design-reference-gallery/wow/33.html |
-| 34 | 선이 모여 줌 | 장면 잇기 | 일곱 곳을 돌던 길이 사라지고, 일곱이 한 창구 안에 들어간다. '7곳 → 1곳'이 그림으로 보인다. | "여럿이 함께 만듭니다" | 통합 창구 · 거점, 협력 체계, 흩어진 사업을 하나로 | https://szxv7704-dot.github.io/design-reference-gallery/wow/34.html |
-| 35 | 카드 더미 펼치기 | 장면 잇기 | 흩어진 것이 한 묶음이 되었다가 펼쳐지면, '여럿이 한 이야기'라는 게 보인다. | "여럿을 차례로 소개합니다" | 우수 사례 여러 건, 참여 학교 · 기관 소개 | https://szxv7704-dot.github.io/design-reference-gallery/wow/35.html |
-| 36 | 도형 쌓기 | 형태·렌즈 | 작은 조각이 모여 하나가 되는 걸 보면, 계획이 '여럿을 묶은 것'으로 읽힌다. | "여럿이 함께 만듭니다" | 표지, 여러 과제가 한 계획이 될 때 | https://szxv7704-dot.github.io/design-reference-gallery/wow/36.html |
-| 37 | 회전 글자 막대 | 형태·렌즈 | 같은 자리에서 막대가 돌아 다른 면이 나오니, 무엇이 바뀌었는지 짝으로 보인다. | "이만큼 바뀝니다" | 연도 · 슬로건 공개, 전 → 후 문구 두세 줄 | https://szxv7704-dot.github.io/design-reference-gallery/wow/37.html |
-| 38 | 렌즈 속 장면 | 형태·렌즈 | 겉으로는 불 꺼진 학교. 렌즈로 들여다본 곳만 불이 켜져 있다. 보이지 않던 것을 보여 준다. | "바로 이 숫자입니다" · "짐작해 보세요" | 드러나지 않던 대상 · 활동 보여 주기, 현황 속 숨은 수요 | https://szxv7704-dot.github.io/design-reference-gallery/wow/38.html |
+| 번호 | 기법 | 묶음 | 한 줄 | 이럴 때 | 쓰는 곳 | 덱 | AI용 기법 카드 |
+|---|---|---|---|---|---|---|---|
+| 01 | 리빌 | 드러내기·이동 | 가려 둔 만큼, 열릴 때 커진다. | "다음 단계로 넘어갑니다" / "새로 시작합니다" | 표지, 슬로건 공개, 새 출발 선언 | https://szxv7704-dot.github.io/design-reference-gallery/wow/01.html | — |
+| 02 | 점진적 공개 | 드러내기·이동 | 청중이 발표자 속도로 읽게 된다. | "구조가 복잡하지만 따라오세요" | 비전 체계도, 단계 절차, 복잡한 구조 | https://szxv7704-dot.github.io/design-reference-gallery/wow/02.html | — |
+| 03 | 줌 인 | 드러내기·이동 | 지도를 먼저 쥐여 주고 한 곳으로 데려간다. | "구조가 복잡하지만 따라오세요" | 공간·시설 계획, 세부 과제 설명 | https://szxv7704-dot.github.io/design-reference-gallery/wow/03.html | — |
+| 04 | 허브 이동 | 드러내기·이동 | 고른 곳으로 들어갔다 나온다. 질문에 바로 답한다. | — | 업무보고, 질의응답이 많은 자리 | https://szxv7704-dot.github.io/design-reference-gallery/wow/04.html | — |
+| 05 | 비포/애프터 | 대비·전환 | 구도가 같으면 눈은 바뀐 곳만 본다. | "이만큼 바뀝니다" | 현행 대비 개선, 공간·환경 개선, 서식 간소화 | https://szxv7704-dot.github.io/design-reference-gallery/wow/05.html | — |
+| 06 | 연속 변형 | 대비·전환 | 같은 도형이 모양만 바꿔 '같은 돈'임을 증명한다. | "이만큼 바뀝니다" | 예산 재분할, 구성비 변화, 조직 개편 | https://szxv7704-dot.github.io/design-reference-gallery/wow/06.html | — |
+| 07 | 수미상관 | 대비·전환 | 첫 장면으로 돌아오면 이야기가 닫힌다. | "해마다 돌며 나아집니다" | 순환·환류 체계, 덱의 마지막 장 | https://szxv7704-dot.github.io/design-reference-gallery/wow/07.html | — |
+| 08 | 큰 숫자 하나 | 숫자 체감 | 하나만 크게. 나머지는 조연으로 물린다. | "이 숫자가 심각합니다" / "이게 결론입니다" | 핵심 현황, 결론 장표 | https://szxv7704-dot.github.io/design-reference-gallery/wow/08.html | — |
+| 09 | 단위 차트 | 숫자 체감 | 41%를 '100칸 중 41칸'으로 바꿔 몸으로 느끼게. | "이 숫자가 심각합니다" | 비율, 발생률, 참여율 | https://szxv7704-dot.github.io/design-reference-gallery/wow/09.html | — |
+| 10 | 카운트업 | 숫자 체감 | 올라가는 동안 긴장이 쌓이고, 멈출 때 터진다. | "목표에 닿았습니다(닿을 겁니다)" | 참여 인원, 목표 달성, 누적 성과 | https://szxv7704-dot.github.io/design-reference-gallery/wow/10.html | — |
+| 11 | 데이터 레이스 | 숫자 체감 | 순위가 뒤집히는 순간이 곧 드라마다. | "순위·흐름이 뒤집혔습니다" | 연도별 추이, 기관·지역 순위 변화 | https://szxv7704-dot.github.io/design-reference-gallery/wow/11.html | — |
+| 12 | 시각 은유 | 은유·세계관 | 추상적인 정책이 사물 하나로 한 번에 이해된다. | "여럿이 함께 만듭니다" | 표지, 비전, 추진 체계 | https://szxv7704-dot.github.io/design-reference-gallery/wow/12.html | — |
+| 13 | 생활 서식 빌려 오기 | 은유·세계관 | 익숙한 틀을 엉뚱한 자리에 두면 눈이 멈춘다. | — | 표지, 홍보물, 연수 안내 | https://szxv7704-dot.github.io/design-reference-gallery/wow/13.html | — |
+| 14 | 게임화 | 은유·세계관 | 다년 계획을 레벨처럼 '깨 나가는' 이야기로. | "목표에 닿았습니다(닿을 겁니다)" | 다년 계획, 단계별 확대, 학생·연수 대상 | https://szxv7704-dot.github.io/design-reference-gallery/wow/14.html | — |
+| 15 | 물리 모션 | 은유·세계관 | 무게와 충돌이 '진짜 같다'는 실감을 준다. | "여럿이 함께 만듭니다" | 분류, 선후 관계, 결합 구조 | https://szxv7704-dot.github.io/design-reference-gallery/wow/15.html | — |
+| 16 | 키네틱 타이포 | 감각·형식 | 그림 없이 글자만으로 장면이 된다. | — | 제목, 슬로건, 간지 | https://szxv7704-dot.github.io/design-reference-gallery/wow/16.html | — |
+| 17 | 재질·질감 | 감각·형식 | 매끈한 화면 사이에서 만질 수 있을 것 같은 장면. | — | 친환경, 지역·문화, 아동 대상 | https://szxv7704-dot.github.io/design-reference-gallery/wow/17.html | — |
+| 18 | 3D·깊이 | 감각·형식 | 평면 장표들 사이에서 깊이 하나가 튀어 오른다. | "해마다 돌며 나아집니다" | 누적 지원, 층위 구조, 지형·분포 | https://szxv7704-dot.github.io/design-reference-gallery/wow/18.html | — |
+| 19 | 극단적 여백 | 감각·형식 | 남은 하나에 시선이 전부 모인다. | "새로 시작합니다" | 표지, 간지, 결론 한 문장 | https://szxv7704-dot.github.io/design-reference-gallery/wow/19.html | — |
+| 20 | 팡! 터뜨리기 | 소리가 보이는 모션 | 터지는 순간 화면이 축제가 된다. | "목표에 닿았습니다(닿을 겁니다)" | 목표 달성, 개막, 마무리 장 | https://szxv7704-dot.github.io/design-reference-gallery/wow/20.html | — |
+| 21 | 칙칙폭폭 지나가기 | 소리가 보이는 모션 | 입체 글자 하나하나가 객차가 되어 들어와 멈추며 읽힌다. | "다음 단계로 넘어갑니다" | 연도별 일정, 단계 전환, 슬로건 공개 | https://szxv7704-dot.github.io/design-reference-gallery/wow/21.html | — |
+| 22 | 또롱또롱 떨어지기 | 소리가 보이는 모션 | 같은 박자로 하나씩 생겨 개수와 순서가 몸에 남는다. | "구조가 복잡하지만 따라오세요" | 과제 목록, 절차 단계, 핵심어 나열 | https://szxv7704-dot.github.io/design-reference-gallery/wow/22.html | — |
+| 23 | 쿵! 내려앉기 | 소리가 보이는 모션 | 무거운 착지와 흔들림이 '이게 결론'이라고 알린다. | "이게 결론입니다" | 결론 한 문장, 핵심 숫자 | https://szxv7704-dot.github.io/design-reference-gallery/wow/23.html | — |
+| 24 | 타이포 조립 | 소리가 보이는 모션 | "무슨 글자지?" 하다가 한순간 맞춰지며 "아!" 하게 된다. | "새로 시작합니다" | 표지 제목, 연도·슬로건 공개, 간지 | https://szxv7704-dot.github.io/design-reference-gallery/wow/24.html | — |
+| 25 | 흐름 띠 | 흐름·시선 | 돈과 사람이 어디로 가는지 눈으로 따라간다. | "돈 · 사람이 어디로 가는지 보세요" | 예산 편성, 인력 배치, 졸업 후 진로 | https://szxv7704-dot.github.io/design-reference-gallery/wow/25.html | — |
+| 26 | 점 다시 모으기 | 흐름·시선 | 섞여 있던 점이 무리로 갈라지는 순간 비율이 보인다. | "돈 · 사람이 어디로 가는지 보세요" | 대상 · 학교급 분포, 설문 응답 나누기 | https://szxv7704-dot.github.io/design-reference-gallery/wow/26.html | — |
+| 27 | 시선 넘기기 | 흐름·시선 | 지금 말하는 항목만 밝다. 청중이 길을 잃지 않는다. | "구조가 복잡하지만 따라오세요" | 추진 과제 차례 설명, 목차 진행 | https://szxv7704-dot.github.io/design-reference-gallery/wow/27.html | — |
+| 28 | 한 바퀴 돌기 | 흐름·시선 | 시계가 한 바퀴 돌면 '1년 동안'이 몸으로 느껴진다. | "해마다 돌며 나아집니다" | 연간 추진 경과, 한 해 성과 돌아보기, 학사 일정 | https://szxv7704-dot.github.io/design-reference-gallery/wow/28.html | — |
+| 29 | 출발판 넘김 | 표시·뒤집기 | 숫자판이 넘어가는 소리가 들리는 듯해 '바뀌었다'가 남는다. | "이만큼 바뀝니다" | 기간 · 건수 단축, 새 일정 공개, 결과 발표 | https://szxv7704-dot.github.io/design-reference-gallery/wow/29.html | — |
+| 30 | 동그라미 치기 | 표시·뒤집기 | 발표자가 펜으로 짚어 주는 듯해 시선이 바로 그 숫자로 간다. | "바로 이 숫자입니다" · "짐작해 보세요" | 표 · 그래프에서 숫자 하나 짚기, 법령 문구 강조 | https://szxv7704-dot.github.io/design-reference-gallery/wow/30.html | — |
+| 31 | 카드 뒤집기 | 표시·뒤집기 | 답을 먼저 짐작해 본 사람은 그 답을 오래 기억한다. | "바로 이 숫자입니다" · "짐작해 보세요" | 퀴즈, 오해와 사실, 예상과 실제 | https://szxv7704-dot.github.io/design-reference-gallery/wow/31.html | — |
+| 32 | 줌 스루 | 장면 잇기 | 앞 그림의 구멍 속에 다음 장면이 이미 들어 있다. 카메라가 그 구멍을 통과해 도착한다. | "다음 단계로 넘어갑니다" | 표지 → 본론, 올해 → 내년, 전체 → 부분 | https://szxv7704-dot.github.io/design-reference-gallery/wow/32.html | https://szxv7704-dot.github.io/design-reference-gallery/wow/32.md |
+| 33 | 사선 패널 교체 | 장면 잇기 | 차례로 바뀌던 판들이 한 번의 사선 칼질에 세 기둥으로 갈라진다. 따로 소개한 셋이 한 팀이 되는 순간. | "여럿을 차례로 소개합니다" | 담당 · 기관 · 사업 셋을 소개하고 '한 팀'으로 묶는 결론 | https://szxv7704-dot.github.io/design-reference-gallery/wow/33.html | — |
+| 34 | 선이 모여 줌 | 장면 잇기 | 일곱 곳을 돌던 길이 사라지고, 일곱이 한 창구 안에 들어간다. '7곳 → 1곳'이 그림으로 보인다. | "여럿이 함께 만듭니다" | 통합 창구 · 거점, 협력 체계, 흩어진 사업을 하나로 | https://szxv7704-dot.github.io/design-reference-gallery/wow/34.html | — |
+| 35 | 카드 더미 펼치기 | 장면 잇기 | 흩어진 것이 한 묶음이 되었다가 펼쳐지면, '여럿이 한 이야기'라는 게 보인다. | "여럿을 차례로 소개합니다" | 우수 사례 여러 건, 참여 학교 · 기관 소개 | https://szxv7704-dot.github.io/design-reference-gallery/wow/35.html | — |
+| 36 | 도형 쌓기 | 형태·렌즈 | 작은 조각이 모여 하나가 되는 걸 보면, 계획이 '여럿을 묶은 것'으로 읽힌다. | "여럿이 함께 만듭니다" | 표지, 여러 과제가 한 계획이 될 때 | https://szxv7704-dot.github.io/design-reference-gallery/wow/36.html | — |
+| 37 | 회전 글자 막대 | 형태·렌즈 | 같은 자리에서 막대가 돌아 다른 면이 나오니, 무엇이 바뀌었는지 짝으로 보인다. | "이만큼 바뀝니다" | 연도 · 슬로건 공개, 전 → 후 문구 두세 줄 | https://szxv7704-dot.github.io/design-reference-gallery/wow/37.html | — |
+| 38 | 렌즈 속 장면 | 형태·렌즈 | 겉으로는 불 꺼진 학교. 렌즈로 들여다본 곳만 불이 켜져 있다. 보이지 않던 것을 보여 준다. | "바로 이 숫자입니다" · "짐작해 보세요" | 드러나지 않던 대상 · 활동 보여 주기, 현황 속 숨은 수요 | https://szxv7704-dot.github.io/design-reference-gallery/wow/38.html | — |
 
 ## 구성 (역할마다 배치가 다른 셋. 모든 스타일에서 같은 이름으로 쓴다)
 

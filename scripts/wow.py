@@ -1,6 +1,9 @@
 # 와우 포인트: 한 덱(wow/wow.html)에 모여 있던 기법 31가지를 기법 하나당 덱 하나로 나눈다.
 #   wow/wow.css · wow/wow.js     공용(원래 덱의 스타일 · 움직임 엔진. 글꼴은 ../fonts/ 를 쓴다)
-#   wow/{01..31}.html            기법 하나 = 덱 하나: 표지 · 크게 보기(실제로 움직임) · 쓰는 법
+#   wow/{01..38}.html            기법 하나 = 덱 하나: 표지 · 크게 보기(실제로 움직임) · [구조 보기] · 쓰는 법
+#   wow/{번호}.md                AI용 기법 카드(원리 · 맞추는 법 · 재료 · 뼈대 코드 · PPT · 실수). 원본 src/wow/cards/{번호}.md,
+#                                그 안의 @@JS:파일@@ 은 src/wow/파일(예: 줌 스루 엔진 zt.js)로 바뀐다 → 데모와 같은 코드
+#   구조 보기 장                 src/wow/struct/{번호}.html 이 있으면 '크게 보기' 다음에 넣는다(첫 줄 'h2: 제목', 나머지는 장 내용)
 #   data/wow.json                목록(번호 · 이름 · 묶음 · 한 줄) — 화면(scripts/gallery.py)과 catalog.md 가 읽는다
 # 원본은 wow/wow.html(9장 한눈에 덱)이고 그대로 둔다. 데모 마크업 · CSS · 엔진은 원본에서 그대로 가져온다(새로 그리지 않음).
 # 실행: python3 scripts/wow.py
@@ -100,7 +103,15 @@ HEAD = '''<!doctype html>
 </html>
 '''
 LAB = {'쓰는 곳': '쓰는 곳 · WHERE', '주의': '주의 · CAUTION', 'PPT': 'PPT로 만들 때 · HOW'}
+SRCW = os.path.join(ROOT, 'src', 'wow')
+def opt(*p):
+    f = os.path.join(SRCW, *p); return open(f, encoding='utf-8').read() if os.path.exists(f) else None
 for it in items:
+    struct, card = opt('struct', it['no'] + '.html'), opt('cards', it['no'] + '.md')
+    if card:
+        card = re.sub(r'@@JS:([\w.-]+)@@', lambda m: open(os.path.join(SRCW, m.group(1)), encoding='utf-8').read().rstrip(), card)
+        open(os.path.join(W, it['no'] + '.md'), 'w', encoding='utf-8').write('<!-- scripts/wow.py 가 src/wow/cards/%s.md 에서 만든 파일. 고치지 말 것 -->\n' % it['no'] + card)
+    it['card'] = 'wow/%s.md' % it['no'] if card else ''
     sib = [x for x in items if x['g'] == it['g'] and x is not it]
     s1 = '''<section class="slide %(g)s w1" data-title="표지">
   <div class="kick">WOW POINT %(no)s / %(total)d · 와우 포인트</div>
@@ -120,12 +131,23 @@ for it in items:
   <div class="head"><div><span class="chip"><b>%(gn)s</b>%(gname)s</span><h2>%(why)s</h2></div><div class="meta">%(name)s · 쓰는 법</div></div>
   <dl class="use">%(dl)s</dl>
   %(when)s
-  <p class="sib"><b style="color:var(--ink)">같은 묶음</b>%(sib)s</p>
+  <p class="sib"><b style="color:var(--ink)">같은 묶음</b>%(sib)s%(cardlink)s</p>
   <div class="foot"><span>와우 포인트 %(no)s · %(name)s</span><span>3 / 3</span></div>
 </section>''' % dict(it, gn=it['g'][1:], dl=''.join('<div><dt>%s</dt><dd>%s</dd></div>' % (LAB.get(t, t), d) for t, d in it['dl']),
                       when=('<p class="when"><b>이럴 때</b>%s</p>' % ''.join('<span>%s</span>' % html.escape(w) for w in it['when'])) if it['when'] else '',
+                      cardlink=('<b style="color:var(--ink);margin-left:24px">AI용 기법 카드</b><a href="%s.md">%s.md</a>' % (it['no'], it['no'])) if card else '',
                       sib=''.join('<a href="%s.html">%s</a>' % (x['no'], x['name']) for x in sib))
-    open(os.path.join(W, it['no'] + '.html'), 'w', encoding='utf-8').write(HEAD % dict(it, slides='\n\n'.join((s1, s2, s3))))
-json.dump([{k: it[k] for k in ('no', 'name', 'small', 'why', 'g', 'gname')} | {'when': it['when'], 'use': dict(it['dl'])} for it in items],
+    s4 = None
+    if struct:
+        h2, body = struct.split('\n', 1)
+        s4 = '''<section class="slide %(g)s w4" data-title="구조 보기">
+  <div class="head"><div><span class="chip"><b>%(gn)s</b>%(gname)s</span><h2>%(h2)s</h2></div><div class="meta">%(name)s · 구조 보기</div></div>
+%(body)s
+  <div class="foot"><span>와우 포인트 %(no)s · %(name)s</span><span>0 / 0</span></div>
+</section>''' % dict(it, gn=it['g'][1:], h2=h2[3:].strip(), body=body.strip())
+    sl = [x for x in (s1, s2, s4, s3) if x]   # 쪽 번호를 장 수에 맞춰 다시 매김
+    sl = [re.sub(r'<span>\d / \d</span></div>\n</section>$', '<span>%d / %d</span></div>\n</section>' % (k, len(sl)), x) for k, x in enumerate(sl, 1)]
+    open(os.path.join(W, it['no'] + '.html'), 'w', encoding='utf-8').write((HEAD % dict(it, slides='\n\n'.join(sl))).replace('id="count">1 / 3<', 'id="count">1 / %d<' % len(sl)))
+json.dump([{k: it[k] for k in ('no', 'name', 'small', 'why', 'g', 'gname', 'card')} | {'when': it['when'], 'use': dict(it['dl'])} for it in items],
           open(os.path.join(ROOT, 'data', 'wow.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 print('wow/', len(items), '덱 · wow.css', os.path.getsize(os.path.join(W, 'wow.css')) // 1024, 'KB · wow.js', os.path.getsize(os.path.join(W, 'wow.js')) // 1024, 'KB')

@@ -1,0 +1,112 @@
+h2: 펼쳐 보면, 구멍 안에 다음 겹이 통째로
+<!-- 구조 보기(scripts/wow.py 가 '크게 보기' 다음 장으로 넣는다). 데모와 같은 겹 설정 window.THRU 를 읽어 그린다 → 그림을 바꾸면 이 장도 따라 바뀜 -->
+<div class="zs" id="zs32" aria-label="겹을 비스듬히 펼친 그림: 위 겹의 구멍에서 아래 겹 네 모서리로 선이 이어지고, 카메라 점이 구멍들을 차례로 지난다"></div>
+<div class="zs-side">
+  <table class="zs-beat" id="zs32b"><thead><tr><th>초</th><th>일어나는 일</th></tr></thead><tbody></tbody></table>
+  <p class="zs-rule"><b>원칙</b><span>구멍 안에 꼭 맞게</span><span>로그로 다가감</span><span>겹은 따로 그림</span></p>
+  <p class="zs-cap">카메라가 보는 화면 <small>왼쪽 점과 같은 순간</small></p>
+  <div class="zs-cam demo d-thru"><div class="zt"></div></div>
+</div>
+<style>
+.w4 .zs{position:absolute;left:44px;top:168px;width:940px;height:660px}
+.w4 .zs .ly{position:absolute;left:0;top:0;transform-origin:0 0;background:center/100% 100% no-repeat;outline:2px solid rgba(0,0,0,.55)}
+.w4 .zs .ly[data-ghost]{outline:0}
+.w4 .zs svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.w4 .zs .lab{position:absolute;font:500 19px/1.35 var(--fb);color:var(--sub);white-space:nowrap}
+.w4 .zs .lab b{display:block;font:800 21px var(--fb);color:var(--ink)}
+.w4 .zs .lab em{font-style:normal;color:var(--gc);font-weight:700}
+.w4 .zs .dot{position:absolute;left:0;top:0;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:var(--gc);box-shadow:0 0 0 6px rgba(255,255,255,.85),0 6px 14px rgba(0,0,0,.35);offset-rotate:0deg}
+.play .w4 .zs .dot,.w4.play .zs .dot{animation:zsDot var(--T) linear both}
+@keyframes zsDot{from{offset-distance:0%}to{offset-distance:100%}}
+.w4 .zs-side{position:absolute;left:1010px;right:56px;top:176px}
+.w4 .zs-beat{width:100%;border-collapse:collapse;font:500 19px/1.38 var(--fb);color:var(--ink)}
+.w4 .zs-beat th{text-align:left;font:700 19px var(--fm);color:var(--gc);letter-spacing:.04em;padding:0 10px 10px;border-bottom:3px solid var(--gc)}
+.w4 .zs-beat td{padding:7px 8px;border-bottom:1px solid rgba(0,0,0,.12);vertical-align:top}
+.w4 .zs-beat td:first-child{font:700 19px var(--fm);color:var(--sub);white-space:nowrap;width:1%}
+.w4.play .zs-beat tr.r td{animation:zsRow .5s both;animation-delay:var(--d)}
+@keyframes zsRow{from{background:transparent}30%{background:rgba(255,210,63,.45)}to{background:transparent}}
+.w4 .zs-rule{margin:14px 0 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font:500 19px var(--fb);color:var(--ink)}
+.w4 .zs-rule b{font:800 19px var(--fb);color:var(--gc);margin-right:4px}
+.w4 .zs-rule span{padding:5px 12px;border-radius:999px;background:var(--surface)}
+.w4 .zs-cap{margin:18px 0 8px;font:800 20px var(--fb);color:var(--ink)}
+.w4 .zs-cap small{font:500 19px var(--fb);color:var(--sub);margin-left:8px}
+.w4 .zs-cam{position:relative;width:100%;aspect-ratio:16/9;border-radius:10px;overflow:hidden;container-type:size;box-shadow:0 18px 40px -26px rgba(0,0,0,.5)}
+@media (prefers-reduced-motion:reduce){.w4 .zs .dot{animation:none!important;offset-distance:100%}}
+</style>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const C = window.THRU, root = document.getElementById('zs32'); if (!C || !root) return;
+  const L = C.layers, N = L.length, BOX = { w: 940, h: 660 };
+  // 겹 자리(엔진과 같은 계산): 겹 i+1 은 겹 i 구멍에 내접
+  const inset = C.inset || .97, R = [{ x: 0, y: 0, s: 1 }];
+  for (let i = 1; i < N; i++) { const h = L[i - 1].hole, p = R[i - 1];
+    const s = (h.shape === 'rect' ? Math.min(h.w, h.h) : 2 / Math.sqrt(4 / (h.w * h.w) + 4 / (h.h * h.h))) * inset / 100;
+    R.push({ x: p.x + p.s * (h.x / 100 - s / 2), y: p.y + p.s * (h.y / 100 - s / 2), s: p.s * s }); }
+  // 비스듬히 내려다본 정투영: 겹 평면(u, v) → 화면. 깊은 겹일수록 아래로. 전체를 상자(이름표 자리 빼고)에 맞춰 줄인다
+  const th = 24 * Math.PI / 180, ph = 58 * Math.PI / 180, W = 1000, H = W * 9 / 16, gap = (N > 2 ? .5 : .62) * W, LABW = 265;
+  const raw = (u, v, k) => [u * Math.cos(th) - v * Math.sin(th), (u * Math.sin(th) + v * Math.cos(th)) * Math.cos(ph) + k * gap * Math.sin(ph)];
+  const camK = -.62, pts = [];
+  for (let i = 0; i < N; i++) [[0, 0], [W, 0], [W, H], [0, H]].forEach(c => pts.push(raw(c[0], c[1], i)));
+  const c0 = raw(L[0].hole ? L[0].hole.x / 100 * W : W / 2, L[0].hole ? L[0].hole.y / 100 * H : H / 2, camK); pts.push([c0[0], c0[1] - 40]);
+  const mx = Math.min(...pts.map(p => p[0])), Mx = Math.max(...pts.map(p => p[0])), my = Math.min(...pts.map(p => p[1])), My = Math.max(...pts.map(p => p[1]));
+  const k = Math.min((BOX.w - LABW - 20) / (Mx - mx), (BOX.h - 20) / (My - my)), dx = 10 - mx * k, dy = 10 - my * k;
+  const P = (u, v, i) => { const r = raw(u, v, i); return [+(r[0] * k + dx).toFixed(1), +(r[1] * k + dy).toFixed(1)]; };
+  let html = '', svg = '';
+  const img = l => l.css ? l.css : 'url("' + l.img + '")';
+  const plate = (i, u, v, sc, l, extra) => { const [e, f] = P(u, v, i);
+    return '<div class="ly"' + (extra || '') + ' style="width:' + W + 'px;height:' + H + 'px;background-image:' + img(l) + (l.fill ? ';background-color:' + l.fill : '') +
+      ';transform:matrix(' + [k * sc * Math.cos(th), k * sc * Math.sin(th) * Math.cos(ph), -k * sc * Math.sin(th), k * sc * Math.cos(th) * Math.cos(ph), e, f].map(n => n.toFixed(4)).join(',') + ')">' + (l.html || '') + '</div>'; };   // 겹 위 부품(달 등)도 함께
+  for (let i = N - 1; i >= 0; i--) {   // 깊은 겹부터 깔고 위 겹이 덮게
+    if (i < N - 1) { const s = R[i + 1].s / R[i].s, h = L[i].hole;   // 구멍 속에 이미 들어 있는 다음 겹(작은 사본) + 빈자리 fill
+      if (L[i + 1].fill) { const [e, f] = P((h.x - h.w / 2) / 100 * W, (h.y - h.h / 2) / 100 * H, i);
+        html += '<div class="ly" data-ghost style="width:' + (h.w / 100 * W) + 'px;height:' + (h.h / 100 * H) + 'px;background:' + L[i + 1].fill +
+          ';transform:matrix(' + [k * Math.cos(th), k * Math.sin(th) * Math.cos(ph), -k * Math.sin(th), k * Math.cos(th) * Math.cos(ph), e, f].map(n => n.toFixed(4)).join(',') + ')"></div>'; }
+      html += plate(i, (R[i + 1].x - R[i].x) / R[i].s * W, (R[i + 1].y - R[i].y) / R[i].s * H, s, L[i + 1], ' data-ghost'); }
+    html += plate(i, 0, 0, 1, L[i]);
+  }
+  const poly = (pts, a) => '<polygon points="' + pts.map(p => p.join(',')).join(' ') + '" ' + a + '/>';
+  const line = (a, b, s) => '<line x1="' + a[0] + '" y1="' + a[1] + '" x2="' + b[0] + '" y2="' + b[1] + '" ' + s + '/>';
+  const acc = getComputedStyle(root).getPropertyValue('--gc').trim() || '#D9453B';
+  const path = [];
+  const cam = P(L[0].hole ? L[0].hole.x / 100 * W : W / 2, L[0].hole ? L[0].hole.y / 100 * H : H / 2, camK);
+  path.push(cam);
+  for (let i = 0; i < N - 1; i++) {
+    const h = L[i].hole, s = R[i + 1].s / R[i].s, ix = (R[i + 1].x - R[i].x) / R[i].s * W, iy = (R[i + 1].y - R[i].y) / R[i].s * H, iw = s * W, ih = s * H;
+    // 구멍 테두리(타원) — 겹 평면 위 점들을 이어 그림
+    const ell = []; for (let a = 0; a < 48; a++) { const t = a / 48 * Math.PI * 2; ell.push(P((h.x + h.w / 2 * Math.cos(t)) / 100 * W, (h.y + h.h / 2 * Math.sin(t)) / 100 * H, i)); }
+    svg += poly(ell, 'fill="none" stroke="' + acc + '" stroke-width="4"');
+    // 구멍 안 내접 사각형 = 다음 겹 전체가 들어가는 자리 → 다음 겹 네 모서리로 선
+    const q = [[ix, iy], [ix + iw, iy], [ix + iw, iy + ih], [ix, iy + ih]], A = q.map(c => P(c[0], c[1], i)), B = [[0, 0], [W, 0], [W, H], [0, H]].map(c => P(c[0], c[1], i + 1));
+    svg += poly(A, 'fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-dasharray="5 4"');
+    A.forEach((a, k) => svg += line(a, B[k], 'stroke="' + acc + '" stroke-width="2" stroke-dasharray="8 7" opacity=".85"'));
+    path.push(P(h.x / 100 * W, h.y / 100 * H, i));
+    const nh = L[i + 1].hole; path.push(nh ? P(nh.x / 100 * W, nh.y / 100 * H, i + 1) : P(W / 2, H / 2, i + 1));
+  }
+  if (N === 1) path.push(P(W / 2, H / 2, 0));
+  svg = '<polyline points="' + path.map(p => p.join(',')).join(' ') + '" fill="none" stroke="var(--ink)" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/>' + svg;
+  // 카메라
+  svg += '<g transform="translate(' + cam[0] + ',' + cam[1] + ')"><rect x="-26" y="-17" width="38" height="30" rx="5" fill="var(--ink)"/><polygon points="12,-10 29,-19 29,19 12,10" fill="var(--ink)"/><circle cx="-7" cy="-2" r="7" fill="' + acc + '"/></g>';
+  // 이름표: 카메라 옆, 겹마다 오른쪽 모서리 옆
+  let lab = '<div class="lab" style="left:' + (cam[0] + 44) + 'px;top:' + (cam[1] - 24) + 'px"><b>카메라</b>멈추지 않고 구멍을 차례로 지난다</div>';
+  L.forEach((l, i) => { const c = P(W, 0, i);
+    lab += '<div class="lab" style="left:' + (c[0] + 22) + 'px;top:' + (c[1] - 8) + 'px"><b>겹 ' + i + ' · ' + (l.name || '') + '</b>' +
+      (l.hole ? '구멍 <em>' + (l.holeName || '') + '</em><br>중심 (' + l.hole.x + '%, ' + l.hole.y + '%)' : '마지막 겹 · 구멍 없음') +
+      (l.fill ? '<br>빈자리 색 ' + l.fill : '') + (l.star ? '<br>주인공 <em>' + l.star + '</em>' : '') + '</div>'; });
+  // 카메라 점: 경로를 따라(처음 멈춤 동안은 카메라 자리)
+  const T = (C.hold || .8) + (C.per || 1.3) * (N - 1);
+  const d = 'M' + path.map(p => p.map(n => n.toFixed(1)).join(' ')).join(' L');
+  root.innerHTML = html + '<svg viewBox="0 0 ' + BOX.w + ' ' + BOX.h + '">' + svg + '</svg>' + lab +
+    '<i class="dot" style="offset-path:path(\'' + d + '\');--T:' + (T - (C.hold || .8)) + 's;animation-timing-function:cubic-bezier(.55,0,.45,1);animation-delay:' + (C.hold || .8) + 's"></i>';
+  // 시간표: 엔진 설정(hold · per)과 도착 연출(arrive)에서 만든다
+  const f = n => n.toFixed(1).replace(/\.0$/, ''), rows = [[0, '0 – ' + f(C.hold), '멈춤. 구멍 속에 겹 1 이 이미 보임']];
+  for (let i = 0; i < N - 1; i++) { const a = C.hold + C.per * i, b = a + C.per;
+    rows.push([a, f(a) + ' – ' + f(b), '겹 ' + i + ' → ' + (i + 1) + ' 통과(덮이면 겹 ' + i + ' 숨김)']); }
+  const end = C.hold + C.per * (N - 1);
+  (C.arrive || []).forEach(([t, txt]) => rows.push([end + t, f(end + t), txt]));
+  // 카메라가 보는 화면: 데모와 같은 엔진 · 같은 설정. 장이 재생될 때(.play) 같이 시작
+  const sec = root.closest('.slide'), cv = sec.querySelector('.zs-cam .zt'), zc = window.ZoomThrough && ZoomThrough(cv, C);
+  if (zc) { const go = () => sec.classList.contains('play') && zc.play();
+    new MutationObserver(go).observe(sec, { attributes: true, attributeFilter: ['class'] }); go(); }
+  document.querySelector('#zs32b tbody').innerHTML = rows.map(r => '<tr class="r" style="--d:' + r[0].toFixed(2) + 's"><td>' + r[1] + '</td><td>' + r[2] + '</td></tr>').join('');
+});
+</script>
