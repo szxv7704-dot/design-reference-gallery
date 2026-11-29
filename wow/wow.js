@@ -93,7 +93,8 @@
     fw(el, end) { el._e = el._e || Fireworks(el); end ? el._e.final() : el._e.run(); },
     asm(el, end) { el._e = el._e || Assembly(el); end ? el._e.final() : el._e.run(); },
     train(el, end) { el._e = el._e || Train(el); end ? el._e.final() : el._e.run(); },
-    thud(el, end) { el._e = el._e || Thud(el); end ? el._e.final() : el._e.run(); }
+    thud(el, end) { el._e = el._e || Thud(el); end ? el._e.final() : el._e.run(); },
+    thru(el, end) { el._e = el._e || Thru(el); end ? el._e.final() : el._e.run(); }
   };
 
 
@@ -448,6 +449,117 @@
       if (la > 0) { g.save(); g.globalAlpha = la; g.fillStyle = '#B9B0A3'; g.font = '600 ' + Math.round(f * .16) + 'px "Noto Sans KR"'; g.textAlign = 'center'; try { g.letterSpacing = Math.round(f * .05) + 'px'; } catch (e) {} g.fillText('그래서 결론은', W / 2, gy - words[0].asc - f * .42); g.restore(); }
     };
     return Loop(build, draw, TL + 3.2, ['400 40px ' + BHS, '600 20px "Noto Sans KR"']);
+  }
+
+  // ── 줌 스루: '고맙습니다.'의 ㅁ 속으로 → 다른 글자는 빨려 들고 ㅁ이 귀여운 입이 됨 → 입 안을 지나 → Go ──
+  // 글자 윤곽은 Gothic A1 Black(scripts/thru_glyphs.py 가 만든 THRU_GLYPH, 글꼴 단위 · y 위로)이라 글꼴을 기다리지 않는다.
+  const THRU_GLYPH = {"chars":[{"ch":"고","w":1044,"d":"M45 10L45 153L355 153L355 488L521 488L521 153L995 153L995 10ZM162 670L162 815L895 815Q895 682 879.5 527.5Q864 373 842 262L681 262Q734 503 734 670Z"},{"ch":"맙","w":1044,"d":"M199 -82L199 337L356 337L356 256L727 256L727 337L885 337L885 -82ZM356 52L727 52L727 135L356 135ZM722 365L722 890L885 890L885 684L1000 684L1000 535L885 535L885 365Z","mo":[95,398,95,848,598,848,598,398],"mi":[252,522,442,522,442,723,252,723]},{"ch":"습","w":1044,"d":"M174 -83L174 313L332 313L332 238L714 238L714 313L872 313L872 -83ZM332 46L714 46L714 122L332 122ZM45 355L45 490L995 490L995 355ZM88 640Q150 655 206.5 675Q263 695 319.5 723.5Q376 752 409.5 789.5Q443 827 443 868L443 888L603 888L603 867Q603 828 637 791Q671 754 727 725.5Q783 697 840 676Q897 655 956 640L884 522Q783 548 680 594.5Q577 641 523 696Q470 639 363 589.5Q256 540 157 521Z"},{"ch":"니","w":1044,"d":"M748 -92L748 890L913 890L913 -92ZM138 121L138 815L298 815L298 264L324 264Q480 264 680 288L680 153Q476 121 190 121Z"},{"ch":"다","w":1044,"d":"M693 -92L693 890L859 890L859 523L1000 523L1000 364L859 364L859 -92ZM117 112L117 804L572 804L572 665L275 665L275 251L297 251Q467 251 640 272L640 142Q430 112 160 112Z"},{"ch":".","w":398,"d":"M101 0L101 178L298 178L298 0Z"}],"go":[{"x":0,"d":"M36 410Q36 597 138.5 717Q241 837 413 837Q480 837 537 814.5Q594 792 630.5 756Q667 720 689 689Q711 658 723 628L580 583Q564 607 553 621Q542 635 521 655Q500 675 473.5 684.5Q447 694 414 694Q317 694 262 617Q207 540 207 410Q207 280 264 202Q321 124 408 124Q481 124 524.5 162Q568 200 577 264Q581 290 581 325L399 325L399 467L742 467L742 0L629 0L614 62Q547 -18 402 -18Q247 -18 141.5 98.5Q36 215 36 410Z"},{"x":788,"d":"M195 301Q195 202 232 160Q269 118 314 118Q333 118 351.5 126.5Q370 135 389 153.5Q408 172 420 210.5Q432 249 432 301Q432 354 420.5 392Q409 430 389.5 449Q370 468 351.5 476Q333 484 314 484Q269 484 232 442.5Q195 401 195 301ZM31 301Q31 363 47 418.5Q63 474 95.5 520Q128 566 184.5 593Q241 620 314 620Q387 620 443 593Q499 566 531.5 520Q564 474 580 418.5Q596 363 596 301Q596 261 589 221.5Q582 182 562.5 137.5Q543 93 513 59.5Q483 26 431.5 4Q380 -18 314 -18Q249 -18 198 3Q147 24 116 56.5Q85 89 65.5 132.5Q46 176 38.5 217Q31 258 31 301Z"}],"goW":1414};
+  function Thru(root) {
+    const cv = root.querySelector('canvas'), g = cv.getContext('2d'), G = THRU_GLYPH;
+    const BG = '#F6F1E7', INK = '#1C1C1F', MOUTH = '#CC4052', BACK = '#8C1F33', TONGUE = '#FF8F9E', TEETH = '#FFFFF8', DARK = '#0D080A', GOLD = '#FFD43B', GOSH = '#E84759';
+    const cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), seg = (t, a, b) => cl((t - a) / (b - a)), lerp = (a, b, k) => a + (b - a) * k;
+    const eio = k => k * k * (3 - 2 * k), eo3 = k => 1 - (1 - k) ** 3, ei3 = k => k * k * k, eio5 = k => k < .5 ? 16 * k ** 5 : 1 - (-2 * k + 2) ** 5 / 2;
+    const back = (k, s = 1.9) => { k -= 1; return 1 + (s + 1) * k ** 3 + s * k ** 2; };
+    const elastic = k => k <= 0 ? 0 : k >= 1 ? 1 : 2 ** (-10 * k) * Math.sin((k * 10 - .75) * 2 * Math.PI / 3) + 1;
+    // 글자 배치(글꼴 단위)
+    let ax = 0; const CH = G.chars.map(c => { const o = Object.assign({}, c, { x0: ax, p: new Path2D(c.d) }); ax += c.w; return o; }); const TW = ax;
+    const M = CH[1], pairs = a => { const r = []; for (let i = 0; i < a.length; i += 2) r.push([a[i] + M.x0, a[i + 1]]); return r; };
+    const MO = pairs(M.mo), MI = pairs(M.mi), xs = MO.map(p => p[0]), ys = MO.map(p => p[1]);
+    const MC = [(Math.min(...xs) + Math.max(...xs)) / 2, (Math.min(...ys) + Math.max(...ys)) / 2], MH = Math.max(...ys) - Math.min(...ys), K = MH / 422;
+    const TC = [TW / 2 - 40, 400], FC = [MC[0], MC[1] + 120 * K], THR = [MC[0], MC[1] - 30 * K];
+    // ㅁ(네모) → 입: 가운데에서 같은 각도로 잰 거리끼리 섞는다
+    const N = 180, ANG = Array.from({ length: N }, (_, i) => 2 * Math.PI * i / N);
+    const ray = (P, a) => { const dx = Math.cos(a), dy = Math.sin(a); let best = Infinity;
+      for (let i = 0; i < P.length; i++) { const [x1, y1] = P[i], [x2, y2] = P[(i + 1) % P.length], ex = x2 - x1, ey = y2 - y1, den = dx * ey - dy * ex; if (Math.abs(den) < 1e-9) continue;
+        const t = ((x1 - MC[0]) * ey - (y1 - MC[1]) * ex) / den, u = ((x1 - MC[0]) * dy - (y1 - MC[1]) * dx) / den; if (t > 0 && u >= -1e-6 && u <= 1 + 1e-6) best = Math.min(best, t); }
+      return best; };
+    const mouth = Array.from({ length: 600 }, (_, i) => { const t = 2 * Math.PI * i / 600, c = Math.cos(t), s = Math.sin(t);
+      return [MC[0] + 215 * K * Math.sign(c) * Math.abs(c) ** .92, MC[1] + 40 * K + (s >= 0 ? 70 * K * s : -210 * K * Math.abs(s) ** .85)]; });
+    const RO0 = ANG.map(a => ray(MO, a)), RI0 = ANG.map(a => ray(MI, a)), RI1 = ANG.map(a => ray(mouth, a)), RO1 = RI1.map(r => r + 30 * K);
+    // 별(늘 같은 자리)
+    let sd = 7; const rnd = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
+    const STARS = Array.from({ length: 90 }, () => [rnd() * 2 * Math.PI, .15 + rnd() * .85, 14 + rnd() * 20, rnd() * 6.28, rnd()]);
+    let W, H, S0, S1, SF, S2;
+    const build = () => { [W, H] = fitCanvas(root, cv, g);
+      S0 = Math.min(W * .76 / TW, H * .5 / 970); S1 = Math.min(H * .7 / MH, W * .6 / MH); SF = Math.min(H / (964 * K), W / (1000 * K)); S2 = S1 * 34; };
+    const cam = t => {
+      const k1 = eio5(seg(t, 1.25, 2.75)), kf = eio5(seg(t, 2.55, 3.35)), k2 = ei3(seg(t, 3.95, 5.05)), kp = eo3(seg(t, 1.25, 2.4));
+      let s = Math.exp(lerp(Math.log(S0), Math.log(S1), k1)) * (1 - .035 * Math.sin(Math.PI * seg(t, .95, 1.4)));
+      s = Math.exp(lerp(Math.log(s), Math.log(SF), kf)) * (1 + .02 * Math.sin(Math.PI * seg(t, 3.35, 3.95)));
+      s = Math.exp(lerp(Math.log(s), Math.log(S2), k2));
+      let fx = lerp(TC[0], MC[0], kp), fy = lerp(TC[1], MC[1], kp);
+      fx = lerp(fx, FC[0], kf); fy = lerp(fy, FC[1], kf);
+      return [s, lerp(fx, THR[0], k2), lerp(fy, THR[1], k2)];
+    };
+    const poly = (P, ccw) => { g.moveTo(P[0][0], P[0][1]); for (let i = 1; i < P.length; i++) g.lineTo(P[i][0], P[i][1]); g.closePath(); };
+    const star = (x, y, r, rot) => { g.beginPath(); for (let i = 0; i < 8; i++) { const a = rot + i * Math.PI / 4, rr = i % 2 ? r * .38 : r; g.lineTo(x + rr * Math.cos(a), y + rr * Math.sin(a)); } g.closePath(); };
+    const words = t => {
+      g.fillStyle = BG; g.fillRect(0, 0, W, H);
+      const [s, fx, fy] = cam(t), suck = ei3(seg(t, 1.3, 2.35)), morph = seg(t, 2.45, 3.25), mk = morph > 0 ? back(morph, 1.4) : 0;
+      g.save(); g.translate(W / 2, H / 2); g.scale(s, -s); g.translate(-fx, -fy);
+      // 다른 글자: ㅁ 쪽으로 돌며 빨려 들어감
+      const pulled = (p, x0, cx, delay) => {
+        let k = suck > delay ? cl((suck - delay) / (1 - delay)) : 0; if (k >= 1) return; k = ei3(k);
+        g.save(); g.translate(MC[0], MC[1]); g.rotate(k * .9 * (cx > MC[0] ? 1 : -1)); g.scale(1 - k, 1 - k); g.translate(-MC[0] + (MC[0] - cx) * k * .6 + x0, -MC[1]);
+        g.globalAlpha = 1 - k; g.fillStyle = INK; g.fill(p); g.restore();
+      };
+      CH.forEach((c, i) => {
+        const k = seg(t, .05 + i * .07, .6 + i * .07); if (k <= 0) return;
+        g.save(); g.translate(0, (1 - back(k)) * -260);
+        pulled(c.p, c.x0, c.x0 + c.w * (c === M ? .65 : .5), c === M ? .25 : 0); g.restore();
+      });
+      // ㅁ → 입
+      const k0 = seg(t, .12, .67); if (k0 > 0) {
+        const dy = k0 < 1 ? (1 - back(k0)) * -260 : 0, cx = MC[0], cy = MC[1] + dy;
+        const jp = seg(t, 3.25, 3.85), jaw = 1 + .1 * Math.sin(2 * Math.PI * jp) * (1 - jp);
+        const outer = ANG.map((a, i) => { const r = lerp(RO0[i], RO1[i], mk); return [cx + r * Math.cos(a), cy + r * Math.sin(a)]; });
+        const inner = ANG.map((a, i) => { const r = lerp(RI0[i], RI1[i], mk), sy = Math.sin(a); return [cx + r * Math.cos(a), cy + r * sy * (sy < 0 ? jaw : 1)]; });
+        const ia = eio(seg(t, 2.45, 2.95)), m = Math.max(mk, .01);
+        if (ia > 0) {
+          g.save(); g.beginPath(); poly(inner); g.clip(); g.globalAlpha = ia;
+          g.fillStyle = MOUTH; g.fill();
+          const R = 150 * K * mk + 1, gr = g.createRadialGradient(THR[0], THR[1] + dy, 0, THR[0], THR[1] + dy, R);
+          gr.addColorStop(0, BACK); gr.addColorStop(.45, BACK); gr.addColorStop(1, 'rgba(204,64,82,0)'); g.fillStyle = gr; g.fillRect(THR[0] - R, THR[1] + dy - R, R * 2, R * 2);
+          g.beginPath(); g.ellipse(cx, cy - 150 * K * m, 150 * K * m, 90 * K * m, 0, 0, 2 * Math.PI); g.fillStyle = TONGUE; g.fill();
+          g.globalAlpha = ia * .35; g.strokeStyle = MOUTH; g.lineWidth = 10 * K; g.lineCap = 'round';
+          g.beginPath(); g.moveTo(cx, cy - 100 * K * mk); g.lineTo(cx, cy - 145 * K * mk); g.stroke(); g.globalAlpha = ia;
+          const tw = 54 * K, th = 52 * K * mk, r = Math.min(14 * K, th), top = cy + 130 * K; g.fillStyle = TEETH;
+          [-1, 1].forEach(sx => { const x0 = cx + (sx > 0 ? 4 * K : -4 * K - tw); g.beginPath(); g.moveTo(x0, top); g.lineTo(x0, top - th + r); g.quadraticCurveTo(x0, top - th, x0 + r, top - th);
+            g.lineTo(x0 + tw - r, top - th); g.quadraticCurveTo(x0 + tw, top - th, x0 + tw, top - th + r); g.lineTo(x0 + tw, top); g.closePath(); g.fill(); });
+          g.restore();
+        }
+        g.beginPath(); poly(outer); poly(inner); g.fillStyle = INK; g.fill('evenodd');
+        // 눈 · 볼
+        const ek = seg(t, 2.85, 3.45); if (ek > 0) {
+          const es = elastic(ek), blink = 1 - .9 * Math.sin(Math.PI * seg(t, 3.62, 3.76));
+          [-1, 1].forEach(sx => { g.save(); g.translate(cx + sx * 175 * K, cy + 330 * K); g.scale(es, es * blink);
+            g.beginPath(); g.ellipse(0, 0, 50 * K, 62.5 * K, 0, 0, 2 * Math.PI); g.fillStyle = INK; g.fill();
+            g.fillStyle = '#fff'; g.beginPath(); g.arc(-16 * K, 22 * K, 17 * K, 0, 2 * Math.PI); g.arc(14 * K, -18 * K, 8 * K, 0, 2 * Math.PI); g.fill(); g.restore(); });
+          const bk = eo3(seg(t, 3, 3.5));
+          [-1, 1].forEach(sx => { g.beginPath(); g.ellipse(cx + sx * 330 * K, cy + 190 * K, 70 * K * (.6 + .4 * bk), 42 * K * (.6 + .4 * bk), 0, 0, 2 * Math.PI); g.fillStyle = 'rgba(255,140,153,' + .55 * bk + ')'; g.fill(); });
+        }
+      }
+      g.restore();
+      const v = ei3(seg(t, 4.8, 5.05)); if (v > 0) { g.globalAlpha = v; g.fillStyle = DARK; g.fillRect(0, 0, W, H); g.globalAlpha = 1; }
+    };
+    const goScene = lt => {
+      g.fillStyle = DARK; g.fillRect(0, 0, W, H);
+      const u = H / 1080, warp = eo3(cl(lt / 1.1));
+      STARS.forEach(([a, d0, r, rot, ph]) => {
+        const dist = lerp(.02, d0, warp) * 1150 * u, x = W / 2 + dist * Math.cos(a) * 1.15 * Math.max(1, W / H / 1.78), y = H / 2 + dist * Math.sin(a) * .75;
+        let rr = r * u * lerp(.2, 1, warp) * (.65 + .35 * Math.sin(lt * 5 + ph * 6.28));
+        if (lt > .6 && Math.abs(x - W / 2) < 330 * u && Math.abs(y - H / 2) < 200 * u) rr = 0;
+        if (rr <= 0) return; star(x, y, rr, rot + lt * .6); g.globalAlpha = cl(lt * 3) * (.55 + .45 * ph); g.fillStyle = GOLD; g.fill(); });
+      g.globalAlpha = 1;
+      const k = seg(lt, .3, 1); if (k <= 0) return;
+      const sc = elastic(k) * (1 + .02 * Math.sin(Math.max(0, lt - 1) * 3)), gs = Math.min(.74 * u, W * .6 / G.goW) * sc;
+      g.save(); g.translate(W / 2, H * .52); g.rotate((1 - eo3(k)) * -.5); g.scale(gs, -gs); g.translate(-G.goW / 2, -360);
+      G.go.forEach(c => { c.p = c.p || new Path2D(c.d); });
+      [[34, -34, GOSH], [0, 0, GOLD]].forEach(([ox, oy, col]) => { g.save(); g.translate(ox, oy); g.fillStyle = col; G.go.forEach(c => { g.save(); g.translate(c.x, 0); g.fill(c.p); g.restore(); }); g.restore(); });
+      g.restore();
+    };
+    const draw = t => t < 5.05 ? words(t) : goScene(t - 5.05);
+    return Loop(build, draw, 7.8, []);
   }
 
   // 비포/애프터 끌기
