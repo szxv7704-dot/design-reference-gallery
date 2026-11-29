@@ -38,6 +38,11 @@ EXTRA = r'''
 .w3 .when span{padding:8px 16px;border-radius:999px;background:var(--surface);color:var(--ink)}
 .w3 .sib{position:absolute;left:64px;right:64px;top:690px;margin:0;display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;font:500 22px var(--fb);color:var(--sub)}
 .w3 .sib a{padding:8px 16px;border-radius:8px;border:2px solid var(--gc);color:var(--gc);text-decoration:none;font-weight:700}
+.w3 .apply{position:absolute;left:64px;right:64px;top:626px;margin:0;padding:22px 28px;border-radius:12px;background:#1E2329;color:#E9ECEF;font:500 22px/1.5 var(--fb);display:grid;grid-template-columns:auto 1fr auto;gap:6px 24px;align-items:center}
+.w3 .apply b{grid-row:span 2;font:700 22px var(--fb);color:#fff;padding-right:22px;border-right:2px solid #4A5563}
+.w3 .apply code{grid-column:2;font:500 17px var(--fm);color:#F7C9A8;overflow-wrap:anywhere}
+.w3 .apply a{grid-row:1 / span 2;grid-column:3;padding:12px 18px;border-radius:8px;background:var(--gc);color:#fff;text-decoration:none;font-weight:700;white-space:nowrap}
+.w3:has(.apply) .when{top:492px}.w3:has(.apply) .sib{top:552px}
 '''
 os.makedirs(W, exist_ok=True)
 open(os.path.join(W, 'wow.css'), 'w', encoding='utf-8').write('/* scripts/wow.py 가 wow/wow.html 에서 뽑아 만든 공용 스타일. 고치지 말 것 */\n' + fonts + '\n' + styles[1] + EXTRA)
@@ -53,7 +58,8 @@ open(os.path.join(W, 'wow.js'), 'w', encoding='utf-8').write('/* scripts/wow.py 
 
 # ── 기법 카드 나누기 ──
 AR = {'c3': '4/3', 'c4': '1/.9', 'c5': '4/3'}
-WIDE = {'d-pop', 'd-train', 'd-thud', 'd-asm', 'd-thru'}   # 캔버스 데모는 넓은 화면에서 더 잘 보인다
+WIDE = {'d-pop', 'd-train', 'd-thud', 'd-asm', 'd-thru', 'd-parade'}   # 캔버스 데모 · 화면 전체 연출은 넓은 화면에서 더 잘 보인다
+KEEP = {'d-slash': '1/.9', 'd-conv': '1/.9', 'd-fan': '1/.9'}   # ⑨가 4칸 → 5칸이 돼도 기법 덱의 무대 비율은 그대로
 picks = []   # (하고 싶은 말, [태그])
 for tr in re.findall(r'<tr><td>(.*?)</td><td>(.*?)</td></tr>', SRC, re.S):
     picks.append((html.unescape(re.sub('<[^>]+>', '', tr[0])), re.findall(r'<span class="tg[^"]*">([^<]+)</span>', tr[1])))
@@ -62,17 +68,21 @@ for sec in re.finditer(r'<section class="slide (g\d+)" data-title="([^"]+)">(.*?
     g, gtitle, body = sec.group(1), sec.group(2), sec.group(3)
     gname = re.search(r'<span class="chip"><b>\d+</b>([^<]+)</span>', body).group(1)
     cols = re.search(r'class="cards (c\d)"', body).group(1)
-    for art in re.findall(r'<article class="card">(.*?)</article>', body, re.S):
+    for fixed, art in re.findall(r'<article class="card"(?: data-no="(\d+)")?>(.*?)</article>', body, re.S):
         demo = art[:art.index('<p class="steps">')].strip()
         demo = re.sub(r'\s*<button type="button" class="fullbtn"[^>]*>.*?</button>', '', demo)
         steps = re.search(r'<p class="steps">(.*?)</p>', art, re.S).group(1)
         name, small = re.search(r'<h3>(.*?)<small>(.*?)</small></h3>', art).groups()
         why = re.search(r'<p class="why">(.*?)</p>', art).group(1)
         dl = re.findall(r'<dt>(.*?)</dt><dd>(.*?)</dd>', art)
+        ap = re.search(r'<p class="apply">(.*?)</p>', art, re.S)
         kind = re.search(r'class="demo ([\w-]+)', demo).group(1)
-        items.append(dict(g=g, gtitle=gtitle, gname=gname, ar='16/9' if kind in WIDE else AR[cols], demo=demo, steps=steps, name=name, small=small, why=why, dl=dl, kind=kind))
-for i, it in enumerate(items, 1):
-    it['no'] = '%02d' % i
+        items.append(dict(g=g, gtitle=gtitle, gname=gname, ar='16/9' if kind in WIDE else KEEP.get(kind, AR[cols]), demo=demo, fixed=fixed, apply=ap.group(1) if ap else '', steps=steps, name=name, small=small, why=why, dl=dl, kind=kind))
+# 번호는 덱 순서대로 매기되, data-no 를 단 카드(나중에 묶음 중간에 넣은 기법)는 그 번호를 쓴다 → 이미 나간 주소가 밀리지 않음
+n = 0
+for it in items:
+    if it['fixed']: it['no'] = '%02d' % int(it['fixed'])
+    else: n += 1; it['no'] = '%02d' % n
     it['when'] = [m for m, tags in picks if any(it['name'].startswith(t) or t.startswith(it['name']) for t in tags)]
 
 HEAD = '''<!doctype html>
@@ -121,11 +131,12 @@ for it in items:
   <dl class="use">%(dl)s</dl>
   %(when)s
   <p class="sib"><b style="color:var(--ink)">같은 묶음</b>%(sib)s</p>
-  <div class="foot"><span>와우 포인트 %(no)s · %(name)s</span><span>3 / 3</span></div>
+%(apply)s  <div class="foot"><span>와우 포인트 %(no)s · %(name)s</span><span>3 / 3</span></div>
 </section>''' % dict(it, gn=it['g'][1:], dl=''.join('<div><dt>%s</dt><dd>%s</dd></div>' % (LAB.get(t, t), d) for t, d in it['dl']),
                       when=('<p class="when"><b>이럴 때</b>%s</p>' % ''.join('<span>%s</span>' % html.escape(w) for w in it['when'])) if it['when'] else '',
-                      sib=''.join('<a href="%s.html">%s</a>' % (x['no'], x['name']) for x in sib))
+                      sib=''.join('<a href="%s.html">%s</a>' % (x['no'], x['name']) for x in sib),
+                      apply=('  <p class="apply">%s</p>\n' % it['apply']) if it['apply'] else '')
     open(os.path.join(W, it['no'] + '.html'), 'w', encoding='utf-8').write(HEAD % dict(it, slides='\n\n'.join((s1, s2, s3))))
-json.dump([{k: it[k] for k in ('no', 'name', 'small', 'why', 'g', 'gname')} | {'when': it['when'], 'use': dict(it['dl'])} for it in items],
+json.dump([{k: it[k] for k in ('no', 'name', 'small', 'why', 'g', 'gname')} | {'when': it['when'], 'use': dict(it['dl'])} | ({'apply': html.unescape(re.search(r'<code>(.*?)</code>', it['apply']).group(1))} if it['apply'] else {}) for it in sorted(items, key=lambda x: x['no'])],
           open(os.path.join(ROOT, 'data', 'wow.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 print('wow/', len(items), '덱 · wow.css', os.path.getsize(os.path.join(W, 'wow.css')) // 1024, 'KB · wow.js', os.path.getsize(os.path.join(W, 'wow.js')) // 1024, 'KB')
