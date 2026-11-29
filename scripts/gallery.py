@@ -364,7 +364,7 @@ B.append('<h2>참고 장표와 아이콘</h2><p class="note">스타일 세트와
 BODY_JS = r"""
 // 입혀 볼 스타일을 바꾸면 그림과 주소만 바뀐다(구성은 그대로). 고른 스타일은 주소에 남는다(?style=D)
 const sw = document.getElementById('sw');
-function skin(f){ if (!/^[A-L]$/.test(f)) f = 'B';
+function skin(f){ if (!/^[A-M]$/.test(f)) f = 'B';
   document.querySelectorAll('[data-n]').forEach(a => { const d = a.dataset.deck === undefined ? '-var' : a.dataset.deck, n = a.dataset.n;
     a.href = 'kit/' + f + d + '.html#' + n; a.querySelector('img').src = 'kit/thumbs/' + f + d + '-' + n + '.jpg'; });
   sw.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.f === f));

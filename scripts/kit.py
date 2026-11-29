@@ -13,8 +13,8 @@ sys.path.insert(0, os.path.join(ROOT, 'scripts'))
 import build
 BASE = 'https://szxv7704-dot.github.io/design-reference-gallery/'
 K = os.path.join(ROOT, 'kit')
-FAMS = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L']
-NAMES = {'A': '픽셀 게임', 'B': '미니멀 스튜디오', 'C': '경쾌한 놀이 오브젝트', 'D': '인쇄·종이 에디토리얼', 'E': '자연 재질', 'F': '관측·중계 인포그래픽', 'G': '어두운 콘셉트', 'H': '전통 공예·문양', 'I': '원과 반원', 'J': '사선 띠', 'K': '모듈 격자', 'L': '점 격자'}
+FAMS = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M']
+NAMES = {'A': '픽셀 게임', 'B': '미니멀 스튜디오', 'C': '경쾌한 놀이 오브젝트', 'D': '인쇄·종이 에디토리얼', 'E': '자연 재질', 'F': '관측·중계 인포그래픽', 'G': '어두운 콘셉트', 'H': '전통 공예·문양', 'I': '원과 반원', 'J': '사선 띠', 'K': '모듈 격자', 'L': '점 격자', 'M': '스위스 그리드'}
 # 계열마다 다른 것: 근거 장표 · 글꼴 역할 · 한 줄 소개 · 어울리는 자리 · 상징 부품(표지 · 목차 · 간지 · 맺음에 쓰는 이 계열의 얼굴)
 META = {
  'A': {'refs': '#9 · #10 · #11 · #12 · #90', 'roles': ('Galmuri11', 'Galmuri11', 'Galmuri11'),
@@ -50,6 +50,9 @@ META = {
  'K': {'refs': '기하 표지 씨앗 3', 'roles': ('Noto Sans KR', 'Noto Sans KR', 'Noto Sans KR'),
        'desc': '흰 바탕에 쪽빛 한 계열의 모듈 격자. 겨자는 한 장에 한 곳', 'fit': '수치 · 실적이 많은 보고, 정돈된 인상',
        'sig': '격자 칸(`.mods`)을 씁니다. 표지는 `.mods full`(4 × 5 격자, `<i>` 열여섯), 맺음은 `.mods fin`(3 × 3, `<i>` 아홉), 목차 · 간지는 `.mods row`: 칸 수 = 섹션 수, 지난 칸 `.done` · 지금 칸 `.now`.'},
+ 'M': {'refs': 'Swiss Motion Graphics 화면 녹화(2026-11-29)', 'roles': ('Pretendard', 'Pretendard', 'Pretendard'),
+       'desc': '옅은 회색 종이에 12칸 기둥 격자, 그로테스크 한 서체, 모두 왼쪽 축. 먹 · 회색에 빨강 한 곳', 'fit': '디자인 · 기획 연수, 단정하고 현대적인 설명회 · 보고',
+       'sig': '기둥 격자(`.cols`)를 씁니다. 표지는 `.cols full`(`<i>` 열둘 + 빨간 선 `<b>` + 따라가는 네모 `<u>` + 표지 숫자를 두 줄로 쓴 흰 종이 `<em>`), 맺음은 `.cols fin`(`<i>` 열둘 + `<b>`), 목차 · 간지는 `.cols row`: 기둥 수 = 섹션 수, 지난 기둥 `.done` · 지금 기둥 `.now`(간지에서만 빨강).'},
  'L': {'refs': '기하 표지 씨앗 4(대안 A)', 'roles': ('Noto Serif KR', 'IBM Plex Sans KR', 'Noto Serif KR'),
        'desc': '흰 바탕에 자주 한 계열의 점 격자와 가는 선, 명조 제목. 금빛은 한 장에 한 곳', 'fit': '정책 · 비전 보고, 차분하고 단정한 자리',
        'sig': '점 격자(`.pips`)를 씁니다. 표지는 `.pips full`(6 × 7 점, 오른쪽으로 갈수록 작아지고 금빛 점 하나가 남음, `<i>` 마흔둘), 맺음은 `.pips fin`(`<i>` 마흔둘), 목차 · 간지는 `.pips row`: 점 수 = 섹션 수, 지난 점 `.done` · 지금 점 `.now`.'},
@@ -103,6 +106,13 @@ def sig(fam, kind, i=0, n=5, num=''):
             return '<div class="%s %s"%s>%s</div>' % (cls, 'full' if kind == 'cover' else 'fin', hid, '<i></i>' * k)
         f = {'toc': lambda k: 'now' if k == i else '', 'divider': lambda k: 'done' if k < i else 'now' if k == i else ''}[kind]
         return '<div class="%s row"%s>%s</div>' % (cls, hid, cells(f))
+    if fam == 'M':   # 기둥 격자: 표지는 영상 오프닝(선 · 기둥 · 네모 · 흰 종이), 맺음은 기둥 + 선, 목차 · 간지는 섹션 수만큼 기둥
+        if kind == 'cover':
+            sheet = '<span>%s</span><span>%s</span>' % (num[:2], num[2:]) if len(num) == 4 else '<span>%s</span>' % num
+            return '<div class="cols full"%s>%s<b></b><u></u><em>%s</em></div>' % (hid, '<i></i>' * 12, sheet)
+        if kind == 'close': return '<div class="cols fin"%s>%s<b></b></div>' % (hid, '<i></i>' * 12)
+        f = {'toc': lambda k: 'now' if k == i else '', 'divider': lambda k: 'done' if k < i else 'now' if k == i else ''}[kind]
+        return '<div class="cols row"%s>%s</div>' % (hid, cells(f))
     if fam == 'D':
         if kind == 'divider': return '<div class="reg is-off"%s><b>%02d</b><i class="crop"></i></div>' % (hid, i)
         return '<div class="reg"%s><b>%s</b></div>' % (hid, {'cover': num, 'toc': '%02d' % i, 'close': '끝'}[kind])
@@ -255,18 +265,18 @@ def guide(fam=None):
     if one:
         L += ['## 5. 분위기 계열: %s %s' % (fam, NAMES[fam]), '', '%s. 어울리는 자리: %s. 자세한 규칙은 아래 \'디자인 규칙\'.' % (META[fam]['desc'], META[fam]['fit']), '']
     else:
-        L += ['## 5. 분위기 계열 열둘 (겉모습만 다르고 부품 이름은 같습니다)', '',
+        L += ['## 5. 분위기 계열 열셋 (겉모습만 다르고 부품 이름은 같습니다)', '',
               T([['계열', '겉모습', '어울리는 자리', '자세한 규칙 · 지시서']] + [['---'] * 4] +
                 [['**%s %s**' % (f, NAMES[f]), META[f]['desc'], META[f]['fit'], '%skit/%s.md' % (BASE, f)] for f in FAMS]), '',
               '계열을 정하면 그 계열의 지시서(위 주소)를 읽을 수 있을 때 읽고 \'디자인 규칙\'을 따릅니다. 읽을 수 없으면 이 안내만으로 만듭니다.', '']
     L += ['## 6. HTML 뼈대', '', '```html', shell(fam).strip(), '```', '',
-          '- `{계열}` 두 곳을 A ~ L 중 하나로 바꿉니다.' if not one else '- 공통 파일 두 줄은 그대로 둡니다.',
+          '- `{계열}` 두 곳을 A ~ M 중 하나로 바꿉니다.' if not one else '- 공통 파일 두 줄은 그대로 둡니다.',
           '- 열 때 인터넷이 필요합니다. AI 화면 안 미리보기에서 색 · 모양이 안 보여도 고치지 마세요(바깥 파일을 막는 미리보기가 있습니다). 내려받아 브라우저로 열면 정상입니다.', '',
           '## 7. 상징 부품 (표지 · 목차 · 간지 · 맺음에 넣는 계열의 얼굴)', '']
     if one:
         L += ['이 계열은 ' + META[fam]['sig'], '']
     else:
-        L += ['견본 코드(8)의 `<!-- 상징 부품 -->` 자리에 고른 계열의 코드를 넣습니다. 아래는 섹션이 5개이고 지금 2섹션일 때입니다. A · B · C · F와 기하 계열 I · J · K · L의 목차 · 간지는 칸(`<i>`) 수 = 섹션 수(5개까지), E · G · H는 그림이라 칸이 없고 상태 클래스(`s1`~`s5`)만 바꿉니다. I · J · K · L의 표지 · 맺음은 정해진 `<i>` 수를 그대로 씁니다.', '',
+        L += ['견본 코드(8)의 `<!-- 상징 부품 -->` 자리에 고른 계열의 코드를 넣습니다. 아래는 섹션이 5개이고 지금 2섹션일 때입니다. A · B · C · F와 기하 계열 I · J · K · L, M 스위스 그리드의 목차 · 간지는 칸(`<i>`) 수 = 섹션 수(5개까지), E · G · H는 그림이라 칸이 없고 상태 클래스(`s1`~`s5`)만 바꿉니다. I · J · K · L · M의 표지 · 맺음은 정해진 구성을 그대로 씁니다.', '',
               T([['계열', '표지', '목차(지금 2섹션)', '간지(지금 2섹션)', '맺음']] + [['---'] * 5] +
                 [['%s' % f] + ['`%s`' % sig(f, k, 2, 5, '2027') for k in ('cover', 'toc', 'divider', 'close')] for f in FAMS]), '',
               '\n'.join('- %s: %s' % (f, META[f]['sig']) for f in FAMS), '']

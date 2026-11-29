@@ -31,6 +31,7 @@
 | J | 사선 띠 | 무난한 | 격식 있게 정리해 보고할 때. 업무보고 · 계획 보고 | 검증된 세트 | https://szxv7704-dot.github.io/design-reference-gallery/kit/J.md | https://szxv7704-dot.github.io/design-reference-gallery/kit/J-set.html | https://szxv7704-dot.github.io/design-reference-gallery/styles/J.html |
 | K | 모듈 격자 | 무난한 | 수치 · 실적이 많은 보고를 정돈되게 보일 때 | 검증된 세트 | https://szxv7704-dot.github.io/design-reference-gallery/kit/K.md | https://szxv7704-dot.github.io/design-reference-gallery/kit/K-set.html | https://szxv7704-dot.github.io/design-reference-gallery/styles/K.html |
 | L | 점 격자 | 무난한 | 정책 · 비전을 차분하고 단정하게 전할 때 | 검증된 세트 | https://szxv7704-dot.github.io/design-reference-gallery/kit/L.md | https://szxv7704-dot.github.io/design-reference-gallery/kit/L-set.html | https://szxv7704-dot.github.io/design-reference-gallery/styles/L.html |
+| M | 스위스 그리드 | 단정한 | 디자인 · 기획 연수, 단정하고 현대적인 설명회 · 보고 | 검증된 세트 | https://szxv7704-dot.github.io/design-reference-gallery/kit/M.md | https://szxv7704-dot.github.io/design-reference-gallery/kit/M-set.html | https://szxv7704-dot.github.io/design-reference-gallery/styles/M.html |
 
 상태: **검증된 세트** = 10장 예시 · 다른 주제 시험 · 넘침 검사를 통과 / **확장 중** = 10장 예시는 있으나 검증이 끝나지 않음.
 
@@ -93,6 +94,11 @@
 - 유지할 것: 자주 한 계열 + 금빛 점 하나 / 점은 120px 격자 교차점에만 / 명조 제목 · 가는 선
 - 바꿔도 되는 것: 강조할 낱말이나 점 / 칸 수와 배치
 - 피할 것: 점 · 선을 규칙 없이 잇기 / 금빛을 글자색으로 쓰기(대비 부족)
+
+### M 스위스 그리드
+- 유지할 것: 12칸 기둥 격자 위, 모든 글을 왼쪽 축에 / 그로테스크 한 서체(Pretendard)로 크기 · 굵기만 바꾸기 / 먹 · 회색 + 빨강 한 곳, 모서리 · 그림자 없음
+- 바꿔도 되는 것: 강조할 낱말이나 수치 / 표지의 숫자(흰 종이)
+- 피할 것: 가운데 정렬 / 서체를 하나 더 쓰기 / 빨강을 두 곳 이상에
 
 ## 표지에서 넓힌 덱 (27벌)
 
@@ -224,6 +230,7 @@
 | J 사선 띠 | 번호 카드 | 낱말과 뜻 | 짝 줄 | 세로 단계 | 사람의 말 | 체크 목록 | 숫자 하나 크게 | 한 문장 |
 | K 모듈 격자 | 줄 목록 | 맞는 예와 아닌 예 | 전과 후 수치 | 단계 표 | 화면 짚기 | 질문과 보기 | 숫자 하나 크게 | 세 줄 |
 | L 점 격자 | 가로 이정표 | 세 요소로 풀기 | 짝 줄 | 단계 표 | 한 건 이야기 | 할 일과 조건 | 목표 대비 막대 | 네 칸 정리 |
+| M 스위스 그리드 | 줄 목록 | 낱말과 뜻 | 기준별 두 열 | 가로 세 칸 | 한 건 이야기 | 할 일과 조건 | 숫자 하나 크게 | 세 줄 |
 
 ## 그 밖
 

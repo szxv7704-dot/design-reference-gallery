@@ -3,6 +3,7 @@
 이 저장소의 `fonts/*.woff2`와, 빌드가 장표(`refs/*.html`)에 잘라 넣은 글꼴은 모두 **SIL Open Font License 1.1** 글꼴의 수정본(글자를 줄인 것)입니다. 라이선스 전문은 [`OFL.txt`](OFL.txt)에 있습니다.
 
 - 원본은 `scripts/fetch_fonts.py`가 [google/fonts](https://github.com/google/fonts)의 `ofl/` 디렉터리에서 받습니다(원본 ttf는 저장소 밖).
+- 예외: Pretendard(M 스위스 그리드)는 google/fonts에 없어 [orioncactus/pretendard](https://github.com/orioncactus/pretendard) 1.3.9 배포판(npm `pretendard`, OFL)의 정적 otf에서 `scripts/pack_fonts.py`와 같은 방법으로 줄였습니다. 배포판 LICENSE의 예약 이름 문구를 이름표 0에 옮겨 적고 글꼴 이름을 바꿨습니다.
 - 줄인 글꼴에도 이름표 0(저작권) · 13(라이선스) · 14(라이선스 주소)를 남기고, 장표 HTML의 글꼴 앞에는 사람이 읽는 고지 주석을 붙입니다(OFL 조건 2).
 - 저작권 문구에 **예약 이름**(Reserved Font Name)이 있고 그것이 글꼴 이름에 들어 있으면, 수정본의 글꼴 이름에서 `DRG`로 바꿉니다(OFL 조건 3). 장표 CSS에서 부르는 이름은 그대로입니다.
 - 나눔 글꼴 일부는 파일 안 라이선스 칸에 `NHN Corporation`만 적혀 있지만, google/fonts에서 `OFL.txt`와 함께 OFL로 배포되는 파일입니다.
@@ -35,6 +36,7 @@
 | NotoSansKR | 400 · 500 · 600 · 700 · 900 | (c) 2014-2021 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'. | Source | SIL OFL 1.1 |
 | NotoSerifKR | 200 · 300 · 500 · 600 · 700 · 800 · 900 | (c) 2017-2024 Adobe (http://www.adobe.com/). | — | SIL OFL 1.1 |
 | Orbit | 400 | Copyright 2022 The Orbit Project Authors (https://github.com/JAMO-TYPEFACE/Orbit) | — | SIL OFL 1.1 |
+| Pretendard | 400 · 500 · 700 · 800 | Copyright (c) 2021, Kil Hyung-jin (https://github.com/orioncactus/pretendard), with Reserved Font Name 'Pretendard'. | Pretendard | SIL OFL 1.1 |
 | RedHatMono | 500 · 600 | Copyright 2024 The Red Hat Project Authors (https://github.com/RedHatOfficial/RedHatFont) | — | SIL OFL 1.1 |
 | SairaCondensed | 500 · 700 · 800 | Copyright 2016 The Saira Project Authors (omnibus.type@gmail.com), with reserved font name "Saira". | Saira | SIL OFL 1.1 |
 | SairaSemiCondensed | 500 · 600 · 700 | Copyright 2016 The Saira Project Authors (omnibus.type@gmail.com), with reserved font name "Saira". | Saira | SIL OFL 1.1 |

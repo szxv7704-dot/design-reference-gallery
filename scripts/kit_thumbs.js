@@ -4,7 +4,7 @@
 const { chromium } = require('playwright'); const path = require('path'); const fs = require('fs'); const { execFileSync } = require('child_process');
 const ROOT = path.resolve(__dirname, '..'), OUT = path.join(ROOT, 'kit', 'thumbs');
 (async () => {
-  const fams = process.argv.slice(2).length ? process.argv.slice(2) : fs.readdirSync(path.join(ROOT, 'kit')).filter(f => /^[A-L]\.design\.md$/.test(f)).map(f => f[0]);
+  const fams = process.argv.slice(2).length ? process.argv.slice(2) : fs.readdirSync(path.join(ROOT, 'kit')).filter(f => /^[A-M]\.design\.md$/.test(f)).map(f => f[0]);
   fs.mkdirSync(OUT, { recursive: true });
   fs.readdirSync(OUT).filter(f => fams.includes(f.split('-')[0])).forEach(f => fs.unlinkSync(path.join(OUT, f)));
   const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1920, height: 1080 } });
