@@ -505,23 +505,8 @@ html,body{margin:0;height:100%;background:#22262C;color:var(--ink);font-family:v
 .d-flip .b b small{font-size:.4em;margin-left:.5cqw}
 .d-flip .b span{margin-top:2.4cqw;font:600 3.6cqw var(--fb);opacity:.85}
 
-/* ── ⑨ 줌 스루: 지금 장면의 동그란 구멍으로 다가가 지나가면 다음 장면 ── */
-.d-thru{background:#0F1B33}
-.d-thru .sB{position:absolute;inset:0;background:radial-gradient(circle at 50% 60%,#2C4588,#0F1B33 72%);color:#fff;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:2cqw;transform-origin:50% 60%}
-.d-thru .sB .k{font:700 5cqw var(--fm);color:#A9BEFF;letter-spacing:.08em}
-.d-thru .sB b{font:900 9.4cqw/1.15 var(--ft)}
-.d-thru .sB i{position:absolute;left:var(--x);top:var(--y);width:1.3cqw;height:1.3cqw;border-radius:50%;background:#fff;opacity:.85}
-.d-thru .sA{position:absolute;inset:0;padding:9% 8%;background:#F4EFE6;transform-origin:50% 60%;opacity:0;
-  -webkit-mask:radial-gradient(circle 15cqw at 50% 60%,transparent 98%,#000 100%);mask:radial-gradient(circle 15cqw at 50% 60%,transparent 98%,#000 100%)}
-.d-thru .sA .k{display:block;font:600 4cqw var(--fm);color:#9A6B3C}
-.d-thru .sA b{display:block;margin-top:2cqw;font:900 8.6cqw/1.15 var(--ft);color:#2A2118}
-.d-thru .hl{position:absolute;left:50%;top:60%;width:30cqw;height:30cqw;margin:-15cqw 0 0 -15cqw;border-radius:50%;box-shadow:0 0 0 1.2cqw var(--g9);transform-origin:50% 50%;opacity:0}
-.d-thru .hl span{position:absolute;left:50%;top:calc(100% + 3cqw);transform:translateX(-50%);font:700 4cqw var(--fb);color:var(--g9);white-space:nowrap}
-.play .d-thru .sA{animation:thruA 2.8s cubic-bezier(.7,0,.9,.5) .2s both}
-.play .d-thru .hl{animation:thruA 2.8s cubic-bezier(.7,0,.9,.5) .2s both}
-.play .d-thru .sB{animation:thruB 2.8s cubic-bezier(.3,0,.2,1) .2s both}
-@keyframes thruA{0%,42%{opacity:1;transform:none}98%{opacity:1;transform:scale(9)}100%{opacity:0;transform:scale(9)}}
-@keyframes thruB{0%,42%{transform:scale(.42)}100%{transform:none}}
+/* ── ⑨ 줌 스루: '고맙습니다.'의 ㅁ 속으로 다가가면 ㅁ이 입이 되고, 입 안을 지나 다음 장면(캔버스 · JS Thru) ── */
+.d-thru,.d-thru .cv3{background:#F6F1E7}
 
 /* ── ⑨ 사선 패널 교체: 같은 기울기의 판이 왼쪽에서 쓸고 지나가며 다음 담당으로 ── */
 .d-slash .pn{position:absolute;inset:0;padding:9% 9% 10%;background:var(--c);color:#fff;display:flex;flex-direction:column;justify-content:flex-end;gap:1.6cqw}
@@ -656,7 +641,7 @@ html,body{margin:0;height:100%;background:#22262C;color:var(--ink);font-family:v
     <a class="grp g6" style="--i:5" data-go="8"><span class="n">⑥ · 8쪽</span><h3>소리 모션</h3><p>팡·칙칙폭폭처럼 소리가 보이게 움직인다</p><ol><li>팡! 터뜨리기<small>하늘 가득 불꽃</small></li><li>칙칙폭폭 지나가기<small>글자·숫자 열차</small></li><li>또롱또롱 떨어지기<small>한 방울씩 생김</small></li><li>쿵! 내려앉기<small>무게로 결론</small></li><li>타이포 조립<small>탁탁 맞춰지는 글자</small></li></ol><span class="go">열기 →</span></a>
     <a class="grp g7" style="--i:6" data-go="9"><span class="n">⑦ · 9쪽</span><h3>흐름·시선</h3><p>어디로 흐르고 어디를 볼지 보여 준다</p><ol><li>흐름 띠<small>어디로 가는지</small></li><li>점 다시 모으기<small>섞였다가 갈라지기</small></li><li>시선 넘기기<small>지금 말하는 곳만</small></li><li>한 바퀴 돌기<small>한 해가 지나감</small></li></ol><span class="go">열기 →</span></a>
     <a class="grp g8" style="--i:7" data-go="10"><span class="n">⑧ · 10쪽</span><h3>표시·뒤집기</h3><p>짚어 주고 뒤집어 기억에 남긴다</p><ol><li>출발판 넘김<small>타다닥 숫자판</small></li><li>동그라미 치기<small>펜으로 짚기</small></li><li>카드 뒤집기<small>질문 → 답</small></li></ol><span class="go">열기 →</span></a>
-    <a class="grp g9" style="--i:8" data-go="11"><span class="n">⑨ · 11쪽</span><h3>장면 잇기</h3><p>장을 넘기지 않고 이어서 들어간다</p><ol><li>줌 스루<small>구멍을 지나 다음 장면</small></li><li>사선 패널 교체<small>쓸고 지나가며 바뀜</small></li><li>선이 모여 줌<small>한 점으로 모이기</small></li><li>카드 더미 펼치기<small>모았다가 부채처럼</small></li></ol><span class="go">열기 →</span></a>
+    <a class="grp g9" style="--i:8" data-go="11"><span class="n">⑨ · 11쪽</span><h3>장면 잇기</h3><p>장을 넘기지 않고 이어서 들어간다</p><ol><li>줌 스루<small>글자 속으로 들어가 다음 장면</small></li><li>사선 패널 교체<small>쓸고 지나가며 바뀜</small></li><li>선이 모여 줌<small>한 점으로 모이기</small></li><li>카드 더미 펼치기<small>모았다가 부채처럼</small></li></ol><span class="go">열기 →</span></a>
     <a class="grp g10" style="--i:9" data-go="12"><span class="n">⑩ · 12쪽</span><h3>형태·렌즈</h3><p>모양이 바뀌는 순간 말이 바뀐다</p><ol><li>도형 쌓기<small>쌓여서 하나로</small></li><li>회전 글자 막대<small>돌면 다른 말</small></li><li>렌즈 속 장면<small>들여다보면 다른 것</small></li></ol><span class="go">열기 →</span></a>
   </div>
   <div class="offs"><b>13쪽</b> 무엇을 고를까 · 쓰는 원칙 4가지 · 화면 밖 와우(청중 참여 · 실물 시연)</div>
@@ -975,12 +960,10 @@ html,body{margin:0;height:100%;background:#22262C;color:var(--ink);font-family:v
   <div class="head"><div><span class="chip"><b>9</b>장면 잇기</span><h2>장을 넘기지 말고, 이어서 들어간다</h2></div><div class="meta">기법 4</div></div>
   <div class="cards c4">
     <article class="card"><div class="demo d-thru">
-        <div class="sB"><span class="k">2027</span><b>새 학기가<br>시작됩니다</b><i style="--x:12%;--y:18%"></i><i style="--x:28%;--y:10%"></i><i style="--x:80%;--y:14%"></i><i style="--x:90%;--y:34%"></i><i style="--x:8%;--y:62%"></i><i style="--x:86%;--y:74%"></i><i style="--x:18%;--y:86%"></i><i style="--x:64%;--y:90%"></i><i style="--x:46%;--y:8%"></i><i style="--x:70%;--y:24%"></i></div>
-        <div class="sA"><span class="k">2026 돌아보기</span><b>한 해 동안<br>142교와 함께</b></div>
-        <div class="hl"><span>2027로</span></div>
-      </div><p class="steps"><i>①</i> 지금 장면 → <i>②</i> 동그라미로 다가감 → <i>③</i> 지나가면 다음 장면</p>
-      <h3>줌 스루<small>구멍을 지나 다음 장면</small></h3><p class="why">장을 넘기는 대신 다음 장면 '안으로' 들어간다. 이야기가 끊기지 않는다.</p>
-      <dl><dt>쓰는 곳</dt><dd>표지 → 본론, 현황 → 계획, 올해 → 내년</dd><dt>주의</dt><dd>덱 전체에 한 번. 구멍은 다음 장면과 이어지는 것(숫자 0, 창, 렌즈)으로</dd><dt>PPT</dt><dd>구멍 뚫은 도형(도형 빼기)을 아주 크게 키운 장 + 모핑 전환</dd></dl></article>
+        <div class="cv3" data-js="thru"><canvas></canvas></div>
+      </div><p class="steps"><i>①</i> 고맙습니다 → <i>②</i> ㅁ이 입으로 → <i>③</i> 입 안을 지나 Go</p>
+      <h3>줌 스루<small>글자 속으로 들어가 다음 장면</small></h3><p class="why">글자 하나가 문이 되어, 이야기가 끊기지 않고 이어진다.</p>
+      <dl><dt>쓰는 곳</dt><dd>마무리 → 다음 행동, 표지 → 본론</dd><dt>주의</dt><dd>덱에 한 번. 구멍은 ㅁ · ㅇ · 0 같은 글자 속 빈칸</dd><dt>PPT</dt><dd>글자를 도형으로 바꿔 ㅁ만 떼어 내고 모핑 전환</dd></dl></article>
     <article class="card"><div class="demo d-slash">
         <div class="pn" style="--c:#6E1F29"><em>01</em><span>기획 담당</span><b>업무 경감 총괄</b><small>줄일 일을 고르고 일정을 짭니다</small></div>
         <div class="pn" style="--c:#A8323E"><em>02</em><span>교육과정 담당</span><b>수업 시간 지키기</b><small>행사 · 공문을 수업 밖으로</small></div>
@@ -1174,7 +1157,8 @@ html,body{margin:0;height:100%;background:#22262C;color:var(--ink);font-family:v
     fw(el, end) { el._e = el._e || Fireworks(el); end ? el._e.final() : el._e.run(); },
     asm(el, end) { el._e = el._e || Assembly(el); end ? el._e.final() : el._e.run(); },
     train(el, end) { el._e = el._e || Train(el); end ? el._e.final() : el._e.run(); },
-    thud(el, end) { el._e = el._e || Thud(el); end ? el._e.final() : el._e.run(); }
+    thud(el, end) { el._e = el._e || Thud(el); end ? el._e.final() : el._e.run(); },
+    thru(el, end) { el._e = el._e || Thru(el); end ? el._e.final() : el._e.run(); }
   };
 
 
@@ -1529,6 +1513,117 @@ html,body{margin:0;height:100%;background:#22262C;color:var(--ink);font-family:v
       if (la > 0) { g.save(); g.globalAlpha = la; g.fillStyle = '#B9B0A3'; g.font = '600 ' + Math.round(f * .16) + 'px "Noto Sans KR"'; g.textAlign = 'center'; try { g.letterSpacing = Math.round(f * .05) + 'px'; } catch (e) {} g.fillText('그래서 결론은', W / 2, gy - words[0].asc - f * .42); g.restore(); }
     };
     return Loop(build, draw, TL + 3.2, ['400 40px ' + BHS, '600 20px "Noto Sans KR"']);
+  }
+
+  // ── 줌 스루: '고맙습니다.'의 ㅁ 속으로 → 다른 글자는 빨려 들고 ㅁ이 귀여운 입이 됨 → 입 안을 지나 → Go ──
+  // 글자 윤곽은 Gothic A1 Black(scripts/thru_glyphs.py 가 만든 THRU_GLYPH, 글꼴 단위 · y 위로)이라 글꼴을 기다리지 않는다.
+  const THRU_GLYPH = {"chars":[{"ch":"고","w":1044,"d":"M45 10L45 153L355 153L355 488L521 488L521 153L995 153L995 10ZM162 670L162 815L895 815Q895 682 879.5 527.5Q864 373 842 262L681 262Q734 503 734 670Z"},{"ch":"맙","w":1044,"d":"M199 -82L199 337L356 337L356 256L727 256L727 337L885 337L885 -82ZM356 52L727 52L727 135L356 135ZM722 365L722 890L885 890L885 684L1000 684L1000 535L885 535L885 365Z","mo":[95,398,95,848,598,848,598,398],"mi":[252,522,442,522,442,723,252,723]},{"ch":"습","w":1044,"d":"M174 -83L174 313L332 313L332 238L714 238L714 313L872 313L872 -83ZM332 46L714 46L714 122L332 122ZM45 355L45 490L995 490L995 355ZM88 640Q150 655 206.5 675Q263 695 319.5 723.5Q376 752 409.5 789.5Q443 827 443 868L443 888L603 888L603 867Q603 828 637 791Q671 754 727 725.5Q783 697 840 676Q897 655 956 640L884 522Q783 548 680 594.5Q577 641 523 696Q470 639 363 589.5Q256 540 157 521Z"},{"ch":"니","w":1044,"d":"M748 -92L748 890L913 890L913 -92ZM138 121L138 815L298 815L298 264L324 264Q480 264 680 288L680 153Q476 121 190 121Z"},{"ch":"다","w":1044,"d":"M693 -92L693 890L859 890L859 523L1000 523L1000 364L859 364L859 -92ZM117 112L117 804L572 804L572 665L275 665L275 251L297 251Q467 251 640 272L640 142Q430 112 160 112Z"},{"ch":".","w":398,"d":"M101 0L101 178L298 178L298 0Z"}],"go":[{"x":0,"d":"M36 410Q36 597 138.5 717Q241 837 413 837Q480 837 537 814.5Q594 792 630.5 756Q667 720 689 689Q711 658 723 628L580 583Q564 607 553 621Q542 635 521 655Q500 675 473.5 684.5Q447 694 414 694Q317 694 262 617Q207 540 207 410Q207 280 264 202Q321 124 408 124Q481 124 524.5 162Q568 200 577 264Q581 290 581 325L399 325L399 467L742 467L742 0L629 0L614 62Q547 -18 402 -18Q247 -18 141.5 98.5Q36 215 36 410Z"},{"x":788,"d":"M195 301Q195 202 232 160Q269 118 314 118Q333 118 351.5 126.5Q370 135 389 153.5Q408 172 420 210.5Q432 249 432 301Q432 354 420.5 392Q409 430 389.5 449Q370 468 351.5 476Q333 484 314 484Q269 484 232 442.5Q195 401 195 301ZM31 301Q31 363 47 418.5Q63 474 95.5 520Q128 566 184.5 593Q241 620 314 620Q387 620 443 593Q499 566 531.5 520Q564 474 580 418.5Q596 363 596 301Q596 261 589 221.5Q582 182 562.5 137.5Q543 93 513 59.5Q483 26 431.5 4Q380 -18 314 -18Q249 -18 198 3Q147 24 116 56.5Q85 89 65.5 132.5Q46 176 38.5 217Q31 258 31 301Z"}],"goW":1414};
+  function Thru(root) {
+    const cv = root.querySelector('canvas'), g = cv.getContext('2d'), G = THRU_GLYPH;
+    const BG = '#F6F1E7', INK = '#1C1C1F', MOUTH = '#CC4052', BACK = '#8C1F33', TONGUE = '#FF8F9E', TEETH = '#FFFFF8', DARK = '#0D080A', GOLD = '#FFD43B', GOSH = '#E84759';
+    const cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), seg = (t, a, b) => cl((t - a) / (b - a)), lerp = (a, b, k) => a + (b - a) * k;
+    const eio = k => k * k * (3 - 2 * k), eo3 = k => 1 - (1 - k) ** 3, ei3 = k => k * k * k, eio5 = k => k < .5 ? 16 * k ** 5 : 1 - (-2 * k + 2) ** 5 / 2;
+    const back = (k, s = 1.9) => { k -= 1; return 1 + (s + 1) * k ** 3 + s * k ** 2; };
+    const elastic = k => k <= 0 ? 0 : k >= 1 ? 1 : 2 ** (-10 * k) * Math.sin((k * 10 - .75) * 2 * Math.PI / 3) + 1;
+    // 글자 배치(글꼴 단위)
+    let ax = 0; const CH = G.chars.map(c => { const o = Object.assign({}, c, { x0: ax, p: new Path2D(c.d) }); ax += c.w; return o; }); const TW = ax;
+    const M = CH[1], pairs = a => { const r = []; for (let i = 0; i < a.length; i += 2) r.push([a[i] + M.x0, a[i + 1]]); return r; };
+    const MO = pairs(M.mo), MI = pairs(M.mi), xs = MO.map(p => p[0]), ys = MO.map(p => p[1]);
+    const MC = [(Math.min(...xs) + Math.max(...xs)) / 2, (Math.min(...ys) + Math.max(...ys)) / 2], MH = Math.max(...ys) - Math.min(...ys), K = MH / 422;
+    const TC = [TW / 2 - 40, 400], FC = [MC[0], MC[1] + 120 * K], THR = [MC[0], MC[1] - 30 * K];
+    // ㅁ(네모) → 입: 가운데에서 같은 각도로 잰 거리끼리 섞는다
+    const N = 180, ANG = Array.from({ length: N }, (_, i) => 2 * Math.PI * i / N);
+    const ray = (P, a) => { const dx = Math.cos(a), dy = Math.sin(a); let best = Infinity;
+      for (let i = 0; i < P.length; i++) { const [x1, y1] = P[i], [x2, y2] = P[(i + 1) % P.length], ex = x2 - x1, ey = y2 - y1, den = dx * ey - dy * ex; if (Math.abs(den) < 1e-9) continue;
+        const t = ((x1 - MC[0]) * ey - (y1 - MC[1]) * ex) / den, u = ((x1 - MC[0]) * dy - (y1 - MC[1]) * dx) / den; if (t > 0 && u >= -1e-6 && u <= 1 + 1e-6) best = Math.min(best, t); }
+      return best; };
+    const mouth = Array.from({ length: 600 }, (_, i) => { const t = 2 * Math.PI * i / 600, c = Math.cos(t), s = Math.sin(t);
+      return [MC[0] + 215 * K * Math.sign(c) * Math.abs(c) ** .92, MC[1] + 40 * K + (s >= 0 ? 70 * K * s : -210 * K * Math.abs(s) ** .85)]; });
+    const RO0 = ANG.map(a => ray(MO, a)), RI0 = ANG.map(a => ray(MI, a)), RI1 = ANG.map(a => ray(mouth, a)), RO1 = RI1.map(r => r + 30 * K);
+    // 별(늘 같은 자리)
+    let sd = 7; const rnd = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
+    const STARS = Array.from({ length: 90 }, () => [rnd() * 2 * Math.PI, .15 + rnd() * .85, 14 + rnd() * 20, rnd() * 6.28, rnd()]);
+    let W, H, S0, S1, SF, S2;
+    const build = () => { [W, H] = fitCanvas(root, cv, g);
+      S0 = Math.min(W * .76 / TW, H * .5 / 970); S1 = Math.min(H * .7 / MH, W * .6 / MH); SF = Math.min(H / (964 * K), W / (1000 * K)); S2 = S1 * 34; };
+    const cam = t => {
+      const k1 = eio5(seg(t, 1.25, 2.75)), kf = eio5(seg(t, 2.55, 3.35)), k2 = ei3(seg(t, 3.95, 5.05)), kp = eo3(seg(t, 1.25, 2.4));
+      let s = Math.exp(lerp(Math.log(S0), Math.log(S1), k1)) * (1 - .035 * Math.sin(Math.PI * seg(t, .95, 1.4)));
+      s = Math.exp(lerp(Math.log(s), Math.log(SF), kf)) * (1 + .02 * Math.sin(Math.PI * seg(t, 3.35, 3.95)));
+      s = Math.exp(lerp(Math.log(s), Math.log(S2), k2));
+      let fx = lerp(TC[0], MC[0], kp), fy = lerp(TC[1], MC[1], kp);
+      fx = lerp(fx, FC[0], kf); fy = lerp(fy, FC[1], kf);
+      return [s, lerp(fx, THR[0], k2), lerp(fy, THR[1], k2)];
+    };
+    const poly = (P, ccw) => { g.moveTo(P[0][0], P[0][1]); for (let i = 1; i < P.length; i++) g.lineTo(P[i][0], P[i][1]); g.closePath(); };
+    const star = (x, y, r, rot) => { g.beginPath(); for (let i = 0; i < 8; i++) { const a = rot + i * Math.PI / 4, rr = i % 2 ? r * .38 : r; g.lineTo(x + rr * Math.cos(a), y + rr * Math.sin(a)); } g.closePath(); };
+    const words = t => {
+      g.fillStyle = BG; g.fillRect(0, 0, W, H);
+      const [s, fx, fy] = cam(t), suck = ei3(seg(t, 1.3, 2.35)), morph = seg(t, 2.45, 3.25), mk = morph > 0 ? back(morph, 1.4) : 0;
+      g.save(); g.translate(W / 2, H / 2); g.scale(s, -s); g.translate(-fx, -fy);
+      // 다른 글자: ㅁ 쪽으로 돌며 빨려 들어감
+      const pulled = (p, x0, cx, delay) => {
+        let k = suck > delay ? cl((suck - delay) / (1 - delay)) : 0; if (k >= 1) return; k = ei3(k);
+        g.save(); g.translate(MC[0], MC[1]); g.rotate(k * .9 * (cx > MC[0] ? 1 : -1)); g.scale(1 - k, 1 - k); g.translate(-MC[0] + (MC[0] - cx) * k * .6 + x0, -MC[1]);
+        g.globalAlpha = 1 - k; g.fillStyle = INK; g.fill(p); g.restore();
+      };
+      CH.forEach((c, i) => {
+        const k = seg(t, .05 + i * .07, .6 + i * .07); if (k <= 0) return;
+        g.save(); g.translate(0, (1 - back(k)) * -260);
+        pulled(c.p, c.x0, c.x0 + c.w * (c === M ? .65 : .5), c === M ? .25 : 0); g.restore();
+      });
+      // ㅁ → 입
+      const k0 = seg(t, .12, .67); if (k0 > 0) {
+        const dy = k0 < 1 ? (1 - back(k0)) * -260 : 0, cx = MC[0], cy = MC[1] + dy;
+        const jp = seg(t, 3.25, 3.85), jaw = 1 + .1 * Math.sin(2 * Math.PI * jp) * (1 - jp);
+        const outer = ANG.map((a, i) => { const r = lerp(RO0[i], RO1[i], mk); return [cx + r * Math.cos(a), cy + r * Math.sin(a)]; });
+        const inner = ANG.map((a, i) => { const r = lerp(RI0[i], RI1[i], mk), sy = Math.sin(a); return [cx + r * Math.cos(a), cy + r * sy * (sy < 0 ? jaw : 1)]; });
+        const ia = eio(seg(t, 2.45, 2.95)), m = Math.max(mk, .01);
+        if (ia > 0) {
+          g.save(); g.beginPath(); poly(inner); g.clip(); g.globalAlpha = ia;
+          g.fillStyle = MOUTH; g.fill();
+          const R = 150 * K * mk + 1, gr = g.createRadialGradient(THR[0], THR[1] + dy, 0, THR[0], THR[1] + dy, R);
+          gr.addColorStop(0, BACK); gr.addColorStop(.45, BACK); gr.addColorStop(1, 'rgba(204,64,82,0)'); g.fillStyle = gr; g.fillRect(THR[0] - R, THR[1] + dy - R, R * 2, R * 2);
+          g.beginPath(); g.ellipse(cx, cy - 150 * K * m, 150 * K * m, 90 * K * m, 0, 0, 2 * Math.PI); g.fillStyle = TONGUE; g.fill();
+          g.globalAlpha = ia * .35; g.strokeStyle = MOUTH; g.lineWidth = 10 * K; g.lineCap = 'round';
+          g.beginPath(); g.moveTo(cx, cy - 100 * K * mk); g.lineTo(cx, cy - 145 * K * mk); g.stroke(); g.globalAlpha = ia;
+          const tw = 54 * K, th = 52 * K * mk, r = Math.min(14 * K, th), top = cy + 130 * K; g.fillStyle = TEETH;
+          [-1, 1].forEach(sx => { const x0 = cx + (sx > 0 ? 4 * K : -4 * K - tw); g.beginPath(); g.moveTo(x0, top); g.lineTo(x0, top - th + r); g.quadraticCurveTo(x0, top - th, x0 + r, top - th);
+            g.lineTo(x0 + tw - r, top - th); g.quadraticCurveTo(x0 + tw, top - th, x0 + tw, top - th + r); g.lineTo(x0 + tw, top); g.closePath(); g.fill(); });
+          g.restore();
+        }
+        g.beginPath(); poly(outer); poly(inner); g.fillStyle = INK; g.fill('evenodd');
+        // 눈 · 볼
+        const ek = seg(t, 2.85, 3.45); if (ek > 0) {
+          const es = elastic(ek), blink = 1 - .9 * Math.sin(Math.PI * seg(t, 3.62, 3.76));
+          [-1, 1].forEach(sx => { g.save(); g.translate(cx + sx * 175 * K, cy + 330 * K); g.scale(es, es * blink);
+            g.beginPath(); g.ellipse(0, 0, 50 * K, 62.5 * K, 0, 0, 2 * Math.PI); g.fillStyle = INK; g.fill();
+            g.fillStyle = '#fff'; g.beginPath(); g.arc(-16 * K, 22 * K, 17 * K, 0, 2 * Math.PI); g.arc(14 * K, -18 * K, 8 * K, 0, 2 * Math.PI); g.fill(); g.restore(); });
+          const bk = eo3(seg(t, 3, 3.5));
+          [-1, 1].forEach(sx => { g.beginPath(); g.ellipse(cx + sx * 330 * K, cy + 190 * K, 70 * K * (.6 + .4 * bk), 42 * K * (.6 + .4 * bk), 0, 0, 2 * Math.PI); g.fillStyle = 'rgba(255,140,153,' + .55 * bk + ')'; g.fill(); });
+        }
+      }
+      g.restore();
+      const v = ei3(seg(t, 4.8, 5.05)); if (v > 0) { g.globalAlpha = v; g.fillStyle = DARK; g.fillRect(0, 0, W, H); g.globalAlpha = 1; }
+    };
+    const goScene = lt => {
+      g.fillStyle = DARK; g.fillRect(0, 0, W, H);
+      const u = H / 1080, warp = eo3(cl(lt / 1.1));
+      STARS.forEach(([a, d0, r, rot, ph]) => {
+        const dist = lerp(.02, d0, warp) * 1150 * u, x = W / 2 + dist * Math.cos(a) * 1.15 * Math.max(1, W / H / 1.78), y = H / 2 + dist * Math.sin(a) * .75;
+        let rr = r * u * lerp(.2, 1, warp) * (.65 + .35 * Math.sin(lt * 5 + ph * 6.28));
+        if (lt > .6 && Math.abs(x - W / 2) < 330 * u && Math.abs(y - H / 2) < 200 * u) rr = 0;
+        if (rr <= 0) return; star(x, y, rr, rot + lt * .6); g.globalAlpha = cl(lt * 3) * (.55 + .45 * ph); g.fillStyle = GOLD; g.fill(); });
+      g.globalAlpha = 1;
+      const k = seg(lt, .3, 1); if (k <= 0) return;
+      const sc = elastic(k) * (1 + .02 * Math.sin(Math.max(0, lt - 1) * 3)), gs = Math.min(.74 * u, W * .6 / G.goW) * sc;
+      g.save(); g.translate(W / 2, H * .52); g.rotate((1 - eo3(k)) * -.5); g.scale(gs, -gs); g.translate(-G.goW / 2, -360);
+      G.go.forEach(c => { c.p = c.p || new Path2D(c.d); });
+      [[34, -34, GOSH], [0, 0, GOLD]].forEach(([ox, oy, col]) => { g.save(); g.translate(ox, oy); g.fillStyle = col; G.go.forEach(c => { g.save(); g.translate(c.x, 0); g.fill(c.p); g.restore(); }); g.restore(); });
+      g.restore();
+    };
+    const draw = t => t < 5.05 ? words(t) : goScene(t - 5.05);
+    return Loop(build, draw, 7.8, []);
   }
 
   // 비포/애프터 끌기
