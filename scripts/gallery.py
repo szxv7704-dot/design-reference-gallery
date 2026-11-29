@@ -2,7 +2,7 @@
 #   index.html        첫 화면: 카드 넷(발표자료 고르기 · 인쇄 · 홍보물 고르기 · 아이콘 고르기 · AI에게 맡기기)
 #   present.html      발표자료 고르기: 컨셉 정하기(concept.html) · 본문 지정하기(body.html) · 와우 포인트 적용하기(wow.html)
 #   concept.html      스타일 세트 12(무난한 기하 넷이 앞) · 표지에서 넓힌 덱 27 · styles/{id}.html 스타일 하나
-#   wow.html          와우 포인트 38(기법 하나 = 덱 하나, wow/{번호}.html — scripts/wow.py)
+#   wow.html          와우 포인트 39(기법 하나 = 덱 하나, wow/{번호}.html — scripts/wow.py) · 완성 덱에 한 줄로 넣는 기법(apply)은 wow/parade.html 로 이어 줌
 #   print.html · icons.html · ai.html
 #   catalog.md        AI가 읽는 차례: 적용 순서 · 스타일 목록 · 구성 목록
 # 원천: data/styles.json · data/roles.json · data/patterns.json · data/kit_slides.json · data/rounds.json. 화면과 AI용 목록이 같은 데이터에서 나온다.
@@ -386,12 +386,15 @@ sizes['print'] = page('print.html', '인쇄 · 홍보물 고르기 — 발표 �
 
 # ── wow.html: 와우 포인트 적용하기(기법 하나 = 덱 하나, scripts/wow.py) ──
 WOW = J('data', 'wow.json')
+JOSA = lambda w: '은' if 0xAC00 <= ord(w[-1]) <= 0xD7A3 and (ord(w[-1]) - 0xAC00) % 28 else '는'   # 받침 있으면 '은'
 B = ['<p class="crumb"><a href="present.html">← 발표자료 고르기</a></p><h1>와우 포인트 적용하기</h1><p class="lead">청중이 "와" 하는 순간을 만드는 기법 %d가지. 기법마다 덱 하나(표지 · 크게 보기 · 쓰는 법)라서, 누르면 실제로 움직이는 모습부터 봅니다.</p>' % len(WOW)]
 for g in dict.fromkeys(w['g'] for w in WOW):
     ws = [w for w in WOW if w['g'] == g]
     B.append('<h2>%s <small>%d가지</small></h2><div class="wowg">%s</div>' % (E(ws[0]['gname']), len(ws), ''.join(
         '<a href="wow/%s.html" target="_blank" rel="noopener"><img src="wow/thumbs/%s-2.jpg" alt="%s" loading="lazy" width="640" height="360"><b>%s<small>%s</small></b><p>%s</p><p class="w">%s</p></a>' % (
             w['no'], w['no'], E(w['name']), E(w['name']), E(w['small']), E(w['why']), ('이럴 때 · ' + E(' · '.join(w['when']))) if w['when'] else '') for w in ws)))
+    for w in ws:
+        if w.get('apply'): B.append('<p class="note"><b>%s</b>%s 완성한 HTML 덱 맨 끝(&lt;/body&gt; 앞)에 한 줄로 넣습니다 — 덱의 뒷장을 그대로 떠서 씁니다. <code>%s</code> · <a href="wow/parade.html" target="_blank" rel="noopener">갤러리 덱에 넣어 보기</a></p>' % (E(w['name']), JOSA(w['name']), E(w['apply'])))
 B.append('<p class="note">%d가지를 한 덱에 모아 보려면 <a href="wow/wow.html" target="_blank" rel="noopener">한눈에 보기(13장)</a>.</p>' % len(WOW))
 sizes['wow'] = page('wow.html', '와우 포인트 적용하기 — 발표 디자인 라이브러리', '발표 연출 기법 %d가지, 기법 하나마다 덱 하나.' % len(WOW), 'present.html', '\n'.join(B))
 
@@ -499,7 +502,7 @@ C += ['']
 C += ['## 와우 포인트 (%d가지, 기법 하나 = 덱 하나)' % len(WOW), '', '발표 연출 기법. 덱마다 3장(표지 · 크게 보기 · 쓰는 법). 한 발표에 한두 번만 쓴다.', '',
       '| 번호 | 기법 | 묶음 | 한 줄 | 이럴 때 | 쓰는 곳 | 덱 |', '|---|---|---|---|---|---|---|']
 for w in WOW: C.append('| %s | %s | %s | %s | %s | %s | %swow/%s.html |' % (w['no'], w['name'], w['gname'], w['why'], ' / '.join(w['when']) or '—', w['use'].get('쓰는 곳', ''), BASE, w['no']))
-C += ['']
+C += [''] + ['- **%s %s%s 덱을 다 만든 뒤 한 줄로 넣는다**: HTML 덱 맨 끝(`</body>` 앞)에 `%s`. 덱 안의 장을 그대로 떠서 쓰므로 덱을 고쳐도 다시 할 일이 없다. 설정은 script 태그에 `data-dir="up"`(올라오기) · `data-count`(줄에 세울 장 수, 기본 8) · `data-title`(솟아오를 표지 제목 선택자, 기본 h1). 덱 엔진은 건드리지 않고 끝에서 → 키를 보낸다(`window.DECK` 이 있으면 `DECK.next()`). 보기: %swow/parade.html' % (w['no'], w['name'], JOSA(w['name']), w['apply'], BASE) for w in WOW if w.get('apply')] + ['']
 C += ['## 구성 (역할마다 배치가 다른 셋. 모든 스타일에서 같은 이름으로 쓴다)', '', '| 역할 | 구성 | 모습 | 이럴 때 | 알맞은 분량 | 부품 | 보기(B 스타일) |', '|---|---|---|---|---|---|---|']
 for r in VAR['order']:
     for i, v in enumerate(VAR['roles'][r]): C.append('| %s | %s | %s | %s | %s | `%s` | %skit/B-var.html#%d |' % (RN[r]['name'] if i == 0 else '', v['name'], v['look'], v['when'], v['cond'], v['part'], BASE, VARN[(r, v['v'])]))
