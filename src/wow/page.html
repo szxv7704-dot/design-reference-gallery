@@ -25,6 +25,8 @@
   --img-A:url(@@ASSET:wow-a.webp@@); --img-B:url(@@ASSET:wow-b.webp@@); --img-C1:url(@@ASSET:wow-c1.webp@@); --img-C2:url(@@ASSET:wow-c2.webp@@);
   --img-D:url(@@ASSET:wow-d.webp@@); --img-E:url(@@ASSET:wow-e.webp@@); --img-F:url(@@ASSET:wow-f.webp@@); --img-H:url(@@ASSET:wow-h.webp@@);
   --img-N:url(@@ASSET:wow-n.webp@@); /* 불꽃 배경: 밤바다 · 다리 */
+  --img-Z26:url(@@ASSET:wow-z2026.webp@@); --img-Z27:url(@@ASSET:wow-z2027.webp@@); --img-ZSKY:url(@@ASSET:wow-zsky.webp@@);
+  --img-ZFAR:url(@@ASSET:wow-zfar.webp@@); --img-ZNEAR:url(@@ASSET:wow-znear.webp@@); --img-ZMOON:url(@@ASSET:wow-zmoon.webp@@); /* 줌 스루: 사용자가 ChatGPT로 받은 손그림 */
   --img-LI:url(@@ASSET:wow-lens-in.webp@@); --img-LO:url(@@ASSET:wow-lens-out.webp@@); /* 렌즈 속 장면: 불 켜진 · 꺼진 같은 학교(사용자 제공 AI 사진) */
 }
 *{box-sizing:border-box}
@@ -510,66 +512,48 @@ html,body{margin:0;height:100%;background:#22262C;color:var(--ink);font-family:v
 .d-flip .b b small{font-size:.4em;margin-left:.5cqw}
 .d-flip .b span{margin-top:2.4cqw;font:600 3.6cqw var(--fb);opacity:.85}
 
-/* ── ⑨ 줌 스루(다섯 번째 판, 참고 영상 Whoopsies 의 셋: 천천히 끊김 없이 · 구멍 안의 뜻밖의 세계 · 처음부터 보이는 주인공) ──
-   "2026"의 0(붉은 고리) 구멍 안에 밤하늘(별 세 겹 + 노란 달)이 처음부터 보이고 → 약 3초 동안 천천히 다가가며 별이 깊이별로 지나감
-   → 노란 달이 2027 의 꽉 찬 0 크기가 되어 제자리(왼쪽 7cqw)로 → 구멍 속 밤하늘이 그대로 배경, 별이 톡톡 → 2 · 2 · 7 · 한 줄.
-   16:9 틀(.fr)이 상자를 덮고 cqw 는 틀 폭 기준. 숫자 4칸 폭 14cqw, 첫 칸 x 22cqw → 0 칸 중심 x 43%. 끝 모습은 밤하늘의 2027 */
-.d-thru{background:#141A33;overflow:hidden}
-.d-thru .fr{position:absolute;left:50%;top:50%;width:max(100cqw,177.78cqh);height:max(56.25cqw,100cqh);translate:-50% -50%;container-type:size}
-.d-thru .la,.d-thru .lc,.d-thru .lz{position:absolute;inset:0}
-.d-thru .num{position:absolute;left:22cqw;top:50%;translate:0 -50%;display:flex}
-.d-thru .cl{position:relative;width:14cqw;height:20cqw;display:grid;place-items:center}
-.d-thru .cl b{font:900 21cqw/1 var(--ft);letter-spacing:-.04em}
-.d-thru .ring{display:block;width:11.6cqw;height:16.4cqw;border-radius:50%;box-sizing:border-box;border:3.4cqw solid #A8323E}
-.d-thru .tg{position:absolute;left:22cqw;top:calc(50% - 16.5cqw);margin:0;font:800 3.8cqw var(--fb)}
-.d-thru .la{background:#F6EFE0;color:#1C2128;transform-origin:43% 50%;
-  -webkit-mask:radial-gradient(ellipse 2.4cqw 4.8cqw at 43% 50%,transparent 97%,#000 100%);mask:radial-gradient(ellipse 2.4cqw 4.8cqw at 43% 50%,transparent 97%,#000 100%)}
-.d-thru .la .tg{color:#A8323E}
-/* 밤하늘: 남색 바탕, 가운데 노란 달(나중의 2027 의 0, 하늘이 6배일 때 0 크기), 별 세 겹 */
-.d-thru .lc{background:radial-gradient(ellipse 60% 70% at 50% 50%,#1E2752,#141A33 70%)}
-.d-thru .sky{position:absolute;left:50%;top:50%;width:0;height:0;scale:.16;translate:-7cqw 0}
-.d-thru .moon{position:absolute;width:4.4cqw;height:4.4cqw;margin:-2.2cqw 0 0 -2.2cqw;border-radius:50%;background:radial-gradient(circle at 34% 30%,rgba(255,250,220,.9) 0 6%,transparent 22%),radial-gradient(ellipse 15% 12% at 60% 34%,rgba(176,112,20,.55) 0 70%,rgba(255,236,170,.6) 78%,transparent 86%),radial-gradient(ellipse 22% 18% at 38% 62%,rgba(176,112,20,.45) 0 68%,rgba(255,236,170,.5) 76%,transparent 84%),radial-gradient(ellipse 9% 8% at 68% 64%,rgba(176,112,20,.5) 0 66%,rgba(255,236,170,.6) 76%,transparent 84%),radial-gradient(ellipse 7% 6% at 30% 42%,rgba(176,112,20,.45) 0 64%,transparent 82%),radial-gradient(ellipse 11% 9% at 52% 82%,rgba(176,112,20,.4) 0 66%,transparent 84%),radial-gradient(circle at 36% 32%,#FFF1B0 0%,#F7CC3A 38%,#E3A222 72%,#B9741A 100%);box-shadow:inset -.55cqw -.65cqw 1cqw rgba(110,55,10,.5),inset .2cqw .2cqw .35cqw rgba(255,252,225,.7),0 0 2.2cqw rgba(247,204,58,.55),0 0 7cqw rgba(247,204,58,.22)}
-.d-thru .sf{position:absolute;left:0;top:0}
-.d-thru .sf i,.d-thru .fs i{position:absolute;width:var(--s);height:var(--s);background:#F5C518;clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%)}
-.d-thru .sf i{left:var(--px);top:var(--py);margin:calc(var(--s) / -2) 0 0 calc(var(--s) / -2)}
-.d-thru .sf.far i{background:#C9D0E8}
-.d-thru .fs i{margin:calc(var(--s) / -2) 0 0 calc(var(--s) / -2)}
-.d-thru .lz{color:#F6EFE0;opacity:0}
-.d-thru .lz .tg{color:#F5C518}
-.d-thru .sb{position:absolute;left:22cqw;top:calc(50% + 11.5cqw);margin:0;font:800 4.4cqw var(--ft)}
-/* 시간표(초, 전체 5.4): 숫자 0.15 · 움츠림 0.9 · 다가감 1.2~3.0(천천히, 끊김 없이) · 달 0 크기 3.0~3.5 · 제자리 3.5~3.9 · 별 톡톡 3.6 · 2 · 2 · 7 3.6 · 한 줄 4.2 */
-.play .d-thru .la{animation:thA 5.4s both}
-.play .d-thru .la .cl{animation:digUp .55s cubic-bezier(.25,1.6,.45,1) both;animation-delay:calc(var(--i) * .09s + .15s)}
-.play .d-thru .la .tg{animation:fadeIn .4s .55s both}
-.play .d-thru .sky{animation:thSky 5.4s both}
-.play .d-thru .sf.far{animation:thFar 5.4s both}
-.play .d-thru .sf.mid{animation:thMid 5.4s both}
-.play .d-thru .sf.near{animation:thNear 5.4s both}
-.play .d-thru .fs i{animation:starPop .4s cubic-bezier(.3,1.8,.5,1) both,starTw 2.4s ease-in-out 2;animation-delay:calc(var(--i) * .04s + 3.05s),calc(var(--i) * .17s + 4s)}
-.play .d-thru .lz{animation:fadeIn .01s 2.98s both}
-.play .d-thru .lz .cl:not(.z){animation:digDrop .55s cubic-bezier(.25,1.6,.45,1) both;animation-delay:calc(var(--i) * .07s + 3.05s)}
-.play .d-thru .lz .tg{animation:fadeIn .35s 3.2s both}
-.play .d-thru .lz .sb{animation:fadeUp .5s 3.6s both}
-@keyframes digUp{from{opacity:0;transform:translateY(60%)}to{opacity:1;transform:none}}
-@keyframes digDrop{from{opacity:0;transform:translateY(-70%)}to{opacity:1;transform:none}}
-@keyframes starPop{from{opacity:0;transform:scale(0) rotate(-40deg)}to{opacity:1;transform:none}}
-@keyframes starTw{0%,100%{opacity:1}50%{opacity:.45}}
-/* 2026: 움츠렸다가 0 을 틀 가운데로 옮기며 28배. 천천히 시작해 일정하게 다가간다(구멍이 화면을 덮는 순간 내림) */
-@keyframes thA{
-  0%,16.7%{opacity:1;transform:none;animation-timing-function:ease-in-out}
-  22.2%{opacity:1;transform:scale(.965);animation-timing-function:cubic-bezier(.45,0,.85,.55)}
-  48%{opacity:1;transform:translate(7%,0) scale(28)}
-  48.01%,100%{opacity:0;transform:translate(7%,0) scale(28)}}
-/* 하늘: 구멍 너머 0.16배 → 같은 빠르기로 이어서 6배(달 = 0 크기)까지 감속 → 달이 제자리로 '착' */
-@keyframes thSky{
-  0%,22.2%{scale:.16;translate:-7cqw 0;animation-timing-function:cubic-bezier(.45,0,.85,.55)}
-  48%{scale:1;translate:0 0;animation-timing-function:cubic-bezier(.2,.55,.35,1)}
-  56%{scale:3;translate:0 0;animation-timing-function:cubic-bezier(.3,1.55,.5,1)}
-  62%,100%{scale:3;translate:-7cqw 0}}
-/* 별 세 겹: 하늘과 함께 커지되 가까운 겹일수록 더 커지며(시차) 바깥으로 지나가 사라진다 */
-@keyframes thFar{0%,22.2%{transform:none;opacity:1}48%{transform:scale(1.15);opacity:1}60%,100%{transform:scale(1.5);opacity:0}}
-@keyframes thMid{0%,22.2%{transform:none;opacity:1}48%{transform:scale(1.5);opacity:1}58%,100%{transform:scale(2.4);opacity:0}}
-@keyframes thNear{0%,22.2%{transform:none;opacity:1}46%{transform:scale(2);opacity:1}55%,100%{transform:scale(3.4);opacity:0}}
+/* ── ⑨ 줌 스루(여섯 번째 판, 사용자가 ChatGPT로 받은 손그림 여섯 장) ──
+   그림은 모두 16:9 로 잘라 데모 상자를 그대로 덮는다(상자도 16:9). 2026 · 2027 의 0 구멍 중심은 (41.37%, 45.83%), 폭 14% · 높이 29.6%.
+   2026 을 구멍 중심으로 12배 → 구멍이 화면을 덮음. 그 사이 먼 별은 0.4 → 1배(멀어서 덜 커짐), 가까운 별은 0.35 → 3배로 스쳐 지나감.
+   달은 처음부터 구멍 가운데 작게 보이다가 다가와 0 구멍을 채우고, 그 위에 남색 바탕을 뺀 2027 이 '탁' 내려앉는다. 끝 모습은 밤하늘의 2027 + 한 줄 */
+.d-thru{background:#1C2554;overflow:hidden}
+.d-thru > div{position:absolute;inset:0;background:center/100% 100% no-repeat}
+.d-thru .lc{background:#1C2554}
+.d-thru .sky,.d-thru .far{position:absolute;inset:0;background:center/100% 100% no-repeat;transform-origin:41.37% 45.83%}
+.d-thru .sky{background-image:var(--img-ZSKY)}
+.d-thru .far{background-image:var(--img-ZFAR)}
+.d-thru .near{background-image:var(--img-ZNEAR);transform-origin:41.37% 45.83%;opacity:0}
+.d-thru .z26{background-image:var(--img-Z26);transform-origin:41.37% 45.83%}
+.d-thru .z27{background-image:var(--img-Z27)}
+/* 달: 0 구멍(높이 29.6%)을 넉넉히 채우는 크기로 두고 scale 로 작게 시작한다 */
+.d-thru .moon{inset:auto;left:41.37%;top:45.83%;width:34cqh;height:34cqh;translate:-50% -50%;background:var(--img-ZMOON) center/contain no-repeat}
+.d-thru .sb{position:absolute;left:0;right:0;top:73%;margin:0;text-align:center;font:400 8.4cqh/1.2 "Jua",var(--ft);color:#FBF6EA;letter-spacing:.01em;
+  text-shadow:.35cqh .35cqh 0 #111,-.15cqh -.15cqh 0 #111,.15cqh -.15cqh 0 #111,-.15cqh .15cqh 0 #111}
+/* 시간표(초, 전체 5.6): 2026 들어옴 0~0.55 · 움츠림 0.95~1.15 · 들어감 1.15~2.75 · 하늘 펼쳐짐 2.5~3.0 · 달 다가옴 2.75~3.45 · 2027 '탁' 3.3 · 한 줄 3.8 · 별 반짝 4.2 */
+.play .d-thru .z26{animation:zA 5.6s both}
+.play .d-thru .far{animation:zFar 5.6s both,zTw 1.6s ease-in-out 4.3s 2}
+.play .d-thru .sky{animation:zSky 5.6s both}
+.play .d-thru .near{animation:zNear 5.6s both}
+.play .d-thru .moon{animation:zMoon 5.6s both}
+.play .d-thru .z27{animation:zC 5.6s both}
+.play .d-thru .sb{animation:fadeUp .5s 3.8s both}
+@keyframes zA{
+  0%{opacity:0;transform:translateY(-6%) scale(.9);animation-timing-function:cubic-bezier(.3,1.5,.5,1)}
+  9.8%{opacity:1;transform:none}
+  17%{transform:none;animation-timing-function:ease-in-out}
+  20.5%{transform:scale(.97);animation-timing-function:cubic-bezier(.5,0,.85,.6)}
+  48.5%{opacity:1;transform:scale(12)}
+  49.1%,100%{opacity:0;transform:scale(12)}}
+@keyframes zFar{0%,20.5%{transform:scale(.4);animation-timing-function:cubic-bezier(.5,0,.85,.6)}49.1%{transform:scale(.9);animation-timing-function:cubic-bezier(.2,.6,.3,1)}60%,100%{transform:none}}
+@keyframes zSky{0%,44.6%{opacity:0;transform:scale(1.25)}53.6%{opacity:1;animation-timing-function:cubic-bezier(.2,.6,.3,1)}62%,100%{opacity:1;transform:none}}
+@keyframes zNear{0%,35%{opacity:0;transform:scale(.3)}39%{opacity:1;transform:scale(.45);animation-timing-function:cubic-bezier(.5,0,.85,.6)}46%{opacity:1}52%,100%{opacity:0;transform:scale(3.4)}}
+@keyframes zMoon{
+  0%,20.5%{transform:scale(.07);animation-timing-function:cubic-bezier(.5,0,.85,.6)}
+  49.1%{transform:scale(.24);animation-timing-function:cubic-bezier(.35,0,.25,1)}
+  60.5%{transform:scale(1.07);animation-timing-function:ease-out}
+  64%,100%{transform:none}}
+@keyframes zC{0%,58.5%{opacity:0;transform:scale(1.07)}60%{opacity:1;animation-timing-function:cubic-bezier(.3,1.6,.5,1)}64.5%,100%{opacity:1;transform:none}}
+@keyframes zTw{0%,100%{opacity:1}50%{opacity:.55}}
 
 /* ── ⑨ 사선 패널 교체(와우 판): 판 01 → 02 → 03 이 갈수록 빠르게 사선으로 쓸고(긴장) → 03 이 살짝 움츠렸다가(숨 고르기)
    → 2.8초에 노란 칼날 두 줄이 위에서 아래로 화면을 가르며 흔들리고, 세 판이 반동하며 세 기둥으로(터짐) → 기둥마다 글자가 올라온다(여운).
@@ -1149,14 +1133,15 @@ html,body{margin:0;height:100%;background:#22262C;color:var(--ink);font-family:v
   <div class="head"><div><span class="chip"><b>9</b>장면 잇기</span><h2>장을 넘기지 말고, 이어서 들어간다</h2></div><div class="meta">기법 4</div></div>
   <div class="cards c4">
     <article class="card"><div class="demo d-thru">
-        <div class="fr">
-          <div class="lc"><div class="sky"><div class="sf far"><i style="--px:-7.8cqw;--py:-23.7cqw;--s:1.92cqw;--i:0"></i><i style="--px:-18.8cqw;--py:2.4cqw;--s:1.69cqw;--i:1"></i><i style="--px:-19.4cqw;--py:0.5cqw;--s:1.43cqw;--i:2"></i><i style="--px:-2.9cqw;--py:-29.2cqw;--s:1.47cqw;--i:3"></i><i style="--px:-3.3cqw;--py:22.2cqw;--s:1.50cqw;--i:4"></i><i style="--px:-12.2cqw;--py:8.7cqw;--s:2.16cqw;--i:5"></i><i style="--px:3.4cqw;--py:-7.0cqw;--s:2.18cqw;--i:6"></i><i style="--px:-9.3cqw;--py:-24.2cqw;--s:1.49cqw;--i:7"></i><i style="--px:-8.4cqw;--py:21.5cqw;--s:1.54cqw;--i:8"></i><i style="--px:3.6cqw;--py:9.4cqw;--s:1.70cqw;--i:9"></i><i style="--px:2.1cqw;--py:-29.7cqw;--s:1.45cqw;--i:10"></i><i style="--px:-12.9cqw;--py:12.3cqw;--s:1.74cqw;--i:11"></i><i style="--px:-8.2cqw;--py:5.8cqw;--s:1.76cqw;--i:12"></i><i style="--px:-8.8cqw;--py:20.0cqw;--s:1.96cqw;--i:13"></i><i style="--px:-11.3cqw;--py:5.1cqw;--s:1.82cqw;--i:14"></i><i style="--px:16.5cqw;--py:15.6cqw;--s:1.63cqw;--i:15"></i><i style="--px:-3.6cqw;--py:17.5cqw;--s:1.52cqw;--i:16"></i><i style="--px:-0.5cqw;--py:-31.3cqw;--s:1.93cqw;--i:17"></i><i style="--px:11.6cqw;--py:5.0cqw;--s:2.10cqw;--i:18"></i><i style="--px:-8.2cqw;--py:13.3cqw;--s:1.88cqw;--i:19"></i><i style="--px:3.5cqw;--py:-3.0cqw;--s:2.07cqw;--i:20"></i><i style="--px:19.6cqw;--py:-1.8cqw;--s:1.93cqw;--i:21"></i><i style="--px:-19.3cqw;--py:13.7cqw;--s:1.92cqw;--i:22"></i><i style="--px:-9.5cqw;--py:-7.8cqw;--s:1.93cqw;--i:23"></i><i style="--px:-21.0cqw;--py:-2.6cqw;--s:1.53cqw;--i:24"></i><i style="--px:11.8cqw;--py:-25.2cqw;--s:1.60cqw;--i:25"></i><i style="--px:-4.8cqw;--py:25.3cqw;--s:1.46cqw;--i:26"></i><i style="--px:16.9cqw;--py:21.7cqw;--s:2.09cqw;--i:27"></i><i style="--px:-9.7cqw;--py:-5.8cqw;--s:1.69cqw;--i:28"></i><i style="--px:-15.4cqw;--py:-22.0cqw;--s:1.59cqw;--i:29"></i><i style="--px:-11.7cqw;--py:-1.0cqw;--s:1.87cqw;--i:30"></i><i style="--px:-3.6cqw;--py:-8.9cqw;--s:1.85cqw;--i:31"></i><i style="--px:19.9cqw;--py:13.0cqw;--s:1.81cqw;--i:32"></i><i style="--px:5.2cqw;--py:12.0cqw;--s:1.44cqw;--i:33"></i><i style="--px:17.6cqw;--py:19.0cqw;--s:2.10cqw;--i:34"></i><i style="--px:13.1cqw;--py:-7.3cqw;--s:1.72cqw;--i:35"></i><i style="--px:-17.4cqw;--py:9.1cqw;--s:1.45cqw;--i:36"></i><i style="--px:-14.9cqw;--py:-10.9cqw;--s:1.44cqw;--i:37"></i><i style="--px:-17.5cqw;--py:-9.3cqw;--s:1.42cqw;--i:38"></i><i style="--px:16.5cqw;--py:7.8cqw;--s:1.52cqw;--i:39"></i><i style="--px:-10.9cqw;--py:-10.4cqw;--s:1.69cqw;--i:40"></i><i style="--px:21.7cqw;--py:-2.3cqw;--s:1.79cqw;--i:41"></i><i style="--px:-6.9cqw;--py:-16.0cqw;--s:2.06cqw;--i:42"></i><i style="--px:19.8cqw;--py:1.9cqw;--s:1.52cqw;--i:43"></i><i style="--px:1.9cqw;--py:-32.2cqw;--s:1.82cqw;--i:44"></i><i style="--px:8.6cqw;--py:-16.2cqw;--s:1.69cqw;--i:45"></i></div><div class="sf mid"><i style="--px:-14.0cqw;--py:17.4cqw;--s:2.93cqw;--i:0"></i><i style="--px:11.7cqw;--py:-10.9cqw;--s:2.62cqw;--i:1"></i><i style="--px:14.8cqw;--py:19.6cqw;--s:3.22cqw;--i:2"></i><i style="--px:10.1cqw;--py:-17.5cqw;--s:2.92cqw;--i:3"></i><i style="--px:-6.1cqw;--py:-30.1cqw;--s:2.43cqw;--i:4"></i><i style="--px:-9.3cqw;--py:-15.4cqw;--s:3.09cqw;--i:5"></i><i style="--px:19.2cqw;--py:-3.4cqw;--s:3.34cqw;--i:6"></i><i style="--px:-5.7cqw;--py:-17.9cqw;--s:2.63cqw;--i:7"></i><i style="--px:-12.7cqw;--py:-18.9cqw;--s:3.02cqw;--i:8"></i><i style="--px:-0.9cqw;--py:9.8cqw;--s:3.20cqw;--i:9"></i><i style="--px:-17.4cqw;--py:10.3cqw;--s:3.31cqw;--i:10"></i><i style="--px:11.9cqw;--py:16.0cqw;--s:2.88cqw;--i:11"></i><i style="--px:-13.5cqw;--py:18.5cqw;--s:2.73cqw;--i:12"></i><i style="--px:-4.4cqw;--py:-6.3cqw;--s:3.35cqw;--i:13"></i><i style="--px:9.4cqw;--py:-21.1cqw;--s:2.53cqw;--i:14"></i><i style="--px:12.9cqw;--py:-22.6cqw;--s:3.23cqw;--i:15"></i><i style="--px:-6.3cqw;--py:3.1cqw;--s:2.53cqw;--i:16"></i><i style="--px:6.3cqw;--py:1.7cqw;--s:3.33cqw;--i:17"></i><i style="--px:-2.8cqw;--py:23.8cqw;--s:3.23cqw;--i:18"></i><i style="--px:-12.1cqw;--py:-15.9cqw;--s:2.69cqw;--i:19"></i><i style="--px:-10.9cqw;--py:5.5cqw;--s:2.66cqw;--i:20"></i><i style="--px:-3.4cqw;--py:-23.6cqw;--s:3.31cqw;--i:21"></i></div><div class="sf near"><i style="--px:-5.8cqw;--py:-2.5cqw;--s:4.30cqw;--i:0"></i><i style="--px:16.2cqw;--py:-4.8cqw;--s:4.70cqw;--i:1"></i><i style="--px:0.9cqw;--py:-28.9cqw;--s:4.13cqw;--i:2"></i><i style="--px:12.0cqw;--py:-19.7cqw;--s:4.17cqw;--i:3"></i><i style="--px:9.0cqw;--py:3.4cqw;--s:3.99cqw;--i:4"></i><i style="--px:11.4cqw;--py:-23.6cqw;--s:4.27cqw;--i:5"></i><i style="--px:-10.1cqw;--py:-13.4cqw;--s:4.53cqw;--i:6"></i><i style="--px:10.4cqw;--py:24.7cqw;--s:4.13cqw;--i:7"></i><i style="--px:4.5cqw;--py:0.3cqw;--s:4.21cqw;--i:8"></i><i style="--px:7.7cqw;--py:-2.9cqw;--s:4.24cqw;--i:9"></i><i style="--px:-0.9cqw;--py:26.5cqw;--s:4.44cqw;--i:10"></i><i style="--px:-9.6cqw;--py:3.6cqw;--s:4.73cqw;--i:11"></i></div><i class="moon"></i></div><div class="fs"><i style="left:82.0%;top:17.3%;--s:0.97cqw;--i:0"></i><i style="left:44.6%;top:11.5%;--s:1.14cqw;--i:1"></i><i style="left:9.9%;top:65.3%;--s:1.90cqw;--i:2"></i><i style="left:87.3%;top:18.9%;--s:1.80cqw;--i:3"></i><i style="left:65.1%;top:17.9%;--s:2.04cqw;--i:4"></i><i style="left:93.9%;top:24.8%;--s:2.13cqw;--i:5"></i><i style="left:96.0%;top:79.9%;--s:1.03cqw;--i:6"></i><i style="left:4.8%;top:54.9%;--s:1.42cqw;--i:7"></i><i style="left:4.7%;top:34.8%;--s:1.67cqw;--i:8"></i><i style="left:51.2%;top:10.8%;--s:2.18cqw;--i:9"></i><i style="left:77.1%;top:92.5%;--s:0.95cqw;--i:10"></i><i style="left:28.0%;top:8.6%;--s:1.89cqw;--i:11"></i><i style="left:28.4%;top:16.7%;--s:1.39cqw;--i:12"></i><i style="left:88.7%;top:78.7%;--s:1.16cqw;--i:13"></i><i style="left:17.0%;top:87.7%;--s:1.60cqw;--i:14"></i><i style="left:68.8%;top:13.1%;--s:0.88cqw;--i:15"></i><i style="left:9.8%;top:89.5%;--s:1.69cqw;--i:16"></i><i style="left:78.4%;top:12.5%;--s:2.00cqw;--i:17"></i><i style="left:9.3%;top:82.6%;--s:1.44cqw;--i:18"></i><i style="left:90.1%;top:29.1%;--s:0.98cqw;--i:19"></i><i style="left:13.3%;top:19.5%;--s:0.87cqw;--i:20"></i><i style="left:4.7%;top:27.5%;--s:0.82cqw;--i:21"></i></div></div>
-          <div class="la"><p class="tg">올해</p><div class="num"><span class="cl" style="--i:0"><b>2</b></span><span class="cl z" style="--i:1"><i class="ring"></i></span><span class="cl" style="--i:2"><b>2</b></span><span class="cl" style="--i:3"><b>6</b></span></div></div>
-          <div class="lz"><p class="tg">내년</p><div class="num"><span class="cl" style="--i:0"><b>2</b></span><span class="cl z" style="--i:1"></span><span class="cl" style="--i:2"><b>2</b></span><span class="cl" style="--i:3"><b>7</b></span></div><p class="sb">새 학기가 열립니다</p></div>
-        </div>
-      </div><p class="steps"><i>①</i> 2026 의 0 안에 밤하늘 → <i>②</i> 천천히 그 속으로 → <i>③</i> 노란 달이 2027 의 0 이 된다</p>
-      <h3>줌 스루<small>구멍을 지나 다음 장면</small></h3><p class="why">0 인 줄 알았던 구멍 안에 밤하늘이 있다. 그 속으로 들어가면 달이 다가와 내년의 0 이 된다.</p>
-      <dl><dt>쓰는 곳</dt><dd>표지 → 본론, 올해 → 내년, 현황 → 계획</dd><dt>주의</dt><dd>덱 전체에 한 번. 주인공(달)은 처음부터 작게 보이게, 다가가는 속도는 천천히 일정하게</dd><dt>PPT</dt><dd>0 자리에 밤하늘 그림을 넣은 고리, '확대/축소'로 천천히 크게 → 같은 밤하늘 장에서 달을 모핑으로 0 자리에</dd></dl></article>
+        <div class="lc"><div class="sky"></div><div class="far"></div></div>
+        <div class="moon"></div>
+        <div class="z26"></div>
+        <div class="near"></div>
+        <div class="z27"></div>
+        <p class="sb">새 학기가 열립니다</p>
+      </div><p class="steps"><i>①</i> 2026 의 0 → <i>②</i> 그 구멍 속 밤하늘로 천천히 → <i>③</i> 달이 다가와 2027 의 0 에 쏙</p>
+      <h3>줌 스루<small>구멍을 지나 다음 장면</small></h3><p class="why">0 인 줄 알았던 구멍 속에 밤하늘이 있다. 그 속으로 들어가면 달이 다가와 내년의 0 이 된다.</p>
+      <dl><dt>쓰는 곳</dt><dd>표지 → 본론, 올해 → 내년, 현황 → 계획</dd><dt>주의</dt><dd>덱 전체에 한 번. 구멍은 크고 분명한 원 하나로, 다가가는 속도는 천천히 끊김 없이. 주인공(달)은 처음부터 작게 보이게</dd><dt>PPT</dt><dd>0 속을 투명하게 뚫은 2026 그림 아래 밤하늘 · 달을 두고, 2026 을 0 중심으로 '확대' → 달 '확대' → 같은 자리에 0 속이 뚫린 2027 을 '나타내기'</dd></dl></article>
     <article class="card"><div class="demo d-slash">
         <div class="stg">
           <div class="yl"></div>
