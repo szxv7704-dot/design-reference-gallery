@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>와우 포인트 38</title>
+<title>와우 포인트 39</title>
 <style>/*@@FONTS@@*/</style>
 <style>
-/* 와우 포인트 38 — 발표 와우 기법을 열 묶음으로 모은 13장 덱.
+/* 와우 포인트 39 — 발표 와우 기법을 열 묶음으로 모은 13장 덱.
    이미지 자리: --img-A … --img-H 에 사진을 넣으면 바뀐다(없으면 점선 자리표시). */
 @property --x { syntax: '<percentage>'; inherits: true; initial-value: 50%; }
 @property --a { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
@@ -606,6 +606,44 @@ html,body{margin:0;height:100%;background:#22262C;color:var(--ink);font-family:v
 @keyframes lensC{0%{clip-path:circle(17cqw at 14% 45%)}45%{clip-path:circle(17cqw at 84% 45%)}100%{clip-path:circle(17cqw at 50% 45%)}}
 @keyframes lensR{0%{left:14%}45%{left:84%}100%{left:50%}}
 
+/* ── ⑨ 뒷장 행렬: 막이 걷히고 제목이 솟은 뒤, 덱의 뒷장들이 한 줄로 내려오고 다음 장이 펼쳐짐 (완성 덱에는 wow/parade.js 한 줄) ── */
+.d-parade{background:#1E2329}
+.d-parade .cv{position:absolute;inset:0}
+.d-parade .tl{position:absolute;left:0;right:0;top:30%;text-align:center;font:400 12.8cqw/1.02 "Black Han Sans",var(--ft);color:#F4F1E8;white-space:nowrap}
+.d-parade .tl i{display:inline-block;overflow:hidden;font-style:normal;vertical-align:bottom;padding-bottom:.08em;margin-bottom:-.08em}
+.d-parade .tl i span{display:inline-block}
+.d-parade .rl{position:absolute;left:7%;right:7%;top:calc(30% + 15.4cqw);height:.6cqw;background:#F4F1E8;transform-origin:left}
+.d-parade .mt{position:absolute;left:7%;right:7%;top:calc(30% + 17.4cqw);display:flex;justify-content:space-between;gap:2cqw;font:600 2.7cqw var(--fb);color:#C9CFD6}
+.d-parade .mt span{overflow:hidden}.d-parade .mt i{display:block;font-style:normal}
+.d-parade .st{position:absolute;left:35%;width:30%;top:0;display:flex;flex-direction:column;gap:2.2cqw;transform:translateY(-105%)}
+.d-parade .pg{position:relative;flex:none;aspect-ratio:16/9;border-radius:.6cqw;overflow:hidden;background:var(--b,#F4F1E8);color:var(--f,#1E2329);box-shadow:0 1.4cqw 3cqw -1cqw rgba(0,0,0,.55)}
+.d-parade .pg b{position:absolute;left:8%;top:11%;font:700 1.7cqw var(--fm);opacity:.75}
+.d-parade .pg span{position:absolute;left:8%;bottom:13%;font:800 2.9cqw/1.1 var(--ft);letter-spacing:-.02em}
+.d-parade .pg i{position:absolute;right:8%;top:14%;width:34%;height:54%;background:currentColor;opacity:.18;border-radius:.4cqw}
+.d-parade .pg i.r{width:auto;height:58%;aspect-ratio:1;border-radius:50%}
+.d-parade .pg i.l{top:auto;bottom:16%;height:7%;width:46%}
+.d-parade .nx{position:absolute;inset:0;background:#F4F1E8;color:#1E2329;opacity:0;transform:translateY(-100cqh) scale(.3)}
+.d-parade .nx .k{position:absolute;left:7%;top:10%;font:700 3.2cqw var(--fm);color:var(--g9)}
+.d-parade .nx h4{position:absolute;left:7%;top:19%;margin:0;font:400 9cqw/1 "Black Han Sans",var(--ft)}
+.d-parade .nx ol{position:absolute;left:7%;right:7%;bottom:11%;margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2.4cqw}
+.d-parade .nx li{border-top:.6cqw solid #1E2329;padding-top:1.6cqw;font:700 3.3cqw/1.3 var(--fb);white-space:nowrap}
+.d-parade .nx li em{display:block;margin-bottom:.6cqw;font:700 2.5cqw var(--fm);font-style:normal;color:var(--g9)}
+.d-parade .cu{position:absolute;inset:0;background:#F4F1E8;clip-path:inset(0 0 100% 0)}
+.play .d-parade .cu{animation:pdCu .9s cubic-bezier(.87,0,.13,1) .2s both}
+.play .d-parade .tl i span{animation:pdUp .9s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--i) * .07s + .75s)}
+.play .d-parade .rl{animation:pdRule .8s cubic-bezier(.16,1,.3,1) 1.25s both}
+.play .d-parade .mt i{animation:pdUp .8s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--i) * .09s + 1.45s)}
+.play .d-parade .cv{animation:pdDim .5s ease 2.75s both}
+.play .d-parade .st{animation:pdDown 2.8s cubic-bezier(.45,0,.25,1) 2.95s both}
+.play .d-parade .nx{animation:pdNext 1.9s 4.95s both}
+@keyframes pdCu{from{clip-path:inset(0 0 0 0)}to{clip-path:inset(0 0 100% 0)}}
+@keyframes pdUp{from{transform:translateY(112%)}to{transform:none}}
+@keyframes pdRule{from{transform:scaleX(0)}to{transform:none}}
+@keyframes pdDim{to{opacity:.28}}
+@keyframes pdDown{from{transform:translateY(-105%)}to{transform:translateY(calc(100cqh + 3cqw))}}
+@keyframes pdNext{0%{opacity:1;transform:translateY(-100cqh) scale(.3);animation-timing-function:cubic-bezier(.16,1,.3,1)}45%,52%{opacity:1;transform:translateY(0) scale(.3);animation-timing-function:cubic-bezier(.87,0,.13,1)}100%{opacity:1;transform:none}}
+.card .apply{display:none}
+
 @media print{
   html,body{background:#fff;height:auto}
   .bar{display:none}
@@ -627,8 +665,8 @@ html,body{margin:0;height:100%;background:#22262C;color:var(--ink);font-family:v
 <!-- 1 표지 -->
 <section class="slide cover" data-title="표지">
   <div class="kick">PRESENTATION TECHNIQUES · 디자인 레퍼런스 갤러리</div>
-  <h1>와우<br>포인트 <em>38</em></h1>
-  <p class="sub">청중이 "와" 하는 순간을 만드는 기법 38가지를 열 묶음으로 모았습니다. 장마다 기법이 실제로 움직입니다.</p>
+  <h1>와우<br>포인트 <em>39</em></h1>
+  <p class="sub">청중이 "와" 하는 순간을 만드는 기법 39가지를 열 묶음으로 모았습니다. 장마다 기법이 실제로 움직입니다.</p>
   <div class="burst" aria-hidden="true">
     <div class="blk" style="--i:0;left:0px;top:0px;width:265px;height:120px;background:var(--g1)"><b>4</b>드러내기·이동<span>REVEAL</span></div>
     <div class="blk" style="--i:1;left:285px;top:0px;width:275px;height:120px;background:var(--g2)"><b>3</b>대비·전환<span>CONTRAST</span></div>
@@ -638,7 +676,7 @@ html,body{margin:0;height:100%;background:#22262C;color:var(--ink);font-family:v
     <div class="blk" style="--i:5;left:285px;top:264px;width:275px;height:120px;background:var(--g6)"><b>5</b>소리가 보이는 모션<span>팡 · 칙칙폭폭 · 또롱 · 탁탁</span></div>
     <div class="blk" style="--i:6;left:0px;top:396px;width:265px;height:120px;background:var(--g7)"><b>4</b>흐름·시선<span>FLOW</span></div>
     <div class="blk" style="--i:7;left:285px;top:396px;width:275px;height:120px;background:var(--g8)"><b>3</b>표시·뒤집기<span>MARK · FLIP</span></div>
-    <div class="blk" style="--i:8;left:0px;top:528px;width:265px;height:120px;background:var(--g9)"><b>4</b>장면 잇기<span>CONNECT</span></div>
+    <div class="blk" style="--i:8;left:0px;top:528px;width:265px;height:120px;background:var(--g9)"><b>5</b>장면 잇기<span>CONNECT</span></div>
     <div class="blk" style="--i:9;left:285px;top:528px;width:275px;height:120px;background:var(--g10)"><b>3</b>형태·렌즈<span>SHAPE · LENS</span></div>
   </div>
   <div class="by">2026. 11. · 13장 · ← → 키로 넘기기 · R 다시 재생</div>
@@ -656,11 +694,11 @@ html,body{margin:0;height:100%;background:#22262C;color:var(--ink);font-family:v
     <a class="grp g6" style="--i:5" data-go="8"><span class="n">⑥ · 8쪽</span><h3>소리 모션</h3><p>팡·칙칙폭폭처럼 소리가 보이게 움직인다</p><ol><li>팡! 터뜨리기<small>하늘 가득 불꽃</small></li><li>칙칙폭폭 지나가기<small>글자·숫자 열차</small></li><li>또롱또롱 떨어지기<small>한 방울씩 생김</small></li><li>쿵! 내려앉기<small>무게로 결론</small></li><li>타이포 조립<small>탁탁 맞춰지는 글자</small></li></ol><span class="go">열기 →</span></a>
     <a class="grp g7" style="--i:6" data-go="9"><span class="n">⑦ · 9쪽</span><h3>흐름·시선</h3><p>어디로 흐르고 어디를 볼지 보여 준다</p><ol><li>흐름 띠<small>어디로 가는지</small></li><li>점 다시 모으기<small>섞였다가 갈라지기</small></li><li>시선 넘기기<small>지금 말하는 곳만</small></li><li>한 바퀴 돌기<small>한 해가 지나감</small></li></ol><span class="go">열기 →</span></a>
     <a class="grp g8" style="--i:7" data-go="10"><span class="n">⑧ · 10쪽</span><h3>표시·뒤집기</h3><p>짚어 주고 뒤집어 기억에 남긴다</p><ol><li>출발판 넘김<small>타다닥 숫자판</small></li><li>동그라미 치기<small>펜으로 짚기</small></li><li>카드 뒤집기<small>질문 → 답</small></li></ol><span class="go">열기 →</span></a>
-    <a class="grp g9" style="--i:8" data-go="11"><span class="n">⑨ · 11쪽</span><h3>장면 잇기</h3><p>장을 넘기지 않고 이어서 들어간다</p><ol><li>줌 스루<small>구멍을 지나 다음 장면</small></li><li>사선 패널 교체<small>쓸고 지나가며 바뀜</small></li><li>선이 모여 줌<small>한 점으로 모이기</small></li><li>카드 더미 펼치기<small>모았다가 부채처럼</small></li></ol><span class="go">열기 →</span></a>
+    <a class="grp g9" style="--i:8" data-go="11"><span class="n">⑨ · 11쪽</span><h3>장면 잇기</h3><p>장을 넘기지 않고 이어서 들어간다</p><ol><li>줌 스루<small>구멍을 지나 다음 장면</small></li><li>사선 패널 교체<small>쓸고 지나가며 바뀜</small></li><li>선이 모여 줌<small>한 점으로 모이기</small></li><li>카드 더미 펼치기<small>모았다가 부채처럼</small></li><li>뒷장 행렬<small>덱이 줄지어 지나감</small></li></ol><span class="go">열기 →</span></a>
     <a class="grp g10" style="--i:9" data-go="12"><span class="n">⑩ · 12쪽</span><h3>형태·렌즈</h3><p>모양이 바뀌는 순간 말이 바뀐다</p><ol><li>도형 쌓기<small>쌓여서 하나로</small></li><li>회전 글자 막대<small>돌면 다른 말</small></li><li>렌즈 속 장면<small>들여다보면 다른 것</small></li></ol><span class="go">열기 →</span></a>
   </div>
   <div class="offs"><b>13쪽</b> 무엇을 고를까 · 쓰는 원칙 4가지 · 화면 밖 와우(청중 참여 · 실물 시연)</div>
-  <div class="foot"><span>와우 포인트 38</span><span>2 / 13</span></div>
+  <div class="foot"><span>와우 포인트 39</span><span>2 / 13</span></div>
 </section>
 
 <!-- 3 ① 드러내기·이동 -->
@@ -708,7 +746,7 @@ html,body{margin:0;height:100%;background:#22262C;color:var(--ink);font-family:v
       <h3>허브 이동<small>목차가 곧 지도</small></h3><p class="why">고른 곳으로 들어갔다 나온다. 질문에 바로 답한다.</p>
       <dl><dt>쓰는 곳</dt><dd>업무보고, 질의응답이 많은 자리</dd><dt>주의</dt><dd>순서가 정해진 심사 발표에는 맞지 않는다</dd><dt>PPT</dt><dd>'요약 확대/축소' 또는 도형 하이퍼링크</dd></dl></article>
   </div>
-  <div class="foot"><span>와우 포인트 38 · ① 드러내기·이동</span><span>3 / 13</span></div>
+  <div class="foot"><span>와우 포인트 39 · ① 드러내기·이동</span><span>3 / 13</span></div>
 </section>
 
 <!-- 4 ② 대비·전환 -->
@@ -744,7 +782,7 @@ html,body{margin:0;height:100%;background:#22262C;color:var(--ink);font-family:v
       <h3>수미상관<small>처음으로 돌아오기</small></h3><p class="why">첫 장면으로 돌아오면 이야기가 닫힌다.</p>
       <dl><dt>쓰는 곳</dt><dd>순환·환류 체계, 덱의 마지막 장</dd><dt>주의</dt><dd>돌아올 '표식'을 첫 장면에 미리 심어 둔다</dd><dt>PPT</dt><dd>첫 슬라이드를 복제해 끝에 두고 모핑</dd></dl></article>
   </div>
-  <div class="foot"><span>와우 포인트 38 · ② 대비·전환</span><span>4 / 13</span></div>
+  <div class="foot"><span>와우 포인트 39 · ② 대비·전환</span><span>4 / 13</span></div>
 </section>
 
 <!-- 5 ③ 숫자 체감 -->
@@ -775,7 +813,7 @@ html,body{margin:0;height:100%;background:#22262C;color:var(--ink);font-family:v
       <h3>데이터 레이스<small>순위 경주</small></h3><p class="why">순위가 뒤집히는 순간이 곧 드라마다.</p>
       <dl><dt>쓰는 곳</dt><dd>연도별 추이, 기관·지역 순위 변화</dd><dt>주의</dt><dd>끝 화면에 결론 한 줄을 남겨야 '구경'으로 안 끝난다</dd><dt>PPT</dt><dd>Flourish 등으로 영상을 만들어 삽입</dd></dl></article>
   </div>
-  <div class="foot"><span>와우 포인트 38 · ③ 숫자 체감 · 수치는 모두 가상 예시</span><span>5 / 13</span></div>
+  <div class="foot"><span>와우 포인트 39 · ③ 숫자 체감 · 수치는 모두 가상 예시</span><span>5 / 13</span></div>
 </section>
 
 <!-- 6 ④ 은유·세계관 -->
@@ -818,7 +856,7 @@ html,body{margin:0;height:100%;background:#22262C;color:var(--ink);font-family:v
       <h3>물리 모션<small>튕김·낙하·연쇄</small></h3><p class="why">무게와 충돌이 '진짜 같다'는 실감을 준다.</p>
       <dl><dt>쓰는 곳</dt><dd>분류, 선후 관계, 결합 구조</dd><dt>주의</dt><dd>움직임에 뜻이 있어야 한다(튕겨 나감 = 제외)</dd><dt>PPT</dt><dd>이동 경로 + 효과 옵션 '바운스 끝'</dd></dl></article>
   </div>
-  <div class="foot"><span>와우 포인트 38 · ④ 은유·세계관</span><span>6 / 13</span></div>
+  <div class="foot"><span>와우 포인트 39 · ④ 은유·세계관</span><span>6 / 13</span></div>
 </section>
 
 <!-- 7 ⑤ 감각·형식 -->
@@ -851,7 +889,7 @@ html,body{margin:0;height:100%;background:#22262C;color:var(--ink);font-family:v
       <h3>극단적 여백<small>비울수록 강해짐</small></h3><p class="why">남은 하나에 시선이 전부 모인다.</p>
       <dl><dt>쓰는 곳</dt><dd>표지, 간지, 결론 한 문장</dd><dt>주의</dt><dd>앞뒤 장표가 빽빽할 때 효과가 난다. 연달아 쓰면 약해진다</dd><dt>PPT</dt><dd>개체 하나 + 제목 한 줄. 나머지는 지운다</dd></dl></article>
   </div>
-  <div class="foot"><span>와우 포인트 38 · ⑤ 감각·형식</span><span>7 / 13</span></div>
+  <div class="foot"><span>와우 포인트 39 · ⑤ 감각·형식</span><span>7 / 13</span></div>
 </section>
 
 <!-- 8 ⑥ 소리가 보이는 모션 -->
@@ -901,7 +939,7 @@ html,body{margin:0;height:100%;background:#22262C;color:var(--ink);font-family:v
     <div class="cv3" data-kind="thud"><canvas></canvas></div>
     <div class="fvbar"><button type="button" data-fv="replay">↻ 다시</button><button type="button" data-fv="close">✕ 닫기 (Esc)</button></div>
   </div>
-  <div class="foot"><span>와우 포인트 38 · ⑥ 소리가 보이는 모션</span><span>8 / 13</span></div>
+  <div class="foot"><span>와우 포인트 39 · ⑥ 소리가 보이는 모션</span><span>8 / 13</span></div>
 </section>
 
 <!-- 9 고르는 법 -->
@@ -937,7 +975,7 @@ html,body{margin:0;height:100%;background:#22262C;color:var(--ink);font-family:v
       <h3>한 바퀴 돌기<small>한 해가 지나감</small></h3><p class="why">시계가 한 바퀴 돌면 '1년 동안'이 몸으로 느껴진다.</p>
       <dl><dt>쓰는 곳</dt><dd>연간 추진 경과, 한 해 성과 돌아보기, 학사 일정</dd><dt>주의</dt><dd>한 바퀴는 정확히 한 주기(1년 · 1학기)로만</dd><dt>PPT</dt><dd>원형 도형 + '시계 방향 닦아내기' 효과</dd></dl></article>
   </div>
-  <div class="foot"><span>와우 포인트 38 · ⑦ 흐름·시선 · 수치는 모두 가상 예시</span><span>9 / 13</span></div>
+  <div class="foot"><span>와우 포인트 39 · ⑦ 흐름·시선 · 수치는 모두 가상 예시</span><span>9 / 13</span></div>
 </section>
 
 <!-- 10 ⑧ 표시·뒤집기 -->
@@ -967,13 +1005,13 @@ html,body{margin:0;height:100%;background:#22262C;color:var(--ink);font-family:v
       <h3>카드 뒤집기<small>질문 → 답</small></h3><p class="why">답을 먼저 짐작해 본 사람은 그 답을 오래 기억한다.</p>
       <dl><dt>쓰는 곳</dt><dd>퀴즈, 오해와 사실, 예상과 실제</dd><dt>주의</dt><dd>뒤집기 전에 1~2초 멈춰 생각할 틈을 준다</dd><dt>PPT</dt><dd>같은 카드 두 장(앞 · 뒤) + 모핑 또는 '회전' 전환</dd></dl></article>
   </div>
-  <div class="foot"><span>와우 포인트 38 · ⑧ 표시·뒤집기 · 수치는 모두 가상 예시</span><span>10 / 13</span></div>
+  <div class="foot"><span>와우 포인트 39 · ⑧ 표시·뒤집기 · 수치는 모두 가상 예시</span><span>10 / 13</span></div>
 </section>
 
 <!-- 11 ⑨ 장면 잇기 -->
 <section class="slide g9" data-title="⑨ 장면 잇기">
-  <div class="head"><div><span class="chip"><b>9</b>장면 잇기</span><h2>장을 넘기지 말고, 이어서 들어간다</h2></div><div class="meta">기법 4</div></div>
-  <div class="cards c4">
+  <div class="head"><div><span class="chip"><b>9</b>장면 잇기</span><h2>장을 넘기지 말고, 이어서 들어간다</h2></div><div class="meta">기법 5</div></div>
+  <div class="cards c5">
     <article class="card"><div class="demo d-thru">
         <div class="sB"><span class="k">2027</span><b>새 학기가<br>시작됩니다</b><i style="--x:12%;--y:18%"></i><i style="--x:28%;--y:10%"></i><i style="--x:80%;--y:14%"></i><i style="--x:90%;--y:34%"></i><i style="--x:8%;--y:62%"></i><i style="--x:86%;--y:74%"></i><i style="--x:18%;--y:86%"></i><i style="--x:64%;--y:90%"></i><i style="--x:46%;--y:8%"></i><i style="--x:70%;--y:24%"></i></div>
         <div class="sA"><span class="k">2026 돌아보기</span><b>한 해 동안<br>142교와 함께</b></div>
@@ -1000,8 +1038,17 @@ html,body{margin:0;height:100%;background:#22262C;color:var(--ink);font-family:v
       </div><p class="steps"><i>①</i> 흩어진 사례 → <i>②</i> 한 묶음으로 → <i>③</i> 부채처럼 펼침</p>
       <h3>카드 더미 펼치기<small>모았다가 부채처럼</small></h3><p class="why">흩어진 것이 한 묶음이 되었다가 펼쳐지면, '여럿이 한 이야기'라는 게 보인다.</p>
       <dl><dt>쓰는 곳</dt><dd>우수 사례 여러 건, 참여 학교 · 기관 소개</dd><dt>주의</dt><dd>카드는 다섯 장까지. 펼친 뒤에는 움직이지 않는다</dd><dt>PPT</dt><dd>카드 도형을 흩어 놓은 장 → 모은 장 → 부채 장, 모핑 전환</dd></dl></article>
+    <article class="card" data-no="39"><div class="demo d-parade">
+        <div class="cv"><b class="tl"><i style="--i:0"><span>함</span></i><i style="--i:1"><span>께</span></i> <i style="--i:2"><span>여</span></i><i style="--i:3"><span>는</span></i> <i style="--i:4"><span>2</span></i><i style="--i:5"><span>0</span></i><i style="--i:6"><span>2</span></i><i style="--i:7"><span>7</span></i></b><i class="rl"></i><div class="mt"><span><i style="--i:0">2027 업무 계획 보고</i></span><span><i style="--i:1">가나교육지원청 미래교육과</i></span><span><i style="--i:2">2027. 1.</i></span></div></div>
+        <div class="st"><div class="pg" style="--b:#2C333B;--f:#F4F1E8"><b>08</b><i class="l"></i><span>기대 효과</span></div><div class="pg" style="--b:#F4F1E8;--f:#A8323E"><b>07</b><i class="r"></i><span>예산</span></div><div class="pg" style="--b:#C9CFD6;--f:#1E2329"><b>06</b><i></i><span>일정</span></div><div class="pg" style="--b:#F4F1E8;--f:#1E2329"><b>05</b><i class="l"></i><span>추진 과제</span></div><div class="pg" style="--b:#A8323E;--f:#fff"><b>04</b><i></i><span>현황</span></div><div class="pg" style="--b:#2C333B;--f:#F4F1E8"><b>03</b><i class="r"></i><span>추진 배경</span></div><div class="pg" style="--b:#F4F1E8;--f:#1E2329"><b>02</b><i></i><span>목차</span></div></div>
+        <div class="nx"><span class="k">02</span><h4>목차</h4><ol><li><em>01</em>추진 배경 · 현황</li><li><em>02</em>추진 과제</li><li><em>03</em>일정 · 예산</li></ol></div>
+        <div class="cu"></div>
+      </div><p class="steps"><i>①</i> 막이 걷히고 제목 · 밑줄 · 정보 줄이 솟음 → <i>②</i> 표지가 흐려지고 뒷장들이 한 줄로 내려옴 → <i>③</i> 다음 장이 다가와 화면 가득</p>
+      <h3>뒷장 행렬<small>덱이 줄지어 지나감</small></h3><p class="why">발표 전체가 첫 장에서 한 줄로 지나가니, 오늘 볼 흐름과 분량이 먼저 보인다.</p>
+      <dl><dt>쓰는 곳</dt><dd>덱을 다 만든 뒤 표지에 · 연수 · 업무 보고 · 행사 첫 장</dd><dt>주의</dt><dd>표지에서 한 번만. 줄은 6~8장, 다음 장이 화면을 덮으며 이어져야 한다</dd><dt>PPT</dt><dd>뒷장 캡처를 세로로 이은 그림에 '이동 경로(아래로)' + 2장으로 '확대/축소' 전환</dd></dl>
+      <p class="apply"><b>완성 덱에 넣기</b>HTML 덱 맨 끝(&lt;/body&gt; 앞)에 한 줄 — 덱의 뒷장을 그대로 떠서 줄 세운다.<code>&lt;script src="https://szxv7704-dot.github.io/design-reference-gallery/wow/parade.js"&gt;&lt;/script&gt;</code><a href="parade.html">갤러리 덱에 넣어 보기 →</a></p></article>
   </div>
-  <div class="foot"><span>와우 포인트 38 · ⑨ 장면 잇기 · 내용은 모두 가상 예시</span><span>11 / 13</span></div>
+  <div class="foot"><span>와우 포인트 39 · ⑨ 장면 잇기 · 내용은 모두 가상 예시</span><span>11 / 13</span></div>
 </section>
 
 <!-- 12 ⑩ 형태·렌즈 -->
@@ -1036,7 +1083,7 @@ html,body{margin:0;height:100%;background:#22262C;color:var(--ink);font-family:v
       <h3>렌즈 속 장면<small>들여다보면 다른 것</small></h3><p class="why">겉으로 보던 낱말을 렌즈로 들여다보면, 그 안의 사람 · 숫자가 보인다.</p>
       <dl><dt>쓰는 곳</dt><dd>핵심어 하나에 뜻 입히기, 정책 이름 뒤의 대상 보여 주기</dd><dt>주의</dt><dd>낱말은 두세 글자, 렌즈는 하나</dd><dt>PPT</dt><dd>같은 낱말 두 겹 + 원형으로 자른 위 겹을 '이동 경로' 애니메이션</dd></dl></article>
   </div>
-  <div class="foot"><span>와우 포인트 38 · ⑩ 형태·렌즈 · 내용은 모두 가상 예시</span><span>12 / 13</span></div>
+  <div class="foot"><span>와우 포인트 39 · ⑩ 형태·렌즈 · 내용은 모두 가상 예시</span><span>12 / 13</span></div>
 </section>
 
 <section class="slide" data-title="고르는 법">
@@ -1050,7 +1097,7 @@ html,body{margin:0;height:100%;background:#22262C;color:var(--ink);font-family:v
         <tr><td>"목표에 닿았습니다(닿을 겁니다)"</td><td><span class="tg g6">팡! 터뜨리기</span><span class="tg g3">카운트업</span><span class="tg g4">게임화</span></td></tr>
         <tr><td>"순위·흐름이 뒤집혔습니다"</td><td><span class="tg g3">데이터 레이스</span></td></tr>
         <tr><td>"구조가 복잡하지만 따라오세요"</td><td><span class="tg g1">점진적 공개</span><span class="tg g1">줌 인</span><span class="tg g6">또롱또롱</span><span class="tg g7">시선 넘기기</span></td></tr>
-        <tr><td>"다음 단계로 넘어갑니다"</td><td><span class="tg g6">칙칙폭폭 지나가기</span><span class="tg g1">리빌</span><span class="tg g9">줌 스루</span></td></tr>
+        <tr><td>"다음 단계로 넘어갑니다"</td><td><span class="tg g6">칙칙폭폭 지나가기</span><span class="tg g1">리빌</span><span class="tg g9">줌 스루</span><span class="tg g9">뒷장 행렬</span></td></tr>
         <tr><td>"이게 결론입니다"</td><td><span class="tg g6">쿵! 내려앉기</span><span class="tg g3">큰 숫자</span></td></tr>
         <tr><td>"여럿이 함께 만듭니다"</td><td><span class="tg g4">시각 은유</span><span class="tg g4">물리 모션</span><span class="tg g9">선이 모여 줌</span><span class="tg g10">도형 쌓기</span></td></tr>
         <tr><td>"새로 시작합니다"</td><td><span class="tg g1">리빌</span><span class="tg g6">타이포 조립</span><span class="tg g5">극단적 여백</span></td></tr>
@@ -1069,7 +1116,7 @@ html,body{margin:0;height:100%;background:#22262C;color:var(--ink);font-family:v
     </ol>
     <div class="off"><b>화면 밖 와우</b> · 청중 참여(QR 실시간 투표 → 결과를 바로 장표에) · 실물 소품과 현장 시연. 화면 기법보다 강하지만 준비와 리허설 비용이 크다.</div>
   </div>
-  <div class="foot"><span>와우 포인트 38 · 고르는 법</span><span>13 / 13</span></div>
+  <div class="foot"><span>와우 포인트 39 · 고르는 법</span><span>13 / 13</span></div>
 </section>
 
 </div></div>

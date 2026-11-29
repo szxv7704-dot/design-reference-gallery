@@ -135,7 +135,7 @@
 | #106 | 새로운 일상이 도착했습니다 | B | https://szxv7704-dot.github.io/design-reference-gallery/covers/106.html | https://szxv7704-dot.github.io/design-reference-gallery/covers/106.css | **표지의 장치를 본문까지** — 고정폭 'DELIVERED · …' 줄 · 주황 테이프 띠(화살표 + OPEN NEW POSSIBILITIES) · 송장 라벨(바코드 · 보내는 분 · 받는 분 · 물품명 · NXT 번호 · 주황 도장) · 위 테두리 주황인 꺼낸 카드 세 장 · 표지 원화의 택배 상자 · 빌린 본문 #87 #76 #73 |
 | #109 | 피사체는 그대로, 시선은 새로 | B | https://szxv7704-dot.github.io/design-reference-gallery/covers/109.html | https://szxv7704-dot.github.io/design-reference-gallery/covers/109.css | **표지의 장치를 본문까지** — 전시 포스터 틀(위 가는 줄 'NEW WAYS OF SEEING ··· EXHIBITION / 0n', 아래 질문과 'PERSPECTIVE / ANALOG STUDY') · 아주 굵은 고딕 결론 · 렌즈 조각 줄(장마다 하나씩 끼워짐) · 빨간 뷰파인더 꺾쇠 · 표지 원화의 렌즈 조각과 고양이 · 카메라 사진 · 빌린 본문 #53 #94 |
 
-## 와우 포인트 (38가지, 기법 하나 = 덱 하나)
+## 와우 포인트 (39가지, 기법 하나 = 덱 하나)
 
 발표 연출 기법. 덱마다 3장(표지 · 크게 보기 · 쓰는 법). 한 발표에 한두 번만 쓴다.
 
@@ -179,6 +179,9 @@
 | 36 | 도형 쌓기 | 형태·렌즈 | 작은 조각이 모여 하나가 되는 걸 보면, 계획이 '여럿을 묶은 것'으로 읽힌다. | "여럿이 함께 만듭니다" | 표지, 여러 과제가 한 계획이 될 때 | https://szxv7704-dot.github.io/design-reference-gallery/wow/36.html |
 | 37 | 회전 글자 막대 | 형태·렌즈 | 같은 자리에서 막대가 돌아 다른 면이 나오니, 무엇이 바뀌었는지 짝으로 보인다. | "이만큼 바뀝니다" | 연도 · 슬로건 공개, 전 → 후 문구 두세 줄 | https://szxv7704-dot.github.io/design-reference-gallery/wow/37.html |
 | 38 | 렌즈 속 장면 | 형태·렌즈 | 겉으로 보던 낱말을 렌즈로 들여다보면, 그 안의 사람 · 숫자가 보인다. | "바로 이 숫자입니다" · "짐작해 보세요" | 핵심어 하나에 뜻 입히기, 정책 이름 뒤의 대상 보여 주기 | https://szxv7704-dot.github.io/design-reference-gallery/wow/38.html |
+| 39 | 뒷장 행렬 | 장면 잇기 | 발표 전체가 첫 장에서 한 줄로 지나가니, 오늘 볼 흐름과 분량이 먼저 보인다. | "다음 단계로 넘어갑니다" | 덱을 다 만든 뒤 표지에 · 연수 · 업무 보고 · 행사 첫 장 | https://szxv7704-dot.github.io/design-reference-gallery/wow/39.html |
+
+- **39 뒷장 행렬은 덱을 다 만든 뒤 한 줄로 넣는다**: HTML 덱 맨 끝(`</body>` 앞)에 `<script src="https://szxv7704-dot.github.io/design-reference-gallery/wow/parade.js"></script>`. 덱 안의 장을 그대로 떠서 쓰므로 덱을 고쳐도 다시 할 일이 없다. 설정은 script 태그에 `data-dir="up"`(올라오기) · `data-count`(줄에 세울 장 수, 기본 8) · `data-title`(솟아오를 표지 제목 선택자, 기본 h1). 덱 엔진은 건드리지 않고 끝에서 → 키를 보낸다(`window.DECK` 이 있으면 `DECK.next()`). 보기: https://szxv7704-dot.github.io/design-reference-gallery/wow/parade.html
 
 ## 구성 (역할마다 배치가 다른 셋. 모든 스타일에서 같은 이름으로 쓴다)
 
