@@ -1,10 +1,11 @@
 <!-- 표지 덱: #11 · 바탕 A
-     장치: 왼쪽 층 표시줄(B1~RF, 지금 층은 노란 칸) · 어두운 제목 띠 · 층 번호판 · 걸림돌→보물 짝 · 파티 칸 · 진척 칸 막대 · 표지에서 떠낸 탑 단면과 초상화
+     장치: 왼쪽 층 표시줄(B1~RF, 지금 층은 노란 칸)과 계단을 한 층씩 오르는 주인공 · 어두운 제목 띠 · 층 번호판 · 걸림돌→보물 짝 · 파티 칸 · 진척 칸 막대 · 표지에서 떠낸 탑 단면과 초상화
      내용은 표지와 같은 가상 주제(장애학생 진로·직업교육 내실화 계획). 빌려 온 본문(@@REF@@)의 내용은 다른 가상 예시다 -->
 
 <!--DEF HUD
   <div class="hud"><b>디딤 타워<small>가상 게임 · 진로의 탑</small></b><i>가상 예시</i></div>
   <ol class="rail" data-f="$1" aria-label="층"><li>B1</li><li>1F</li><li>2F</li><li>3F</li><li>4F</li><li>RF</li></ol>
+  <div class="hero" data-f="$1" aria-hidden="true"></div>
 -->
 
 <!-- 2. 흐름 · 탑 한눈에 -->
@@ -45,14 +46,15 @@
 <!-- 4. 추이 (빌려 온 본문 #88) -->
 @@REF:88:B1 기초층 · 살펴보기:HUD:0@@
 
-<!-- 5. 1F~3F · 걸림돌과 보물 -->
-<section data-pattern="compare" class="slide">
+<!-- 5. 1F → 2F → 3F · 걸림돌과 보물 -->
+<!--   누를 때마다 한 층씩 오른다(data-fs: 단계별 층) -->
+<section data-pattern="compare" class="slide" data-fs="1,2,3">
   <div class="s-body">
     <h2 class="title" data-floor="1F ~ 3F · 층마다 걸림돌 하나, 보물 하나">층을 막는 것을 <em>그 층의 보물</em>로 풉니다</h2>
     <ol class="hurdle fill">
-      <li><b>1F</b><div><small>이 층의 걸림돌</small>막연한 선택<span>무엇을 잘하는지 모른다</span></div><i>→</i><div><small>획득할 보물</small>진로 지도<span>강점 검사와 상담 기록</span></div></li>
-      <li><b>2F</b><div><small>이 층의 걸림돌</small>한 번뿐인 체험<span>행사로 끝난다</span></div><i>→</i><div><small>획득할 보물</small>체험 꾸러미<span>학기마다 세 직종</span></div></li>
-      <li class="is-key"><b>3F</b><div><small>이 층의 걸림돌</small>끊긴 사슬<span>실습처 연계 단절</span></div><i>→</i><div><small>획득할 보물</small>실습 협약<span>지역 사업체 협약</span></div></li>
+      <li data-at="1"><b>1F</b><div><small>이 층의 걸림돌</small>막연한 선택<span>무엇을 잘하는지 모른다</span></div><i>→</i><div><small>획득할 보물</small>진로 지도<span>강점 검사와 상담 기록</span></div></li>
+      <li data-at="2" data-step="1"><b>2F</b><div><small>이 층의 걸림돌</small>한 번뿐인 체험<span>행사로 끝난다</span></div><i>→</i><div><small>획득할 보물</small>체험 꾸러미<span>학기마다 세 직종</span></div></li>
+      <li class="is-key" data-at="3" data-step="2"><b>3F</b><div><small>이 층의 걸림돌</small>끊긴 사슬<span>실습처 연계 단절</span></div><i>→</i><div><small>획득할 보물</small>실습 협약<span>지역 사업체 협약</span></div></li>
     </ol>
   </div>
   @@USE:HUD:3@@
@@ -77,10 +79,8 @@
   <span class="page-no"></span>
 </section>
 
-<!-- 8. 체계 (빌려 온 본문 #73) -->
-@@REF:73:4F · 한 줄로 보는 체계:HUD:4@@
-
-<!-- 9. 요약 · 진척 -->
+<!-- 8. 요약 · 진척 -->
+<!--   지금 3층: 4층 장보다 먼저 둬 주인공이 내려가지 않게 -->
 <section data-pattern="bars" class="slide">
   <div class="s-body">
     <h2 class="title" data-floor="진척 · 일정 · 2027. 7. ~ 9.">지금은 3층, <em>여섯 칸 중 넷</em>을 올랐습니다</h2>
@@ -95,6 +95,9 @@
   <span class="page-no"></span>
 </section>
 
+<!-- 9. 체계 (빌려 온 본문 #73) -->
+@@REF:73:4F · 한 줄로 보는 체계:HUD:4@@
+
 <!-- 10. 마무리 · 옥상 -->
 <section data-pattern="closing" class="slide end">
   <h2>남은 두 층,<br><em>옥상</em>에서 만납니다</h2>
@@ -103,3 +106,42 @@
   @@USE:HUD:5@@
   <span class="page-no"></span>
 </section>
+
+<script>
+/* 층을 오르는 주인공: 장(또는 단계)이 바뀌면 직전 층에서 지금 층까지 계단을 한 칸씩 걸어 오르고(뒤로 가면 내려가고), 닿은 층의 칸에 불이 켜진다.
+   층은 .hero[data-f] (단계마다 층이 바뀌는 장은 section[data-fs="1,2,3"]). 움직임 줄이기에서는 바로 그 층에 선다 */
+(function () {
+  var stage = document.querySelector('.deck-stage'); if (!stage) return;
+  var slides = [].slice.call(stage.children).filter(function (e) { return e.classList.contains('slide'); });
+  var RM = matchMedia('(prefers-reduced-motion: reduce)'), STEP = 8, MS = 85, last = null, key = '', raf = 0;
+  function floorOf(s, k) {
+    var h = s.querySelector('.hero'); if (!h) return null;
+    if (s.dataset.fs) { var a = s.dataset.fs.split(','); return +a[Math.min(k, a.length - 1)]; }
+    return h.dataset.f === 'all' ? 0 : +h.dataset.f;
+  }
+  function place(s, pos, lit) {
+    var h = s.querySelector('.hero'), r = s.querySelector('.rail');
+    h.style.setProperty('--f', pos);
+    if (r && r.dataset.f !== 'all') r.dataset.f = lit;
+    [].forEach.call(s.querySelectorAll('[data-at]'), function (e) { e.classList.toggle('is-key', +e.dataset.at === lit); });
+  }
+  function update() {
+    if (!window.DECK) return;
+    var i = DECK.index, k = DECK.step, s = slides[i], kk = i + ':' + k; if (kk === key) return; key = kk;
+    cancelAnimationFrame(raf);
+    var f = floorOf(s, k); if (f === null) { last = null; return; }
+    var from = last === null ? f : last, h = s.querySelector('.hero'), n = Math.abs(f - from) * STEP, dir = f > from ? 1 : -1, t0 = 0; last = f;
+    if (!n || RM.matches) { h.classList.remove('walking', 'step'); place(s, f, f); return; }
+    h.classList.add('walking'); place(s, from, from);
+    (function tick(now) {
+      t0 = t0 || now; var j = Math.min(n, Math.floor((now - t0) / MS)), pos = from + dir * j / STEP;
+      h.classList.toggle('step', j % 2 === 1);
+      place(s, pos, dir > 0 ? Math.floor(pos + 1e-6) : Math.ceil(pos - 1e-6));
+      if (j < n) raf = requestAnimationFrame(tick); else h.classList.remove('walking', 'step');
+    })(performance.now());
+  }
+  var mo = new MutationObserver(update);
+  slides.forEach(function (s) { mo.observe(s, { attributes: true, attributeFilter: ['class'] }); });
+  [].forEach.call(stage.querySelectorAll('[data-step]'), function (e) { mo.observe(e, { attributes: true, attributeFilter: ['class'] }); });
+})();
+</script>
