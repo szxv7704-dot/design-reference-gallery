@@ -520,23 +520,8 @@ html,body{margin:0;height:100%;background:#22262C;color:var(--ink);font-family:v
 .d-flip .b b small{font-size:.4em;margin-left:.5cqw}
 .d-flip .b span{margin-top:2.4cqw;font:600 3.6cqw var(--fb);opacity:.85}
 
-/* ── ⑨ 줌 스루: 지금 장면의 동그란 구멍으로 다가가 지나가면 다음 장면 ── */
-.d-thru{background:#0F1B33}
-.d-thru .sB{position:absolute;inset:0;background:radial-gradient(circle at 50% 60%,#2C4588,#0F1B33 72%);color:#fff;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:2cqw;transform-origin:50% 60%}
-.d-thru .sB .k{font:700 5cqw var(--fm);color:#A9BEFF;letter-spacing:.08em}
-.d-thru .sB b{font:900 9.4cqw/1.15 var(--ft)}
-.d-thru .sB i{position:absolute;left:var(--x);top:var(--y);width:1.3cqw;height:1.3cqw;border-radius:50%;background:#fff;opacity:.85}
-.d-thru .sA{position:absolute;inset:0;padding:9% 8%;background:#F4EFE6;transform-origin:50% 60%;opacity:0;
-  -webkit-mask:radial-gradient(circle 15cqw at 50% 60%,transparent 98%,#000 100%);mask:radial-gradient(circle 15cqw at 50% 60%,transparent 98%,#000 100%)}
-.d-thru .sA .k{display:block;font:600 4cqw var(--fm);color:#9A6B3C}
-.d-thru .sA b{display:block;margin-top:2cqw;font:900 8.6cqw/1.15 var(--ft);color:#2A2118}
-.d-thru .hl{position:absolute;left:50%;top:60%;width:30cqw;height:30cqw;margin:-15cqw 0 0 -15cqw;border-radius:50%;box-shadow:0 0 0 1.2cqw var(--g9);transform-origin:50% 50%;opacity:0}
-.d-thru .hl span{position:absolute;left:50%;top:calc(100% + 3cqw);transform:translateX(-50%);font:700 4cqw var(--fb);color:var(--g9);white-space:nowrap}
-.play .d-thru .sA{animation:thruA 2.8s cubic-bezier(.7,0,.9,.5) .2s both}
-.play .d-thru .hl{animation:thruA 2.8s cubic-bezier(.7,0,.9,.5) .2s both}
-.play .d-thru .sB{animation:thruB 2.8s cubic-bezier(.3,0,.2,1) .2s both}
-@keyframes thruA{0%,42%{opacity:1;transform:none}98%{opacity:1;transform:scale(9)}100%{opacity:0;transform:scale(9)}}
-@keyframes thruB{0%,42%{transform:scale(.42)}100%{transform:none}}
+/* ── ⑨ 줌 스루: '고맙습니다.'의 ㅁ 속으로 다가가면 ㅁ이 입이 되고, 입 안을 지나 다음 장면(캔버스 · JS Thru) ── */
+.d-thru,.d-thru .cv3{background:#F6F1E7}
 
 /* ── ⑨ 사선 패널 교체: 같은 기울기의 판이 왼쪽에서 쓸고 지나가며 다음 담당으로 ── */
 .d-slash .pn{position:absolute;inset:0;padding:9% 9% 10%;background:var(--c);color:#fff;display:flex;flex-direction:column;justify-content:flex-end;gap:1.6cqw}
