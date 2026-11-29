@@ -1,5 +1,5 @@
 <!-- 표지 덱: #10 · 바탕 B
-     장치: 양피지 제목 띠와 자원 표시 · 오른쪽 지역 진척 패널(단계 색 칸) · 아래 빨간 '!' 과제 알림 띠(결론) · 가지 않은 곳은 안개 · 표지에서 떠낸 지도
+     장치: 양피지 제목 띠와 자원 표시 · 오른쪽 지역 진척 패널(단계 색 칸) · 아래 빨간 '!' 과제 알림 띠(결론) · 가지 않은 곳은 안개 · 단계가 오를 때마다 안개가 걷히는 미니맵 · 마무리에서 영토 전체가 드러나는 지도(표지 렌더러에서 떠낸 낱장, scripts/cover10_fog.js)
      내용은 표지와 같은 가상 주제(특수학급 신·증설 계획 2027~2029). 빌려 온 본문(@@REF@@)의 내용은 다른 가상 예시다 -->
 
 <!--DEF HUD
@@ -17,7 +17,8 @@
       <li>미르<span><i class="s3"></i><i class="s3"></i><i class="s3"></i><i class="s3"></i></span><small>4</small></li>
       <li>새벽<span><i class="s3"></i><i class="s3"></i><i class="s3"></i><i class="s3"></i></span><small>4</small></li>
     </ul>
-    <img src="img/10-mini.png" alt="">
+    <h4>전체 지도<span>$6</span></h4>
+    <i class="mini m$1$5" aria-hidden="true"></i>
   </aside>
 -->
 
@@ -31,7 +32,7 @@
       <li><u>3단계 전역</u><b>14<small>학급</small></b><span>2029</span><p>미르 · 새벽까지<br>일곱 지역 모두</p></li>
     </ol>
   </div>
-  @@USE:HUD:0|0|전체 지도|3@@
+  @@USE:HUD:0|0|전체 지도|3||안개 6지역@@
   <span class="page-no"></span>
 </section>
 
@@ -46,12 +47,12 @@
     </div>
   </div>
   <p class="src">자료: ○○교육청 특수교육 실태 조사(가상 예시)</p>
-  @@USE:HUD:0|0|출발점|3@@
+  @@USE:HUD:0|0|출발점|3||안개 6지역@@
   <span class="page-no"></span>
 </section>
 
 <!-- 4. 지역 분포 (빌려 온 본문 #51) -->
-@@REF:51:지역 살피기:HUD:0|0|지역 살피기|3@@
+@@REF:51:지역 살피기:HUD:0|0|지역 살피기|3||안개 6지역@@
 
 <!-- 5. 1단계 · 지역 진척표 -->
 <section data-pattern="bars" class="slide">
@@ -70,12 +71,12 @@
       </ul>
     </div>
   </div>
-  @@USE:HUD:1|8|1단계 시범|5@@
+  @@USE:HUD:1|8|1단계 시범|5| rise|안개 5지역@@
   <span class="page-no"></span>
 </section>
 
 <!-- 6. 비교 (빌려 온 본문 #49) -->
-@@REF:49:견주어 보기:HUD:1|8|견주어 보기|5@@
+@@REF:49:견주어 보기:HUD:1|8|견주어 보기|5||안개 5지역@@
 
 <!-- 7. 2단계 · 과제 카드와 안개 -->
 <section data-pattern="groups" class="slide">
@@ -87,12 +88,12 @@
       <div class="card fog"><span class="c-no">과제 3</span><h3>전역 개방</h3><p>미르 · 새벽<br>14학급</p><p class="c-foot">2029 · 아직 안개</p></div>
     </div>
   </div>
-  @@USE:HUD:2|22|2단계 확대|5@@
+  @@USE:HUD:2|22|2단계 확대|5| rise|안개 2지역@@
   <span class="page-no"></span>
 </section>
 
 <!-- 8. 체계 (빌려 온 본문 #114) -->
-@@REF:114:단계별 체계:HUD:2|22|단계별 체계|5@@
+@@REF:114:단계별 체계:HUD:2|22|단계별 체계|5||안개 2지역@@
 
 <!-- 9. 요약 · 승리 조건 -->
 <section data-pattern="todo" class="slide">
@@ -104,14 +105,14 @@
       <li class="is-key">어느 학생이든 통학 30분 안<small>가장 중요한 조건</small></li>
     </ul>
   </div>
-  @@USE:HUD:3|36|승리 조건|7@@
+  @@USE:HUD:3|36|승리 조건|7| rise|안개 걷힘@@
   <span class="page-no"></span>
 </section>
 
 <!-- 10. 마무리 -->
 <section data-pattern="closing" class="slide end">
-  <div class="mapbg"></div>
-  <div class="win"><h2>남은 안개는 <em>두 지역</em>,<br>2029년에 모두 걷습니다</h2><p>문의 · ○○교육청 특수교육과 · 모든 기관 · 수치는 가상 예시</p></div>
-  @@USE:HUD:2|22|다음 단계|5@@
+  <div class="mapbg" role="img" aria-label="안개에 덮인 영토에 단계마다 학급 깃발과 지원센터가 서면서 안개가 걷히고, 2029년 일곱 지역 지도가 모두 드러난다"></div>
+  <div class="win"><h2 data-quest="문의 · ○○교육청 특수교육과 · 모든 기관 · 수치는 가상 예시">2029년, <em>일곱 지역</em>의 안개가 모두 걷힙니다</h2></div>
+  @@USE:HUD:3|36|영토 전체|7||안개 걷힘@@
   <span class="page-no"></span>
 </section>

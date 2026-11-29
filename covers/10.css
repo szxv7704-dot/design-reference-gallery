@@ -484,7 +484,16 @@ body{overflow:hidden;word-break:keep-all;overflow-wrap:break-word;-webkit-font-s
 .side li{display:grid;grid-template-columns:96px 1fr auto;align-items:center;gap:0 6px}
 .side li span{display:flex;gap:5px}.side li span i{width:26px;height:22px;background:var(--m-sand)}
 .side li small{font-size:33px}
-.side img{width:100%;margin-top:auto;border:var(--px) solid var(--m-ink);box-sizing:border-box;image-rendering:pixelated;display:block}
+/* ── 안개 걷히는 미니맵(이 표지만의 부품): 표지 렌더러에서 떠낸 낱장(70 × 42, 12장/초)을 6배로. 낱장 0 · 19 · 39 · 57 = 단계 0 · 1 · 2 · 3 ──
+   단계가 오르는 장(.rise)에 들어서면 앞 단계 지도에서 깃발이 꽂히며 안개가 걷힌다. 숫자는 node scripts/cover10_fog.js 가 찍어 주는 낱장 번호와 맞춘다 */
+.side h4 + .mini{margin-top:-4px}
+.side h4:has(+ .mini){margin-top:auto}
+.side .mini{display:block;flex:none;align-self:center;width:420px;height:252px;border:var(--px) solid var(--m-ink);background:url("img/10-fog-mini.png") 0 0/420px 14616px no-repeat;image-rendering:pixelated}
+.side .m1{background-position-y:-4788px}.side .m2{background-position-y:-9828px}.side .m3{background-position-y:-14364px}
+.is-on .side .m1.rise{animation:mini1 1.583s steps(19) .5s both}.is-on .side .m2.rise{animation:mini2 1.667s steps(20) .5s both}.is-on .side .m3.rise{animation:mini3 1.5s steps(18) .5s both}
+@keyframes mini1{from{background-position-y:0}to{background-position-y:-4788px}}
+@keyframes mini2{from{background-position-y:-4788px}to{background-position-y:-9828px}}
+@keyframes mini3{from{background-position-y:-9828px}to{background-position-y:-14364px}}
 /* 단계가 열린 만큼 칸에 색이 든다 */
 .side[data-stage="1"] .goal i:nth-child(1),.side[data-stage="2"] .goal i:nth-child(1),.side[data-stage="3"] .goal i:nth-child(1),
 .side[data-stage="1"] i.s1,.side[data-stage="2"] i.s1,.side[data-stage="3"] i.s1{background:var(--m-s1)}
@@ -533,10 +542,13 @@ body{overflow:hidden;word-break:keep-all;overflow-wrap:break-word;-webkit-font-s
 .card h3{margin:8px 24px 0;font:700 44px/1.25 var(--ds-font-title)}.card p{margin:0 24px;font:400 33px/1.4 var(--ds-font-body)}.card .c-foot{margin:auto 24px 0;padding-top:14px;border-top:var(--px) dotted var(--m-sand);font:400 22px/1.4 var(--ds-font-body);color:var(--m-pur)}.card .c-foot b{font:700 33px/1 var(--ds-font-title);color:var(--m-ink)}
 .slide.ref .s-body{padding-bottom:60px}.slide.ref .src{bottom:18px}
 .r-win iframe{border:var(--px) solid var(--m-ink)}
-/* 마무리: 떠낸 지도 위에 제목 창 */
-.end .mapbg{position:absolute;left:0;top:120px;right:var(--m-side);bottom:0;background:url("img/10-map.png") center/cover;image-rendering:pixelated}
-.end .mapbg::after{content:"";position:absolute;inset:0;background:rgba(246,237,213,.35)}
-.end .win{position:absolute;left:120px;top:330px;width:1160px;box-sizing:border-box;padding:44px 54px;background:var(--m-paper);border:var(--px) solid var(--m-ink)}
-.end .win h2{position:static;margin:0;font:700 66px/1.3 var(--ds-font-title);color:var(--m-ink)}.end .win h2 em{font-style:normal;color:var(--m-s2)}
-.end .win p{position:static;margin:26px 0 0;font:400 33px/1.4 var(--ds-font-body);color:var(--m-pur)}
+/* 마무리: 안개에 덮인 영토가 단계마다 걷혀 일곱 지역이 모두 드러나는 지도(표지 렌더러 낱장 280 × 168 을 5배로, 0 → 3단계를 한 번에 다시 보여 줌) + 아래 과제 알림 띠 */
+.end .mapbg{position:absolute;left:0;top:120px;width:1400px;height:840px;background:url("img/10-fog-map.png") 0 -47880px/1400px 48720px no-repeat;image-rendering:pixelated}
+.is-on .end .mapbg,.end.is-on .mapbg{animation:fog-all 6.85s .4s both}
+@keyframes fog-all{0.00%{background-position-y:-0px;animation-timing-function:step-end}13.14%{background-position-y:-0px;animation-timing-function:steps(19)}36.25%{background-position-y:-15960px;animation-timing-function:step-end}45.01%{background-position-y:-15960px;animation-timing-function:steps(20)}69.34%{background-position-y:-32760px;animation-timing-function:step-end}78.10%{background-position-y:-32760px;animation-timing-function:steps(18)}100.00%{background-position-y:-47880px;animation-timing-function:step-end}}
+.end .win{position:absolute;left:0;top:960px;width:1400px;height:120px;box-sizing:border-box;border-top:var(--px) solid var(--m-ink);background:var(--m-paper)}
+.end .win h2{position:absolute;left:132px;top:62px;margin:0;font:400 44px/1 var(--ds-font-title);color:var(--m-ink);white-space:nowrap}.end .win h2 em{font-style:normal;color:var(--m-s2)}
+.end .win h2::after{content:attr(data-quest);position:absolute;left:0;top:-46px;font:400 22px/1.3 var(--ds-font-body);color:#A65A45}
+.end .win::before{content:"!";position:absolute;left:36px;top:12px;width:66px;height:96px;display:grid;place-items:center;background:var(--m-s3);color:var(--m-ink);font:700 66px/1 var(--ds-font-title)}
+@media (prefers-reduced-motion:reduce){.is-on .side .mini,.is-on .end .mapbg,.end.is-on .mapbg{animation:none}}
 .card.is-key .c-no{color:var(--m-ink)}.card.is-key{box-shadow:inset 0 0 0 var(--px) var(--m-s2)}
