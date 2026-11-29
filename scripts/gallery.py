@@ -298,6 +298,12 @@ $('#trayGo').addEventListener('click', () => {
   $('#cmp').showModal(); $('#cmpClose').focus(); });
 $('#cmp').addEventListener('click', e => { if (e.target.id === 'cmpClose' || e.target === $('#cmp')) $('#cmp').close(); });
 ''' % json.dumps({s['id']: {'name': s['name'], 'th': [th(s['id'], '-set', n) for n in (1, role_slide('flow', s['id']), role_slide('compare', s['id']), role_slide('numbers', s['id']), 10)], 'lab': ['표지', '흐름', '비교', '수치', '마무리']} for s in STYLES}, ensure_ascii=False)
+# 한 벌로 만든 덱: 참고 장표 가운데 표지부터 본문까지 직접 만든 발표 덱(rounds.json 의 show_in: concept). 인쇄 · 홍보물 화면에는 싣지 않는다
+DECKS = sorted([r for r in vis if r.get('show_in') == 'concept'], key=lambda r: r['no'])
+if DECKS:
+    H.append('<h2 id="decks">한 벌로 만든 덱 <small>%d벌 — 표지 연출부터 본문까지 통째로 만든 발표 덱. 스타일 세트와 달리 적용 안내 · 구성 모음은 없고, 페이지에서 코드를 복사해 씁니다</small></h2><div class="minis">%s</div>' % (
+        len(DECKS), ''.join('<article class="mc"><a href="%s%s" target="_blank" rel="noopener"><img src="%s%s" alt="%s" loading="lazy" width="640" height="360"></a><b>%s <small>#%d</small></b><p>%s</p><p class="lk"><a href="%s%s" target="_blank" rel="noopener">넘겨 보기 · 코드 복사</a></p></article>' % (
+            E(r['file']), ver(r), E(r['thumb']), ver(r), E(name(r)), E(name(r)), r['no'], E((r.get('takeaway') or r.get('topic') or '')[:70]), E(r['file']), ver(r)) for r in DECKS)))
 sizes = {'concept': page('concept.html', '컨셉 정하기 — 발표 디자인 라이브러리', '표지부터 마무리까지 한 벌인 덱: 스타일 세트 %d · 표지에서 넓힌 덱 27.' % len(STYLES), 'present.html', '\n'.join(H), INDEX_JS)}
 
 # ── 역할별 구성 셋(스타일 화면 · 본문 구성 · catalog 가 함께 쓴다) ──
@@ -378,7 +384,7 @@ sizes['body'] = page('body.html', '본문 지정하기 — 발표 디자인 라�
 def ref_card(r):
     return '<article class="mc"><a href="%s%s" target="_blank" rel="noopener"><img src="%s%s" alt="%s" loading="lazy" width="640" height="360"></a><b>%s <small>#%d</small></b><p>%s</p></article>' % (
         E(r['file']), ver(r), E(r['thumb']), ver(r), E(name(r)), E(name(r)), r['no'], E((r.get('takeaway') or r.get('topic') or '')[:70]))
-pr = [r for r in vis if r['role'] == '인쇄·홍보물']; fr = [r for r in vis if r['role'] == '발표 틀']
+pr = [r for r in vis if r['role'] == '인쇄·홍보물']; fr = [r for r in vis if r['role'] == '발표 틀' and r.get('show_in') != 'concept']
 B = ['<h1>인쇄 · 홍보물 고르기</h1><p class="lead">화면 발표가 아닌 종이 · 게시용 디자인과, 넘기는 방식이 다른 특수 발표 틀입니다.</p>',
      '<h2>인쇄 · 홍보물 <small>%d개 — 포스터 · 리플렛 · 소식지</small></h2><div class="minis">%s</div>' % (len(pr), ''.join(ref_card(r) for r in pr)),
      '<h2>특수 발표 틀 <small>%d개 — 허브 · 스크롤 · 탐험처럼 자체 진행 방식을 가진 것</small></h2><div class="minis">%s</div>' % (len(fr), ''.join(ref_card(r) for r in fr))]
