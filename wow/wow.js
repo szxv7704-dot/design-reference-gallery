@@ -40,14 +40,15 @@
       const S = [
         [0, 1, 2, 3, 4, 5].map(i => [6, 8 + i * 14, 88, 14, '#3A2B4A']),
         [[6, 8, 50, 52], [6, 60, 50, 32], [56, 8, 38, 30], [56, 38, 20, 30], [76, 38, 18, 30], [56, 68, 38, 24]].map((r, i) => [...r, C[i]]),
-        [[6, 40, 34, 26], [40, 40, 18, 26], [58, 40, 13, 26], [71, 40, 10, 26], [81, 40, 8, 26], [89, 40, 5, 26]].map((r, i) => [...r, i ? '#C6B3D8' : '#E2571A'])
-      ];
+        // ②의 넓이 비율(35 · 22 · 15 · 8 · 7 · 12%)과 같은 길이로: '같은 돈이 모양만 바뀐다'
+        [[6, 30, 31, 30], [37, 30, 19, 30], [56, 30, 13.6, 30], [69.6, 30, 7.1, 30], [76.7, 30, 6.4, 30], [83.1, 30, 10.9, 30]].map((r, i) => [...r, i ? '#C6B3D8' : '#E2571A'])
+      ], P = ['35%'];
       const caps = ['① 총액 한 덩어리', '② 분야로 나눔', '③ 한 줄로 비교 · 학교 직접이 가장 크다'];
       if (!el._tiles) el._tiles = L.map(t => { const d = document.createElement('div'); d.className = 'tile'; d.innerHTML = '<span>' + t + '</span>'; el.appendChild(d); return d; });
-      const cap = el.querySelector('.cap'), tot = el.querySelector('.tot'), tok = el._t = (el._t || 0) + 1;
+      const cap = el.querySelector('.cap'), tot = el.querySelector('.tot'), n3 = el.querySelector('.n3'), tok = el._t = (el._t || 0) + 1;
       const set = s => {
-        S[s].forEach(([x, y, w, h, c], i) => { const d = el._tiles[i]; Object.assign(d.style, { left: x + '%', top: y + '%', width: w + '%', height: h + '%', background: c }); d.querySelector('span').style.opacity = s === 0 || (s === 2 && i > 1) ? 0 : 1; d.style.color = s === 2 && i ? '#3A2B4A' : '#fff'; });
-        cap.textContent = caps[s]; tot.style.opacity = s === 0 ? 1 : 0;
+        S[s].forEach(([x, y, w, h, c], i) => { const d = el._tiles[i]; Object.assign(d.style, { left: x + '%', top: y + '%', width: w + '%', height: h + '%', background: c }); const sp = d.querySelector('span'); sp.textContent = s === 2 && P[i] ? L[i] + ' ' + P[i] : L[i]; sp.style.opacity = s === 0 || (s === 2 && i > 1) ? 0 : 1; d.style.color = s === 2 && i ? '#3A2B4A' : '#fff'; });
+        cap.textContent = caps[s]; tot.style.opacity = s === 0 ? 1 : 0; if (n3) n3.style.opacity = s === 2 ? 1 : 0;
       };
       if (end) return set(2);
       set(0); let s = 0;
@@ -112,7 +113,8 @@
     let W = 0, H = 0, u = 1, qf = 1, slow = 0, parts = [], rockets = [], puffs = [], flashes = [], tps = [], syl = {}, raf = 0, T = 0, last = 0, ev = [], textAt = 0, running = false;
     const rnd = (a, b) => a + Math.random() * (b - a);
     const col = { gold: () => [rnd(36, 44), rnd(35, 55), rnd(72, 82)], white: () => [rnd(30, 220), rnd(5, 15), rnd(90, 97)],
-      blue: () => [rnd(205, 218), rnd(25, 45), rnd(78, 88)], pale: () => [rnd(38, 44), rnd(20, 35), rnd(84, 92)] };
+      blue: () => [rnd(200, 215), rnd(70, 88), rnd(70, 80)], pale: () => [rnd(38, 44), rnd(20, 35), rnd(84, 92)],
+      rose: () => [rnd(346, 362) % 360, rnd(78, 92), rnd(64, 72)], amber: () => [rnd(30, 40), rnd(85, 96), rnd(62, 70)] };
     const size = () => {
       W = root.offsetWidth; H = root.offsetHeight; u = W / 1600;
       const R = Math.min(2, Math.max(1, (devicePixelRatio || 1) * (window.__k || 1)));
@@ -126,7 +128,8 @@
       const base = { big: 13.5, peony: 10.5, blue: 9.8, willow: 8 }[type] * u * k;
       for (let i = 0; i < n; i++) {
         const a = Math.random() * 6.2832, sp = base * (.18 + .82 * Math.sqrt(Math.random()));
-        const kind = type === 'blue' ? (Math.random() < .45 ? 'blue' : 'white') : type === 'willow' ? (Math.random() < .6 ? 'gold' : 'pale') : (Math.random() < .55 ? 'white' : Math.random() < .6 ? 'pale' : 'gold');
+        const r = Math.random(), kind = type === 'blue' ? (r < .7 ? 'blue' : 'white') : type === 'willow' ? (r < .7 ? 'amber' : 'gold')
+          : type === 'peony' ? (r < .62 ? 'rose' : r < .85 ? 'amber' : 'white') : (r < .55 ? 'white' : r < .8 ? 'pale' : 'gold');
         parts.push({ x, y, px: x, py: y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, life: 1, decay: rnd(.006, .0105) * (type === 'willow' ? .55 : 1),
           drag: type === 'willow' ? .958 : .972, gr: (type === 'willow' ? .05 : .032) * u, c: col[kind](), w: rnd(1.3, 2.7) * Math.max(.45, u), gl: Math.random() < .45 });
       }
