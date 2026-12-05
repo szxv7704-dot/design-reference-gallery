@@ -59,7 +59,7 @@ open(os.path.join(W, 'wow.js'), 'w', encoding='utf-8').write('/* scripts/wow.py 
 # ── 기법 카드 나누기 ──
 AR = {'c2': '4/3', 'c3': '4/3', 'c4': '1/.9', 'c5': '4/3'}   # c2: 묶음에 두 장만 남은 경우(⑧ 표시·뒤집기). 카드 크기는 3열과 같다
 WIDE = {'d-pop', 'd-train', 'd-thud', 'd-asm', 'd-thru', 'd-parade'}   # 캔버스 데모 · 화면 전체 연출은 넓은 화면에서 더 잘 보인다
-KEEP = {'d-slash': '1/.9', 'd-conv': '1/.9', 'd-fan': '1/.9'}   # ⑨가 4칸 → 5칸이 돼도 기법 덱의 무대 비율은 그대로
+KEEP = {'d-slash': '1/.9', 'd-fan': '1/.9'}   # ⑨가 4칸 → 5칸 → (34를 빼서) 다시 4칸이 돼도 기법 덱의 무대 비율은 그대로
 picks = []   # (하고 싶은 말, [태그])
 for tr in re.findall(r'<tr><td>(.*?)</td><td>(.*?)</td></tr>', SRC, re.S):
     picks.append((html.unescape(re.sub('<[^>]+>', '', tr[0])), re.findall(r'<span class="tg[^"]*">([^<]+)</span>', tr[1])))
@@ -79,7 +79,7 @@ for sec in re.finditer(r'<section class="slide (g\d+)" data-title="([^"]+)">(.*?
         kind = re.search(r'class="demo ([\w-]+)', demo).group(1)
         items.append(dict(g=g, gtitle=gtitle, gname=gname, ar='16/9' if kind in WIDE else KEEP.get(kind, AR[cols]), demo=demo, fixed=fixed, apply=ap.group(1) if ap else '', steps=steps, name=name, small=small, why=why, dl=dl, kind=kind))
 # 번호는 덱 순서대로 매기되, data-no 를 단 카드(나중에 묶음 중간에 넣은 기법)는 그 번호를 쓴다 → 이미 나간 주소가 밀리지 않음
-# 30 동그라미 치기는 2026-12-06 뺐다: 31~38에 data-no 를 달아 번호를 그대로 두었으므로 30은 빈 번호(번호가 개수보다 크다)
+# 30 동그라미 치기 · 34 선이 모여 줌은 2026-12-06 뺐다: 뒤 카드에 data-no 를 달아 번호를 그대로 두었으므로 30 · 34는 빈 번호(번호가 개수보다 크다)
 n = 0
 for it in items:
     if it['fixed']: it['no'] = '%02d' % int(it['fixed'])
