@@ -100,7 +100,7 @@
 - 바꿔도 되는 것: 강조할 낱말이나 수치 / 표지의 숫자(흰 종이)
 - 피할 것: 가운데 정렬 / 서체를 하나 더 쓰기 / 빨강을 두 곳 이상에
 
-## 표지에서 넓힌 덱 (27벌)
+## 표지에서 넓힌 덱 (29벌)
 
 표지 하나마다 10장: 원본 표지 + 본문 여덟 역할 + 마무리. 표지의 색 · 글꼴을 입혔고 배치는 "바탕" 스타일에서 빌렸다. 표지마다 구성 조합이 다르다.
 적용하려면: 바탕 스타일의 적용 안내(`kit/{바탕}.md`)를 따르되 **`<link>` 주소만 아래 CSS로 바꾸고**, 상징 부품(표지 · 목차 · 마무리에 넣는 그림)은 넣지 않는다. 표지 장은 사용자의 제목으로 새로 쓴다(원본 표지 장표는 그대로 가져오지 않는다).
@@ -116,6 +116,7 @@
 | #17 | 두 개의 심 | E | https://szxv7704-dot.github.io/design-reference-gallery/covers/17.html | https://szxv7704-dot.github.io/design-reference-gallery/covers/17.css | **표지의 장치를 본문까지** — 자간 넓은 청록 머리말 · 명조 제목 · 가는 나무색 줄과 부제 · 점 이름표(청록 · 황금 · 나무색) · 두 심이 하나의 띠로 · 해마다 넓어지는 겹 · 표지에서 떠낸 나무 단면 · 빌린 본문 #53 #79 #97 |
 | #18 | 함께 도는 궤도 | B | https://szxv7704-dot.github.io/design-reference-gallery/covers/18.html | https://szxv7704-dot.github.io/design-reference-gallery/covers/18.css | **표지의 장치를 본문까지** — 왼쪽 하늘 면 + 오른쪽 흰 면의 좌우 분할 · 고정폭 파란 머리말 · 명조 제목과 파란 부제 · 행성 아이콘 범례 줄 · 서로 다른 주기의 궤도 줄 · 표지에서 떠낸 행성 아이콘 · 빌린 본문 #57 #94 #61 |
 | #19 | 화이트 단지 모형 | B | https://szxv7704-dot.github.io/design-reference-gallery/covers/19.html | https://szxv7704-dot.github.io/design-reference-gallery/covers/19.css | **표지의 장치를 본문까지** — 번호 단추 조작 목록(고른 곳만 주황) · 경로 머리말 · 설명 카드와 고정폭 규격 칩 · 흰색 = 기존, 주황 = 계획 · 표지에서 공간별로 떠낸 모형 · 빌린 본문 #80 #54 #47 |
+| #20 | 예산집행 레이스 | F | https://szxv7704-dot.github.io/design-reference-gallery/covers/20.html | https://szxv7704-dot.github.io/design-reference-gallery/covers/20.css | 색 · 글꼴만 맞춤 — 줄 목록 / 맞는 예와 아닌 예 / 짝 줄 / 가로 세 칸 / 한 건 이야기 / 할 일과 조건 / 숫자 셋 / 한 문장 |
 | #24 | 같은 사물, 아이의 눈 | C | https://szxv7704-dot.github.io/design-reference-gallery/covers/24.html | https://szxv7704-dot.github.io/design-reference-gallery/covers/24.css | **표지의 장치를 본문까지** — 가운데 세로선과 손잡이 · 왼쪽 '알기 전 · 어른의 눈'(회청색) / 오른쪽 '알고 난 후 · 아이의 눈'(주황) · 같은 것을 좌우에 나란히 · 표지에서 전 · 후로 떠낸 사물 여섯 쌍 · 빌린 본문 #83 #76 #112 |
 | #25 | 늘봄 수요 일기도 | F | https://szxv7704-dot.github.io/design-reference-gallery/covers/25.html | https://szxv7704-dot.github.io/design-reference-gallery/covers/25.css | **표지의 장치를 본문까지** — 일기도 머리띠(제n호 · 도면 이름 · 분석 시각) · 시간대 토글(아침 · 오후 · 저녁) · 6단 수요 눈금 색 · 파란 H(거점)와 빨간 L(과밀 · 공백) · 학교 관측소 줄 · 표지에서 시간대별로 떠낸 지도 · 빌린 본문 #72 #50 #89 |
 | #26 | 손 닿는 구명튜브 | B | https://szxv7704-dot.github.io/design-reference-gallery/covers/26.html | https://szxv7704-dot.github.io/design-reference-gallery/covers/26.css | **표지의 장치를 본문까지** — 박물관 도판 형식(위 가는 줄 · 자간 넓은 기관명 · FIG. 번호) · 아주 굵은 남색 제목과 짧은 주황 줄 · 제원 캡션(항목 + 고정폭 값) · 네 고정점 = 과제 넷 · 표지에서 떠낸 구명튜브 · 빌린 본문 #115 #56 #93 |
@@ -126,6 +127,7 @@
 | #31 | 한 칸씩 켜지는 돔 | F | https://szxv7704-dot.github.io/design-reference-gallery/covers/31.html | https://szxv7704-dot.github.io/design-reference-gallery/covers/31.css | **표지의 장치를 본문까지** — 왼쪽 흰 면 + 오른쪽 돔 사진의 좌우 분할 · 굵은 남색 줄 아래 참여 숫자판(장마다 숫자가 오름) · 금빛으로 켜지는 삼각 칸 · 주황 강조 한 곳 · 표지에서 단계별로 떠낸 돔 사진 · 빌린 본문 #111 #50 #84 |
 | #32 | 재생지 콜라주 | B | https://szxv7704-dot.github.io/design-reference-gallery/covers/32.html | https://szxv7704-dot.github.io/design-reference-gallery/covers/32.css | **표지의 장치를 본문까지** — 종이 조각(흰 찢긴 테 · 조금씩 다른 기울기) · 크라프트 꼬리표 머리말 · 초록 종이 위 흰 제목 · 영역마다 다른 종이 색 · 면적이 곧 비중인 조각 · 영수증식 점선 목록 · 빌린 본문 #120 #88 #118 |
 | #37 | 분광 프리즘 | B | https://szxv7704-dot.github.io/design-reference-gallery/covers/37.html | https://szxv7704-dot.github.io/design-reference-gallery/covers/37.css | **표지의 장치를 본문까지** — 자간 넓은 고정폭 머리말 · 광학대 눈금자와 빨간 위치 표시(장마다 옮겨 감) · 하나 → 다섯 갈래 · 다섯 색 띠(의료 빨강 · 요양 노랑 · 주거 초록 · 식사 파랑 · 마음돌봄 보라) · 표지에서 떠낸 프리즘 · 빌린 본문 #97 #61 #73 |
+| #38 | 열섬 육각 지형 | F | https://szxv7704-dot.github.io/design-reference-gallery/covers/38.html | https://szxv7704-dot.github.io/design-reference-gallery/covers/38.css | 색 · 글꼴만 맞춤 — 번호 카드 / 맞는 예와 아닌 예 / 짝 줄 / 단계 표 / 한 건 이야기 / 할 일과 조건 / 목표 대비 막대 / 한 문장 |
 | #39 | 전술 자석 보드 | C | https://szxv7704-dot.github.io/design-reference-gallery/covers/39.html | https://szxv7704-dot.github.io/design-reference-gallery/covers/39.css | **표지의 장치를 본문까지** — 화이트 전술판(회색 테 · 검은 모서리 받침 · 흐린 경기장 선) · 압정 두 개로 붙인 흰 카드 = 결론 · 번호 자석(골키퍼 금색) · 상황실 검은 네모 C · 마커 손글씨(빨강 상대 · 파랑 우리) · 대형 '1 · 4 · 3 · 3' 손글씨 줄 · 표지에서 떠낸 비구름과 감독석 · 빌린 본문 #87 #49 #56 |
 | #58 | 처마 끝 수막새 | H | https://szxv7704-dot.github.io/design-reference-gallery/covers/58.html | https://szxv7704-dot.github.io/design-reference-gallery/covers/58.css | **표지의 장치를 본문까지** — 자간 넓은 명조 머리말과 큰 명조 제목 · 짧은 먹 줄 · 지시선 끝 점과 해설(굵은 이름 + 흐린 설명) · 흰 테 원형 확대창 · 처마 끝선 · 주홍 인장 하나(유일한 강조) · 기와 네 장으로 잇는 4단계 · 표지에서 떠낸 처마 사진과 수막새 · 빌린 본문 #81 #95 #54 |
 | #59 | 범 내려온다 | C | https://szxv7704-dot.github.io/design-reference-gallery/covers/59.html | https://szxv7704-dot.github.io/design-reference-gallery/covers/59.css | **표지의 장치를 본문까지** — 한지빛 바탕 · 큰 붓글씨 결론 · 자간 넓은 작은 명조 머리말 · 아래 출처 두 줄 · 먹 붓선 칸 · 장마다 자세가 바뀌며 다가오는 범(원화의 자세 12컷) · 옅은 산수 배경 · 빌린 본문 #81 #119 #93 |
