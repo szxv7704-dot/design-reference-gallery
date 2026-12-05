@@ -342,18 +342,45 @@ html,body{margin:0;height:100%;background:#22262C;color:var(--ink);font-family:v
 .play .d-phys .cd.x{animation:bounceOut 1.6s both;animation-delay:1.7s}
 @keyframes bounceOut{0%{transform:translate(0,-640%);opacity:0;animation-timing-function:cubic-bezier(.5,0,1,1)}8%{opacity:1}40%{transform:translate(0,0);animation-timing-function:cubic-bezier(0,0,.5,1)}66%{transform:translate(120%,-240%) rotate(24deg);animation-timing-function:cubic-bezier(.5,0,1,1)}92%{opacity:1}100%{transform:translate(340%,160%) rotate(72deg);opacity:0}}
 
-/* ── ⑤ 키네틱 타이포 ── */
-.d-kin{background:#1E2329;display:flex;flex-direction:column;justify-content:center;padding:0 9%}
-.d-kin .w{font:900 17cqw/1.05 var(--ft);color:#fff;letter-spacing:-.04em;white-space:nowrap}
-.d-kin .w span{display:inline-block}
-.play .d-kin .w span{animation:letter .7s cubic-bezier(.2,1.6,.4,1) both;animation-delay:calc(var(--i)*.12s + .2s)}
-@keyframes letter{from{opacity:0;transform:translateY(-70%) rotate(-14deg)}to{opacity:1;transform:none}}
-.d-kin .w .hl{color:#FFB48A}
-.d-kin .ul{height:1.2cqw;background:var(--accent);margin-top:2cqw;transform-origin:left;transform:scaleX(0)}
-.play .d-kin .ul{animation:ul .6s cubic-bezier(.7,0,.2,1) 1.3s forwards}
-@keyframes ul{to{transform:scaleX(1)}}
-.d-kin .s{font:500 4cqw var(--fb);color:#AEB4BB;margin-top:2.4cqw;opacity:0}
-.play .d-kin .s{animation:fadeIn .5s 1.8s both}
+/* ── ⑤ 키네틱 타이포: 움직임이 낱말의 뜻을 닮는다 — '다시'는 되감기듯, '쾅'은 쿵 내려앉고, '흩어진다'는 흩어진다 ──
+   기본(움직이지 않을 때 · 움직임 줄이기) 모양이 끝 화면: 셋 다 제자리, '흩어진다'는 흩어진 채로 읽힌다 */
+.d-kin{background:#1E2329}
+.d-kin .kw{position:absolute;inset:0}
+.d-kin .k1{position:absolute;left:8cqw;top:7cqw;font:900 20cqw/1 var(--ft);color:#fff;letter-spacing:-.04em;white-space:nowrap}
+.d-kin .k1 span{display:inline-block}
+.play .d-kin .k1 span{animation:kRew .95s cubic-bezier(.25,.6,.3,1) both;animation-delay:calc(var(--i) * .14s + .15s)}
+@keyframes kRew{0%{opacity:0;transform:translateX(70cqw) skewX(24deg);text-shadow:8cqw 0 rgba(255,255,255,.22),16cqw 0 rgba(255,255,255,.1)}
+  15%{opacity:1}
+  70%{transform:translateX(-4cqw) skewX(-10deg);text-shadow:3cqw 0 rgba(255,255,255,.18),6cqw 0 rgba(255,255,255,.07)}
+  84%{transform:translateX(1.2cqw) skewX(3deg);text-shadow:0 0 rgba(255,255,255,0),0 0 rgba(255,255,255,0)}
+  100%{opacity:1;transform:none;text-shadow:0 0 rgba(255,255,255,0),0 0 rgba(255,255,255,0)}}
+.d-kin .vhs{position:absolute;inset:0;background:repeating-linear-gradient(180deg,rgba(255,255,255,.07) 0 .4cqw,transparent .4cqw 3.2cqw);opacity:0;pointer-events:none}
+.play .d-kin .vhs{animation:kVhs 1.25s linear .05s both}
+@keyframes kVhs{0%{opacity:0;background-position:0 0}10%,82%{opacity:1}100%{opacity:0;background-position:0 -32cqw}}
+.d-kin .rw{position:absolute;right:8cqw;top:10cqw;display:flex;align-items:center;gap:1.6cqw;font:700 3.4cqw var(--fm);color:#fff;letter-spacing:.08em;opacity:0}
+.d-kin .rw::before{content:"";width:7cqw;height:4cqw;background:#fff;clip-path:polygon(0 50%,50% 0,50% 50%,100% 0,100% 100%,50% 50%,50% 100%)}
+.play .d-kin .rw{animation:kBlink 1.25s steps(1) .05s both}
+@keyframes kBlink{0%,100%{opacity:0}8%,32%,56%{opacity:1}20%,44%,68%{opacity:.25}80%{opacity:0}}
+.d-kin .k2{position:absolute;right:8cqw;top:20cqw;font:900 38cqw/1 var(--ft);color:#FF7A3D;transform-origin:50% 100%}
+.play .d-kin .k2{animation:kThud .7s 1.3s both}
+@keyframes kThud{0%{opacity:1;transform:translateY(-110cqw) scale(.9,1.25);animation-timing-function:cubic-bezier(.55,0,.9,.4)}
+  62%{transform:translateY(0) scale(1.22,.7);animation-timing-function:cubic-bezier(.2,.8,.3,1)}
+  78%{transform:scale(.94,1.08)}90%{transform:scale(1.03,.98)}100%{opacity:1;transform:none}}
+.play .d-kin .kw{animation:kShake .45s linear 1.73s both}
+@keyframes kShake{0%,100%{transform:none}15%{transform:translate(-1.6cqw,1.2cqw)}30%{transform:translate(1.4cqw,-1cqw)}45%{transform:translate(-1cqw,.6cqw)}60%{transform:translate(.6cqw,-.4cqw)}75%{transform:translate(-.3cqw,.2cqw)}}
+.d-kin .dust{position:absolute;right:2cqw;width:52cqw;top:57cqw;height:.9cqw;opacity:0;
+  background:linear-gradient(90deg,#FF7A3D 0 12%,transparent 12% 20%,#FF7A3D 20% 27%,transparent 27% 73%,#FF7A3D 73% 80%,transparent 80% 88%,#FF7A3D 88%)}
+.play .d-kin .dust{animation:kDust .8s ease-out 1.73s both}
+@keyframes kDust{0%{opacity:0;transform:scaleX(.3)}20%{opacity:1}100%{opacity:0;transform:scaleX(1.35)}}
+.d-kin .k3{position:absolute;left:8cqw;top:63cqw;font:900 13cqw/1 var(--ft);color:#fff;letter-spacing:-.02em;white-space:nowrap}
+.d-kin .k3 span{display:inline-block;opacity:var(--o);transform:translate(var(--x),var(--y)) rotate(var(--r))}
+.play .d-kin .k3 span{animation:kScat 1.3s cubic-bezier(.3,.6,.3,1) 2.25s both}
+@keyframes kScat{0%{opacity:0;transform:none}15%,40%{opacity:1;transform:none}100%{opacity:var(--o);transform:translate(var(--x),var(--y)) rotate(var(--r))}}
+.d-kin .k3 i{position:absolute;left:var(--sx);top:var(--sy);width:1.4cqw;height:1.4cqw;border-radius:50%;background:#fff;opacity:0}
+.play .d-kin .k3 i{animation:kBits 1.3s ease-out 2.25s both}
+@keyframes kBits{0%,42%{opacity:0;transform:none}52%{opacity:.85}100%{opacity:0;transform:translate(var(--dx),var(--dy))}}
+.d-kin .s{position:absolute;right:8cqw;bottom:3.5cqw;font:500 3.4cqw var(--fb);color:#8A9099}
+.play .d-kin .s{animation:fadeIn .5s 3.6s both}
 
 /* ── ⑤ 재질·질감 ── */
 .d-tex .strip{position:absolute;left:8%;top:30%;background:#FBF6E8;padding:2cqw 3.4cqw;font:900 8.6cqw/1.05 var(--ft);color:#2E4A2E;transform:rotate(-2.5deg);box-shadow:0 3px 8px rgba(0,0,0,.22);clip-path:polygon(0 3%,4% 0,30% 4%,58% 0,82% 3%,100% 0,98% 50%,100% 97%,70% 100%,40% 96%,12% 100%,0 96%,2% 50%)}
