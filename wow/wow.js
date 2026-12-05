@@ -56,7 +56,7 @@
       setTimeout(tick, 1400);
     },
     regroup(el, end) {
-      const G = [['#0E5C64', 18, 20], ['#3FA3AD', 12, 50], ['#9CD2D7', 10, 80]];
+      const G = [['#0E6E78', 18, 20], ['#E0962A', 12, 50], ['#5E6E8E', 10, 80]];   // 무리끼리 색상 자체가 달라야 흩어진 순간에도 갈린다
       if (!el._dots) { el._dots = []; let k = 0; const mix = [];
         G.forEach(([c, n], g) => { for (let j = 0; j < n; j++) mix.push([g, j]); });
         for (let i = mix.length - 1; i > 0; i--) { const j = (i * 7919 + 13) % (i + 1); [mix[i], mix[j]] = [mix[j], mix[i]]; }
@@ -73,7 +73,7 @@
       if (end || RM) return set(2);
       set(0); let ph = 0;
       const tick = () => { if (tok !== el._t || ph >= 2) return; set(++ph); setTimeout(tick, 1500); };
-      setTimeout(tick, 1100);
+      setTimeout(tick, 700);
     },
     flap(el, end) {
       const CH = '0123456789일종번';
