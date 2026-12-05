@@ -413,7 +413,7 @@ B = ['<h1>발표자료 고르기</h1><p class="lead">세 가지를 차례로 고
      + '<a href="body.html"><div class="vis">%s</div><div class="tx"><b>본문 지정하기</b><span>목차 · 개념 · 비교 · 절차처럼 전하려는 내용마다 배치를 고릅니다</span></div></a>' % (
          IMGS([th('B', '-var', VARN[k]) for k in [('flow', 'c'), ('compare', 'c'), ('steps', 'b'), ('numbers', 'b')]]))
      + '<a href="wow.html"><div class="vis">%s</div><div class="tx"><b>와우 포인트 적용하기</b><span>청중이 "와" 하는 연출 %d가지. 기법 하나마다 덱 하나</span></div></a>' % (
-         IMGS(['wow/thumbs/%s-2.jpg' % n for n in ['01', '08', '20', '21']]), len(WOW))
+         IMGS(['wow/thumbs/%s-2.jpg' % n for n in ['01', '37', '20', '21']]), len(WOW))
      + '</nav>']
 sizes['present'] = page('present.html', '발표자료 고르기 — 발표 디자인 라이브러리', '컨셉 정하기 · 본문 지정하기 · 와우 포인트 적용하기.', 'present.html', '\n'.join(B))
 
