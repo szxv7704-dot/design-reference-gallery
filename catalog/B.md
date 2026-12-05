@@ -68,16 +68,6 @@
 - 글꼴: Gothic A1 900/700 + IBM Plex Sans KR + IBM Plex Mono (대체: Apple SD Gothic Neo, 맑은 고딕, Consolas)
 - 코드: https://szxv7704-dot.github.io/design-reference-gallery/light/36.html · 원본: https://szxv7704-dot.github.io/design-reference-gallery/refs/36.html
 
-### #38 열섬 육각 지형
-- 쓰임: 본문 · 모양 막대 비교 · 자리 배경 · 현황 · 모션
-- 분위기: B · F 에 갈아 끼움
-- 가져갈 장치: 높이 = 남은 문제: 색은 원래 속성, 높이는 미해결 정도로 나눠 대안을 적용할수록 지형이 평평해지고 남은 봉우리가 다음 과제가 된다
-- 설명: 육각 지도에서 색은 열섬 강도, 높이는 쉼터 공백을 맡아, 현행 18곳→6곳 이전→4곳 신설로 바뀔 때마다 도보 5분 범위의 칸이 물결처럼 내려앉고(32%→80%→92%) 남은 봉우리가 남은 공백을 보여 준다.
-- 겉모습: 밝은 바탕 2.5D 육각 기둥 지도(윗면·두 옆면 3단 음영, 열섬 4단 난색), 청록 쉼터 표식·점선 도보 5분 원·이전 자리 점선 고리와 호, 오른쪽 큰 비율 숫자 + 단계별 막대
-- 색: #FBFCFA #17201D #0E8C88 #F7DDB0 #F4A660 #E2553A
-- 글꼴: IBM Plex Sans KR 700/600/400 + IBM Plex Mono 500/600 (대체: Apple SD Gothic Neo, 맑은 고딕, D2Coding, Consolas)
-- 코드: https://szxv7704-dot.github.io/design-reference-gallery/light/38.html · 원본: https://szxv7704-dot.github.io/design-reference-gallery/refs/38.html
-
 ### #40 도미노 일정표
 - 쓰임: 본문 · 모양 일정 · 자리 일정 · 예산 · 모션
 - 분위기: B · C 에 갈아 끼움

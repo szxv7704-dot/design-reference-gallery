@@ -1,7 +1,7 @@
 # 갤러리 화면 만들기: 사람이 고르고, AI가 그것을 읽어 적용하게 하는 화면들.
 #   index.html        첫 화면: 카드 넷(발표자료 고르기 · 인쇄 · 홍보물 고르기 · 아이콘 고르기 · AI에게 맡기기)
 #   present.html      발표자료 고르기: 컨셉 정하기(concept.html) · 본문 지정하기(body.html) · 와우 포인트 적용하기(wow.html)
-#   concept.html      스타일 세트 12(무난한 기하 넷이 앞) · 표지에서 넓힌 덱 27 · styles/{id}.html 스타일 하나
+#   concept.html      스타일 세트 12(무난한 기하 넷이 앞) · 표지에서 넓힌 덱(covers/) · styles/{id}.html 스타일 하나
 #   wow.html          와우 포인트 39(기법 하나 = 덱 하나, wow/{번호}.html — scripts/wow.py) · 완성 덱에 한 줄로 넣는 기법(apply)은 wow/parade.html 로 이어 줌
 #   print.html · icons.html · ai.html
 #   catalog.md        AI가 읽는 차례: 적용 순서 · 스타일 목록 · 구성 목록
@@ -11,6 +11,7 @@ import html, json, os, re, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'scripts'))
 import kit
+import refsel as RS   # 참고 장표를 나누는 기준(site.py 와 같다)
 BASE = kit.BASE
 E = lambda s: html.escape(str(s), quote=True)
 J = lambda *p: json.load(open(os.path.join(ROOT, *p), encoding='utf-8'))
@@ -143,6 +144,7 @@ h2 small,h3 small{margin-left:10px;font-size:14px;font-weight:400;color:var(--so
 .mc p{margin:3px 10px 0;color:var(--soft);line-height:1.5}
 a.mc{text-decoration:none}.mc > b:last-child{margin-bottom:10px}
 .mc .lk{margin-top:auto;padding:8px 10px 10px;color:var(--ink)}
+.mc .tg{color:var(--key);font-weight:700}
 .short{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
 .short a{display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 8px;padding:14px 16px;background:var(--bg);border:1px solid var(--line);border-radius:10px;text-decoration:none;font-weight:700}
 .short a small{grid-column:1;font-size:13px;font-weight:400;color:var(--soft);line-height:1.45}
@@ -304,7 +306,7 @@ if DECKS:
     H.append('<h2 id="decks">한 벌로 만든 덱 <small>%d벌 — 표지 연출부터 본문까지 통째로 만든 발표 덱. 스타일 세트와 달리 적용 안내 · 구성 모음은 없고, 페이지에서 코드를 복사해 씁니다</small></h2><div class="minis">%s</div>' % (
         len(DECKS), ''.join('<article class="mc"><a href="%s%s" target="_blank" rel="noopener"><img src="%s%s" alt="%s" loading="lazy" width="640" height="360"></a><b>%s <small>#%d</small></b><p>%s</p><p class="lk"><a href="%s%s" target="_blank" rel="noopener">넘겨 보기 · 코드 복사</a></p></article>' % (
             E(r['file']), ver(r), E(r['thumb']), ver(r), E(name(r)), E(name(r)), r['no'], E((r.get('takeaway') or r.get('topic') or '')[:70]), E(r['file']), ver(r)) for r in DECKS)))
-sizes = {'concept': page('concept.html', '컨셉 정하기 — 발표 디자인 라이브러리', '표지부터 마무리까지 한 벌인 덱: 스타일 세트 %d · 표지에서 넓힌 덱 27.' % len(STYLES), 'present.html', '\n'.join(H), INDEX_JS)}
+sizes = {'concept': page('concept.html', '컨셉 정하기 — 발표 디자인 라이브러리', '표지부터 마무리까지 한 벌인 덱: 스타일 세트 %d · 표지에서 넓힌 덱 %d.' % (len(STYLES), len(CDECK)), 'present.html', '\n'.join(H), INDEX_JS)}
 
 # ── 역할별 구성 셋(스타일 화면 · 본문 구성 · catalog 가 함께 쓴다) ──
 def var_cards(role, f, up='', mark=False):
@@ -348,7 +350,7 @@ for s in STYLES:
 
 # ── body.html: 역할마다 배치가 다른 구성을 나란히 ──
 B = ['<p class="crumb"><a href="present.html">← 발표자료 고르기</a></p><h1>본문 지정하기</h1><p class="lead">같은 내용도 보여 주는 방식이 여럿입니다. 역할마다 <b>배치가 다른 구성 셋</b>을 나란히 놓았습니다. 내용에 맞는 구성을 고르세요.</p><div class="short" style="margin-top:20px">%s</div>' % ''.join(
-    '<a href="#r-%s">%s</a>' % (r, E(RN[r]['name']) if r in RN else '움직이는 분류') for r in VAR['order'] + ['more', 'move']),
+    '<a href="#r-%s">%s</a>' % (r, E(RN[r]['name']) if r in RN else {'more': '그 밖의 구성', 'move': '움직이는 분류', 'own': '분위기별 본문', 'shared': '공용 본문 모음'}[r]) for r in VAR['order'] + ['more', 'move', 'own', 'shared']),
      '<div class="sw"><span>입혀 볼 스타일</span><div class="chips" id="sw" role="group" aria-label="입혀 볼 스타일">%s</div></div>' % ''.join(
          '<button type="button" data-f="%s" aria-pressed="%s">%s</button>' % (s['id'], 'true' if s['id'] == 'B' else 'false', E(s['name'])) for s in STYLES)]
 for r in VAR['order']:
@@ -366,7 +368,29 @@ MOVING = [(6, '◉ 누르기', '과제 카드 12장을 누를 때마다 세 더�
 B.append('<h2 id="r-move">움직이는 분류 장표 <small>과제를 갈래로 나누는 모습이 움직임으로 보인다</small></h2><p class="note">구성 셋과 달리 스타일을 입혀 바꾸지 않는 완성 장표입니다. 눌러서 열어 발표 화면에서 그대로 넘기거나, AI에게 주소를 주고 "이 움직임대로"라고 요청하세요.</p><div class="minis">%s</div>' % ''.join(
     '<article class="mc"><a href="%s%s" target="_blank" rel="noopener"><img src="%s%s" alt="%s" loading="lazy" width="640" height="360"></a><b>%s <small>#%d · %s</small></b><p>%s</p></article>' % (
         E(r['file']), ver(r), E(r['thumb']), ver(r), E(name(r)), E(name(r)), r['no'], tag, E(say)) for no, tag, say in MOVING for r in [next(x for x in vis if x['no'] == no)]))
-B.append('<h2>참고 장표와 아이콘</h2><p class="note">스타일 세트와 따로 만든 본문 장표 %d개(도식 아이디어 참고용)와 아이콘 85개는 <a href="refs.html">참고 장표 모음</a>에 있습니다.</p>' % sum(1 for r in vis if r['role'] == '본문'))
+# 참고 장표의 본문(옛 첫 화면 '분위기별 본문 모음', 2026-12-06 사용자가 본문 지정하기에 다 넣기로 함): 분위기 전용 본문 → 공용 본문(모양별) → 덱에 넣기 어려운 것.
+# 나누는 기준은 참고 장표 모음(refs.html)과 같다(scripts/refsel.py). 완성 장표라 '입혀 볼 스타일'로 바뀌지 않는다(data-n 을 달지 않음)
+def ref_body(r, tag=''):
+    bits = [x for x in (tag or RS.shape(r), RS.MO.get(r.get('motion'), '')) if x]
+    return ('<article class="mc"><a href="%s%s" target="_blank" rel="noopener"><img src="%s%s" alt="%s" loading="lazy" width="640" height="360"></a><b>%s <small>#%d</small></b>%s<p>%s</p>'
+            '<p class="lk"><a href="%s%s" target="_blank" rel="noopener">원본</a> · <a href="%s" target="_blank" rel="noopener">가벼운 코드</a></p></article>') % (
+        E(r['file']), ver(r), E(r['thumb']), ver(r), E(name(r)), E(name(r)), r['no'], ('<p class="tg">%s</p>' % ' · '.join(E(b) for b in bits)) if bits else '', E(RS.one(r)),
+        E(r['file']), ver(r), E(RS.light(r)))
+ref_grid = lambda rs, tag=lambda r: '': '<div class="minis">%s</div>' % ''.join(ref_body(r, tag(r)) for r in rs)
+own_n = len({r['no'] for f in RS.FAMS for r in RS.own(f)})
+B.append('<h2 id="r-own">분위기별 본문 <small>%d개 — 그 분위기에서만 어울리는 완성 장표</small></h2><p class="note">위 구성 셋과 달리 스타일을 입혀 바꾸지 않는 완성 장표입니다. 그림을 누르면 원본이 열립니다. AI에게는 <b>가벼운 코드</b> 주소를 주고 "이 장표처럼"이라고 요청하세요. 두 분위기에 어울리는 장표는 양쪽에 다 있습니다.</p>' % own_n)
+for f in RS.FAMS:
+    rs = RS.sec_sort(RS.own(f))
+    if rs: B.append('<h3>%s %s <small>%d개 — %s</small></h3>%s' % (f, E(kit.NAMES[f]), len(rs), E(kit.META[f]['desc']), ref_grid(rs)))
+B.append('<h2 id="r-shared">공용 본문 모음 <small>%d개 — 색 · 글꼴을 변수로 받아 여러 분위기에 갈아 끼우는 장표. 모양별로 묶었고, 맨 앞이 덱 대표</small></h2>' % len(RS.shared))
+for sh in RS.SHAPES:
+    rs = sorted([r for r in RS.shared if RS.shape(r) == sh], key=lambda r: (r['no'] not in RS.REPS, -r['no']))
+    if rs: B.append('<h3>%s <small>%d개</small></h3>%s' % (E(sh), len(rs), ref_grid(rs, lambda r: ('덱 대표 · ' if r['no'] in RS.REPS else '') + RS.SEC_NAME.get(r.get('section'), ''))))
+rs = [r for r in RS.shared if RS.shape(r) not in RS.SHAPES]
+if rs: B.append('<h3>그 밖의 모양 <small>%d개</small></h3>%s' % (len(rs), ref_grid(rs)))
+rest_body = [r for r in RS.by('본문') if r not in RS.shared and not any(RS.fits(r, f) for f in RS.FAMS) or r.get('deck_ok') is False]
+if rest_body: B.append('<h3>덱에 그대로 넣기 어려운 본문 <small>%d개 — 눌러서 조작 · 재질 질감</small></h3>%s' % (len(rest_body), ref_grid(rest_body)))
+B.append('<p class="note">아이콘 85개와 표지 · 목차 · 간지까지 분위기별로 모은 목록은 <a href="refs.html">참고 장표 모음</a>에 있습니다.</p>')
 BODY_JS = r"""
 // 입혀 볼 스타일을 바꾸면 그림과 주소만 바뀐다(구성은 그대로). 고른 스타일은 주소에 남는다(?style=D)
 const sw = document.getElementById('sw');

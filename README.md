@@ -14,9 +14,9 @@
 | `wow/{01..39}.html`(30 · 34는 빈 번호) · `wow/wow.css` · `wow/wow.js` | 와우 포인트: 기법 하나 = 덱 하나(표지 · 크게 보기 · 쓰는 법). **`scripts/wow.py`가 `wow/wow.html`(한눈에 보기 13장)에서 만든다.** 썸네일 `wow/thumbs/{번호}-{1,2}.jpg`(640 × 360). 목록에 쓰는 `-2`는 **`scripts/wow_thumbs.js`가 만든다**: 크게 보기의 데모 상자만 잘라 '처음 → 결정적 순간' 두 장면(정지에 가까운 기법 · 16:9 영상형은 한 장면). 번호마다 찍는 시각은 스크립트의 `PICK` |
 | `wow/parade.js` · `wow/parade.html` | **손으로 쓴 파일**(만들기 스크립트 없음). 39 뒷장 행렬을 완성 덱에 한 줄로 넣는 스크립트와, 그것을 덱 키트 예시 덱(A~L)에 넣어 보는 화면 |
 | `kit/` | 스타일 파일: 공용 부품(`parts.css`) · 스타일 CSS(`{ID}.css`) · 디자인 규칙(`{ID}.design.md`) · 10장 예시(`{ID}-set.html`) · 구성 모음(`{ID}-var.html`) · 다른 주제 시험(`{ID}-set2.html`) · AI 적용 안내(`{ID}.md`) · 배포 CSS(`v1/`) |
-| `covers/` | 표지에서 넓힌 10장 덱 27벌(`scripts/covers.py`): `{번호}.html` · `{번호}.css` · 썸네일 |
+| `covers/` | 표지에서 넓힌 10장 덱 29벌(`scripts/covers.py`. 표지마다 색 · 글꼴은 `data/covers.json`): `{번호}.html` · `{번호}.css` · 썸네일 |
 | `src/flows/` | 예시 발표의 원본(스타일 공용): `var.html`(구성 모음 — 역할마다 배치가 다른 구성 셋. 10장 예시는 여기서 스타일마다 다른 조합을 골라 만든다, `data/variants.json`) · `set2.html`(다른 주제) · `plan.html` · `share.html` |
-| `refs.html` · `deck.html` · `catalog/` · `light/` · `data/covers.json` | 참고 장표 모음(기존 장표 118개 · 아이콘) · 표지별 미리보기 · 참고 목록 · 가벼운 코드. `scripts/site.py` · `scripts/light.py`가 만든다 |
+| `refs.html` · `deck.html` · `catalog/` · `light/` · `data/covers.json` | 참고 장표 모음(기존 장표 118개 · 아이콘) · 표지별 미리보기 · 참고 목록 · 가벼운 코드. `scripts/site.py` · `scripts/light.py`가 만든다. 참고 장표를 나누는 기준(분위기 전용 본문 · 공용 본문 · 덱 대표)은 `scripts/refsel.py` 하나에 두고 `site.py` · `gallery.py`(본문 지정하기)가 같이 쓴다 |
 | `refs/NN.html` · `thumbs/NN.jpg` · `data/rounds.json` | 참고 장표 원본 · 썸네일 · 목록 |
 | `docs/worklog.md` | 작업 기록: 스타일 현황 · 한 검증 · 다음 시작점 |
 
