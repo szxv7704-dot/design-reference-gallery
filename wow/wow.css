@@ -223,15 +223,21 @@ html,body{margin:0;height:100%;background:#22262C;color:var(--ink);font-family:v
 @keyframes halo{from{opacity:.9;transform:scale(1)}to{opacity:0;transform:scale(2.2)}}
 
 /* ── ③ 큰 숫자 ── */
-.d-big{background:#fff;padding:7% 7%}
-.d-big .lead{font:600 4.4cqw/1.4 var(--fb);color:var(--sub)}
-.d-big .num{font:900 34cqw/0.9 var(--ft);letter-spacing:-.05em;color:var(--g3);margin-top:1cqw}
-.d-big .num small{font-size:.42em;letter-spacing:-.02em}
-.d-big .rest{position:absolute;left:7%;right:7%;bottom:6%;display:flex;gap:6cqw;font:600 4.2cqw var(--fb);color:#A7ACB2;border-top:1px solid #E8E5DF;padding-top:2.4cqw}
-.d-big .rest b{display:block;font:800 6cqw var(--ft);color:#B9BDC2}
-.play .d-big .num{animation:bigIn .8s cubic-bezier(.2,1.3,.4,1) .3s both}
-.play .d-big .rest{animation:fadeIn .6s 1.2s both}
-@keyframes bigIn{from{opacity:0;transform:scale(.6);transform-origin:left bottom}to{opacity:1;transform:none}}
+.d-big{background:#fff}
+.d-big .lead{position:absolute;left:7%;top:7cqw;font:600 4.4cqw/1.4 var(--fb);color:var(--sub)}
+/* 셋이 똑같은 크기로 나란히 섰다가(아무것도 안 보임) → 하나만 커지고 둘은 회색 조연으로 아래 줄에 물러남 */
+.d-big .k{position:absolute;left:var(--x1);top:var(--y1);font:900 var(--f1)/.9 var(--ft);letter-spacing:-.045em;color:var(--c1);white-space:nowrap}
+.d-big .k b{display:block;font:inherit}
+.d-big .k b small{font-size:.42em;letter-spacing:-.02em}
+.d-big .k span{display:block;font:600 3.6cqw/1.3 var(--fb);color:#9AA0A8;letter-spacing:0;margin-top:1.2cqw}
+.d-big .k1{--x0:7%;--x1:7%;--y1:18cqw;--f1:34cqw;--c1:var(--g3)}
+.d-big .k2{--x0:37%;--x1:7%;--y1:71cqw;--f1:6cqw;--c1:#7D848D}
+.d-big .k3{--x0:67%;--x1:40%;--y1:71cqw;--f1:6cqw;--c1:#7D848D}
+.d-big .ln{position:absolute;left:7%;right:7%;top:67cqw;height:1px;background:#E8E5DF}
+.play .d-big .k{animation:kIn .5s cubic-bezier(.2,.8,.3,1) both,bigK .9s cubic-bezier(.65,0,.25,1) 1.5s both;animation-delay:calc(var(--i) * .12s + .2s),1.5s}
+.play .d-big .ln{animation:fadeIn .4s 2.2s both}
+@keyframes kIn{from{opacity:0;transform:translateY(3cqw)}}
+@keyframes bigK{from{left:var(--x0);top:36cqw;font-size:8cqw;color:#1E2329}to{left:var(--x1);top:var(--y1);font-size:var(--f1);color:var(--c1)}}
 
 /* ── ③ 단위 차트 ── */
 .d-unit{background:#fff;display:flex;flex-direction:column;justify-content:center;gap:4cqw;padding:0 8%}
@@ -340,9 +346,17 @@ html,body{margin:0;height:100%;background:#22262C;color:var(--ink);font-family:v
 .d-tex .strip{position:absolute;left:8%;top:30%;background:#FBF6E8;padding:2cqw 3.4cqw;font:900 8.6cqw/1.05 var(--ft);color:#2E4A2E;transform:rotate(-2.5deg);box-shadow:0 3px 8px rgba(0,0,0,.22);clip-path:polygon(0 3%,4% 0,30% 4%,58% 0,82% 3%,100% 0,98% 50%,100% 97%,70% 100%,40% 96%,12% 100%,0 96%,2% 50%)}
 .d-tex .strip2{position:absolute;left:12%;top:60%;background:#E9D9B5;padding:1.2cqw 2.6cqw;font:700 4.2cqw var(--fb);color:#4B3A20;transform:rotate(1.5deg);box-shadow:0 2px 6px rgba(0,0,0,.2)}
 .d-tex .tape{position:absolute;width:13%;height:6%;background:rgba(242,226,170,.78);left:5%;top:26%;transform:rotate(-30deg);box-shadow:0 1px 2px rgba(0,0,0,.12)}
-.play .d-tex .strip{animation:place .6s cubic-bezier(.2,1.4,.4,1) .3s both}
-.play .d-tex .strip2{animation:place .6s cubic-bezier(.2,1.4,.4,1) .7s both}
-.play .d-tex .tape{animation:fadeIn .3s 1.1s both}
+/* 매끈한 기본 화면(.flat)을 찢어 걷어 내면 재질 바탕, 그 위에 종이 조각 제목이 탁 붙는다 */
+.d-tex .flat{position:absolute;left:0;top:0;bottom:0;width:108%;z-index:2;background:#EEF0F3;transform:translateX(-118%) rotate(-4deg);transform-origin:100% 50%;
+  clip-path:polygon(0 0,100% 0,96% 7%,99% 14%,95% 21%,98.5% 28%,95.5% 36%,99% 43%,95% 50%,98.5% 57%,95.5% 64%,99% 71%,95% 79%,98.5% 86%,95.5% 93%,99% 100%,0 100%)}
+.d-tex .flat::before{content:"";position:absolute;left:0;right:7.4%;top:0;height:9%;background:#D5DBE3}
+.d-tex .flat b{position:absolute;left:8%;top:34%;font:600 7cqw/1.2 var(--fb);color:#3A4048}
+.d-tex .flat small{position:absolute;left:8%;top:50%;font:500 3.8cqw var(--fb);color:#8A9099}
+.play .d-tex .flat{animation:texOff .75s cubic-bezier(.55,0,.75,.4) 1.1s both}
+@keyframes texOff{from{transform:none}}
+.play .d-tex .strip{animation:place .6s cubic-bezier(.2,1.4,.4,1) 1.85s both}
+.play .d-tex .strip2{animation:place .6s cubic-bezier(.2,1.4,.4,1) 2.2s both}
+.play .d-tex .tape{animation:fadeIn .3s 2.6s both}
 @keyframes place{from{opacity:0;transform:translateY(-18%) rotate(-8deg) scale(1.08)}}
 
 /* ── ⑤ 3D·깊이 ── */
@@ -360,7 +374,18 @@ html,body{margin:0;height:100%;background:#22262C;color:var(--ink);font-family:v
 /* ── ⑤ 극단적 여백 ── */
 .d-blank .tt{position:absolute;left:6%;top:9%;font:800 6.4cqw/1.15 var(--ft);color:var(--ink);letter-spacing:-.03em;opacity:0}
 .d-blank .tt small{display:block;font:500 3.2cqw var(--fb);color:var(--sub);margin-top:1.4cqw;letter-spacing:0}
-.play .d-blank .tt{animation:fadeIn 1.2s .4s both}
+/* 빽빽한 장표(회색 상자 · 줄 · 표 · 막대)에서 하나씩 지워 제목 한 줄과 사물 하나만 남긴다 */
+.d-blank .clut{position:absolute;inset:0}
+.d-blank .clut i{position:absolute;display:block;left:var(--l);top:var(--t);width:var(--w);height:var(--h);background:#D3D8DE;border-radius:.6cqw}
+.d-blank .clut .hd{background:#AFC0D3}
+.d-blank .clut .tx{background:repeating-linear-gradient(#C3C9D0 0 1.3cqw,transparent 1.3cqw 3.2cqw);border-radius:0}
+.d-blank .clut .bx{background:#fff;box-shadow:inset 0 0 0 .4cqw #C3C9D0}
+.d-blank .clut .gr{background:linear-gradient(90deg,#B9C4CF 0 18%,transparent 18% 27%,#9FB0C2 27% 45%,transparent 45% 54%,#C9D1D9 54% 72%,transparent 72% 81%,#AFC0D3 81%);clip-path:polygon(0 45%,18% 45%,18% 100%,27% 100%,27% 15%,45% 15%,45% 100%,54% 100%,54% 60%,72% 60%,72% 100%,81% 100%,81% 0,100% 0,100% 100%,0 100%)}
+.d-blank .clut .tb{background:#fff;background-image:linear-gradient(#C3C9D0 .3cqw,transparent .3cqw),linear-gradient(90deg,#C3C9D0 .3cqw,transparent .3cqw);background-size:33.4% 25%;box-shadow:inset 0 0 0 .3cqw #C3C9D0;border-radius:0}
+.play .d-blank .clut i{animation:clutOff .45s cubic-bezier(.5,0,.75,0) both;animation-delay:calc(var(--i) * .1s + 1.1s)}
+@keyframes clutOff{from{opacity:1;transform:none}to{opacity:0;transform:scale(.6)}}
+.d-blank .clut i{opacity:0}
+.play .d-blank .tt{animation:fadeIn 1s 2.5s both}
 
 
 /* ── ⑥ 팡! 터뜨리기: 캔버스 입자 불꽃 ── */
@@ -574,21 +599,23 @@ html,body{margin:0;height:100%;background:#22262C;color:var(--ink);font-family:v
 .play .d-fan .cap2{animation:fadeIn .4s 2.6s both}
 @keyframes fanK{0%{transform:translate(var(--sx),var(--sy)) rotate(var(--sr));opacity:0}12%{opacity:1}45%,58%{transform:translateY(calc(var(--i) * -.7cqw)) rotate(0deg)}100%{transform:rotate(var(--fr))}}
 
-/* ── ⑩ 도형 쌓기: 도형이 떨어져 학교 모양 → 한 장의 제목으로 합쳐짐 ── */
-.d-build{background:#fff}
-.d-build .sh{position:absolute;display:block;left:12%;top:26%;width:76%;height:48%;border-radius:2cqw;background:#4A5563;clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
-.d-build .s2{clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
-.d-build .tt{position:absolute;left:12%;top:26%;width:76%;height:48%;padding:0 7%;display:flex;flex-direction:column;justify-content:center;gap:1.4cqw;color:#fff}
-.d-build .tt span{font:700 4cqw var(--fm);opacity:.8}
-.d-build .tt b{font:900 8cqw/1.15 var(--ft);letter-spacing:-.03em}
-.play .d-build .sh{animation:bDrop .6s cubic-bezier(.4,0,.6,1.3) both,bMerge .8s cubic-bezier(.6,0,.2,1) 2.7s both;animation-delay:calc(var(--i) * .32s + .2s),2.7s}
-.play .d-build .tt{animation:fadeIn .5s 3.5s both}
+/* ── ⑩ 도형 쌓기: 도형이 떨어져 학교 모양 → 하나씩 빨려 들어가 한 장의 제목으로 합쳐짐(주황 원은 제목의 점으로 남음) ──
+   클래스 이름은 d-pile: 처음엔 d-build 였는데 ② 점진적 공개와 겹쳐 그 바탕을 흰색으로 덮어썼다 */
+.d-pile{background:#fff}
+.d-pile .sh{position:absolute;display:block;left:12%;top:26%;width:76%;height:48%;border-radius:2cqw;background:#4A5563;clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
+.d-pile .s4{left:79%;top:31.5%;width:3.6%;height:4.8%;border-radius:50%;background:#E2571A;z-index:2}
+.d-pile .tt{position:absolute;z-index:3;left:12%;top:26%;width:76%;height:48%;padding:0 7%;display:flex;flex-direction:column;justify-content:center;gap:1.4cqw;color:#fff}
+.d-pile .tt span{font:700 4cqw var(--fm);opacity:.8}
+.d-pile .tt b{font:900 8cqw/1.15 var(--ft);letter-spacing:-.03em}
+.play .d-pile .sh{animation:bDrop .6s cubic-bezier(.4,0,.6,1.3) both,bMerge .7s cubic-bezier(.6,0,.2,1) both;animation-delay:calc(var(--i) * .32s + .2s),calc(var(--i) * .15s + 2.6s)}
+.play .d-pile .s2{animation-name:bDrop,bMergeT}
+.play .d-pile .s4{animation-name:bDrop,bMergeC}
+.play .d-pile .tt{animation:ttIn .5s cubic-bezier(.2,.8,.3,1) 3.55s both}
+@keyframes ttIn{from{opacity:0;transform:translateY(2cqw)}}
 @keyframes bDrop{from{transform:translateY(-130cqh)}to{transform:none}}
 @keyframes bMerge{from{left:var(--l);top:var(--t);width:var(--w);height:var(--h);background:var(--c);border-radius:0}to{left:12%;top:26%;width:76%;height:48%;background:#4A5563;border-radius:2cqw}}
-.play .d-build .s2{animation:bDrop .6s cubic-bezier(.4,0,.6,1.3) both,bMergeT .8s cubic-bezier(.6,0,.2,1) 2.7s both;animation-delay:calc(var(--i) * .32s + .2s),2.7s}
 @keyframes bMergeT{from{left:var(--l);top:var(--t);width:var(--w);height:var(--h);background:var(--c);border-radius:0;clip-path:polygon(50% 0,50% 0,100% 100%,0 100%)}to{left:12%;top:26%;width:76%;height:48%;background:#4A5563;border-radius:2cqw;clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}}
-.play .d-build .s4{animation-name:bDrop,bMergeC}
-@keyframes bMergeC{from{left:var(--l);top:var(--t);width:var(--w);height:var(--h);background:var(--c);border-radius:50%}to{left:12%;top:26%;width:76%;height:48%;background:#4A5563;border-radius:2cqw}}
+@keyframes bMergeC{from{left:var(--l);top:var(--t);width:var(--w);height:var(--h);border-radius:50%}to{left:79%;top:31.5%;width:3.6%;height:4.8%;border-radius:50%}}
 
 /* ── ⑩ 회전 글자 막대: 막대가 한 줄씩 돌아 뒷면의 바뀐 문구 ── */
 .d-prism{background:#1E2329}
@@ -610,9 +637,12 @@ html,body{margin:0;height:100%;background:#22262C;color:var(--ink);font-family:v
 .d-lens{background:#fff}
 .d-lens .ly{position:absolute;inset:0;display:grid;place-items:center;padding-bottom:10%}
 .d-lens .ly b{font:900 30cqw/1 var(--ft);letter-spacing:-.06em}
-.d-lens .bs b{color:#E6E2DA}
-.d-lens .ins{background:repeating-linear-gradient(135deg,#F6E9DA 0 3cqw,#FBF3EA 3cqw 6cqw);clip-path:circle(17cqw at 50% 45%)}
-.d-lens .ins b{background:linear-gradient(120deg,var(--g10),#E2571A);-webkit-background-clip:text;background-clip:text;color:transparent}
+.d-lens .bs b{color:#DDD8CE}
+/* 렌즈 속은 같은 낱말이 아니라 '그 안의 사람 · 숫자': 아이 모양이 빼곡하고, 가운데에 숫자 */
+.d-lens .ins{display:block;padding:0;background:#FFF4E8;clip-path:circle(17cqw at 50% 45%)}
+.d-lens .ins .ppl{position:absolute;inset:0;background-image:radial-gradient(circle at 50% 30%,#EE9A63 0 17%,transparent 18%),radial-gradient(ellipse 36% 30% at 50% 92%,#EE9A63 0 99%,transparent 100%);background-size:7cqw 8.4cqw;background-position:1cqw 0}
+.d-lens .ins .nm{position:absolute;left:50%;top:45%;transform:translate(-50%,-50%);margin:0;text-align:center;font:900 10cqw/1 var(--ft);letter-spacing:-.04em;color:#1C2128;text-shadow:0 0 1.2cqw #FFF4E8,0 0 2.4cqw #FFF4E8,0 0 2.4cqw #FFF4E8}
+.d-lens .ins .nm small{display:block;font:800 3.6cqw/1.4 var(--fb);letter-spacing:0;color:#B4440F}
 .d-lens .rg{position:absolute;left:50%;top:45%;width:34cqw;height:34cqw;margin:-17cqw 0 0 -17cqw;border-radius:50%;box-shadow:0 0 0 1.4cqw #1C2128,0 3cqw 5cqw -1cqw rgba(0,0,0,.35)}
 .d-lens .lc{position:absolute;left:0;right:0;bottom:6%;margin:0;text-align:center;font:700 4.4cqw var(--fb);color:#1C2128}
 .play .d-lens .ins{animation:lensC 3s cubic-bezier(.5,0,.3,1) .4s both}

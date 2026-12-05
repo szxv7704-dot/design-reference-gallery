@@ -231,23 +231,25 @@
   // ── 타이포 조립(타이포그래피 어셈블리): 글자를 획 조각으로 나눠, 자기 칸 안에서 탁탁 돌고 자리를 바꾸다 한순간 맞춘다 ──
   function Assembly(root) {
     const cv = root.querySelector('canvas'), g = cv.getContext('2d');
-    const LINES = [{ t: '2027', k: .8, ls: .95 }, { t: '새로운 시작', k: 1, ls: .3 }], ROT = [0, 90, -90, 180, 45, -45, 135, -135].map(d => d * Math.PI / 180);
+    // 맞춰진 글자가 '아!' 하게: 아주 굵고(Gothic A1 900) 크게. 2027은 주황, 아래 줄은 상아색
+    const LINES = [{ t: '2027', k: 1.3, ls: .06, c: [226, 87, 26] }, { t: '새로운 시작', k: .86, ls: .08, c: [242, 239, 232] }], AF = '900 {f}px "Gothic A1"', ROT = [0, 90, -90, 180, 45, -45, 135, -135].map(d => d * Math.PI / 180);
     const rnd = (a, b) => a + Math.random() * (b - a);
-    let W = 0, H = 0, fs = 0, ps = [], raf = 0, t0 = 0, end = 0, running = false;
+    let W = 0, H = 0, fs = 0, ps = [], raf = 0, t0 = 0, end = 0, running = false, txt = [];
     const build = () => {
       W = root.offsetWidth; H = root.offsetHeight;
       const R = Math.min(2, Math.max(1, (devicePixelRatio || 1) * (window.__k || 1)));
       cv.width = Math.round(W * R); cv.height = Math.round(H * R); g.setTransform(R, 0, 0, R, 0, 0);
-      fs = Math.round(W * (W < 800 ? .085 : .05));
+      fs = Math.round(W * (W < 800 ? .15 : .13));
       const cw = Math.ceil(W), ch = Math.ceil(H), c = document.createElement('canvas'), x = c.getContext('2d', { willReadFrequently: true });
       c.width = cw; c.height = ch; x.fillStyle = '#fff'; x.textBaseline = 'alphabetic';
-      const lh = fs * 1.5, top = H / 2 - lh * LINES.length / 2;
+      const lh = fs * 1.35, top = H / 2 - lh * LINES.length / 2, mid = top + lh * 1.12;
+      txt = [];
       LINES.forEach((ln, li) => {
-        const f = Math.round(fs * ln.k); x.font = '600 ' + f + 'px "Noto Sans KR"';
+        const f = Math.round(fs * ln.k); x.font = AF.replace('{f}', f);
         const chars = [...ln.t], ws = chars.map(t => x.measureText(t).width), sp = f * ln.ls, fm = x.measureText('국');
         const base = top + lh * li + lh / 2 + ((fm.fontBoundingBoxAscent || f * .88) - (fm.fontBoundingBoxDescent || f * .22)) / 2;
         let cx = (W - ws.reduce((a, b) => a + b, 0) - sp * (chars.length - 1)) / 2;
-        chars.forEach((t, i) => { x.fillText(t, cx, base); cx += ws[i] + sp; });
+        chars.forEach((t, i) => { x.fillText(t, cx, base); txt.push({ t, x: cx, y: base, font: x.font, fill: 'rgb(' + ln.c + ')' }); cx += ws[i] + sp; });
       });
       const d = x.getImageData(0, 0, cw, ch).data, M = new Uint8Array(cw * ch);
       for (let i = 0; i < M.length; i++) M[i] = d[i * 4 + 3] >= 128 ? 1 : 0;
@@ -263,7 +265,8 @@
         let x0 = cw, y0 = ch, x1 = 0, y1 = 0; px.forEach(j => { const jx = j % cw, jy = (j / cw) | 0; if (jx < x0) x0 = jx; if (jx > x1) x1 = jx; if (jy < y0) y0 = jy; if (jy > y1) y1 = jy; });
         const w = x1 - x0 + 3, h = y1 - y0 + 3, sp = document.createElement('canvas'); sp.width = w; sp.height = h;
         const sx = sp.getContext('2d'), im = sx.createImageData(w, h);
-        px.forEach(j => { const k = ((((j / cw) | 0) - y0 + 1) * w + (j % cw) - x0 + 1) * 4; im.data[k] = 242; im.data[k + 1] = 239; im.data[k + 2] = 232; im.data[k + 3] = 255; });
+        const col = LINES[(y0 + y1) / 2 < mid ? 0 : 1].c;
+        px.forEach(j => { const k = ((((j / cw) | 0) - y0 + 1) * w + (j % cw) - x0 + 1) * 4; im.data[k] = col[0]; im.data[k + 1] = col[1]; im.data[k + 2] = col[2]; im.data[k + 3] = 255; });
         sx.putImageData(im, 0, 0);
         return { sp, w, h, hx: (x0 + x1) / 2, hy: (y0 + y1) / 2, nx: 0, dx: 0, dy: 0, r: 0, set: rnd(2, 2.7) };
       });
@@ -271,6 +274,8 @@
     };
     const draw = t => {
       g.clearRect(0, 0, W, H);
+      // 다 맞춰진 뒤에는 조각(1배 해상도 · 이음매가 가는 금처럼 보임) 대신 온전한 글자를 그린다
+      if (t >= end - .2) { g.textBaseline = 'alphabetic'; for (const c of txt) { g.font = c.font; g.fillStyle = c.fill; g.fillText(c.t, c.x, c.y); } return; }
       for (const p of ps) {
         if (t < p.set) {
           if (t >= p.nx) { p.nx = t + rnd(.14, .3); p.dx = rnd(-1, 1) * fs * .3; p.dy = rnd(-1, 1) * fs * .24; p.r = ROT[(Math.random() * ROT.length) | 0]; }
@@ -279,7 +284,7 @@
       }
     };
     const frame = now => { const t = (now - t0) / 1000; draw(t); if (running && t < end) raf = requestAnimationFrame(frame); else running = false; };
-    const ready = cb => (document.fonts ? document.fonts.load('600 40px "Noto Sans KR"').then(cb, cb) : cb());
+    const ready = cb => (document.fonts ? document.fonts.load(AF.replace('{f}', 40)).then(cb, cb) : cb());
     return {
       run() { this.stop(); ready(() => { build(); if (RM) return draw(99); ps.forEach(p => p.nx = 0); running = true; t0 = performance.now(); raf = requestAnimationFrame(frame); }); },
       stop() { running = false; cancelAnimationFrame(raf); },

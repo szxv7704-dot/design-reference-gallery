@@ -208,15 +208,21 @@ html,body{margin:0;height:100%;background:#22262C;color:var(--ink);font-family:v
 @keyframes halo{from{opacity:.9;transform:scale(1)}to{opacity:0;transform:scale(2.2)}}
 
 /* ── ③ 큰 숫자 ── */
-.d-big{background:#fff;padding:7% 7%}
-.d-big .lead{font:600 4.4cqw/1.4 var(--fb);color:var(--sub)}
-.d-big .num{font:900 34cqw/0.9 var(--ft);letter-spacing:-.05em;color:var(--g3);margin-top:1cqw}
-.d-big .num small{font-size:.42em;letter-spacing:-.02em}
-.d-big .rest{position:absolute;left:7%;right:7%;bottom:6%;display:flex;gap:6cqw;font:600 4.2cqw var(--fb);color:#A7ACB2;border-top:1px solid #E8E5DF;padding-top:2.4cqw}
-.d-big .rest b{display:block;font:800 6cqw var(--ft);color:#B9BDC2}
-.play .d-big .num{animation:bigIn .8s cubic-bezier(.2,1.3,.4,1) .3s both}
-.play .d-big .rest{animation:fadeIn .6s 1.2s both}
-@keyframes bigIn{from{opacity:0;transform:scale(.6);transform-origin:left bottom}to{opacity:1;transform:none}}
+.d-big{background:#fff}
+.d-big .lead{position:absolute;left:7%;top:7cqw;font:600 4.4cqw/1.4 var(--fb);color:var(--sub)}
+/* 셋이 똑같은 크기로 나란히 섰다가(아무것도 안 보임) → 하나만 커지고 둘은 회색 조연으로 아래 줄에 물러남 */
+.d-big .k{position:absolute;left:var(--x1);top:var(--y1);font:900 var(--f1)/.9 var(--ft);letter-spacing:-.045em;color:var(--c1);white-space:nowrap}
+.d-big .k b{display:block;font:inherit}
+.d-big .k b small{font-size:.42em;letter-spacing:-.02em}
+.d-big .k span{display:block;font:600 3.6cqw/1.3 var(--fb);color:#9AA0A8;letter-spacing:0;margin-top:1.2cqw}
+.d-big .k1{--x0:7%;--x1:7%;--y1:18cqw;--f1:34cqw;--c1:var(--g3)}
+.d-big .k2{--x0:37%;--x1:7%;--y1:71cqw;--f1:6cqw;--c1:#7D848D}
+.d-big .k3{--x0:67%;--x1:40%;--y1:71cqw;--f1:6cqw;--c1:#7D848D}
+.d-big .ln{position:absolute;left:7%;right:7%;top:67cqw;height:1px;background:#E8E5DF}
+.play .d-big .k{animation:kIn .5s cubic-bezier(.2,.8,.3,1) both,bigK .9s cubic-bezier(.65,0,.25,1) 1.5s both;animation-delay:calc(var(--i) * .12s + .2s),1.5s}
+.play .d-big .ln{animation:fadeIn .4s 2.2s both}
+@keyframes kIn{from{opacity:0;transform:translateY(3cqw)}}
+@keyframes bigK{from{left:var(--x0);top:36cqw;font-size:8cqw;color:#1E2329}to{left:var(--x1);top:var(--y1);font-size:var(--f1);color:var(--c1)}}
 
 /* ── ③ 단위 차트 ── */
 .d-unit{background:#fff;display:flex;flex-direction:column;justify-content:center;gap:4cqw;padding:0 8%}
@@ -325,9 +331,17 @@ html,body{margin:0;height:100%;background:#22262C;color:var(--ink);font-family:v
 .d-tex .strip{position:absolute;left:8%;top:30%;background:#FBF6E8;padding:2cqw 3.4cqw;font:900 8.6cqw/1.05 var(--ft);color:#2E4A2E;transform:rotate(-2.5deg);box-shadow:0 3px 8px rgba(0,0,0,.22);clip-path:polygon(0 3%,4% 0,30% 4%,58% 0,82% 3%,100% 0,98% 50%,100% 97%,70% 100%,40% 96%,12% 100%,0 96%,2% 50%)}
 .d-tex .strip2{position:absolute;left:12%;top:60%;background:#E9D9B5;padding:1.2cqw 2.6cqw;font:700 4.2cqw var(--fb);color:#4B3A20;transform:rotate(1.5deg);box-shadow:0 2px 6px rgba(0,0,0,.2)}
 .d-tex .tape{position:absolute;width:13%;height:6%;background:rgba(242,226,170,.78);left:5%;top:26%;transform:rotate(-30deg);box-shadow:0 1px 2px rgba(0,0,0,.12)}
-.play .d-tex .strip{animation:place .6s cubic-bezier(.2,1.4,.4,1) .3s both}
-.play .d-tex .strip2{animation:place .6s cubic-bezier(.2,1.4,.4,1) .7s both}
-.play .d-tex .tape{animation:fadeIn .3s 1.1s both}
+/* 매끈한 기본 화면(.flat)을 찢어 걷어 내면 재질 바탕, 그 위에 종이 조각 제목이 탁 붙는다 */
+.d-tex .flat{position:absolute;left:0;top:0;bottom:0;width:108%;z-index:2;background:#EEF0F3;transform:translateX(-118%) rotate(-4deg);transform-origin:100% 50%;
+  clip-path:polygon(0 0,100% 0,96% 7%,99% 14%,95% 21%,98.5% 28%,95.5% 36%,99% 43%,95% 50%,98.5% 57%,95.5% 64%,99% 71%,95% 79%,98.5% 86%,95.5% 93%,99% 100%,0 100%)}
+.d-tex .flat::before{content:"";position:absolute;left:0;right:7.4%;top:0;height:9%;background:#D5DBE3}
+.d-tex .flat b{position:absolute;left:8%;top:34%;font:600 7cqw/1.2 var(--fb);color:#3A4048}
+.d-tex .flat small{position:absolute;left:8%;top:50%;font:500 3.8cqw var(--fb);color:#8A9099}
+.play .d-tex .flat{animation:texOff .75s cubic-bezier(.55,0,.75,.4) 1.1s both}
+@keyframes texOff{from{transform:none}}
+.play .d-tex .strip{animation:place .6s cubic-bezier(.2,1.4,.4,1) 1.85s both}
+.play .d-tex .strip2{animation:place .6s cubic-bezier(.2,1.4,.4,1) 2.2s both}
+.play .d-tex .tape{animation:fadeIn .3s 2.6s both}
 @keyframes place{from{opacity:0;transform:translateY(-18%) rotate(-8deg) scale(1.08)}}
 
 /* ── ⑤ 3D·깊이 ── */
@@ -345,7 +359,18 @@ html,body{margin:0;height:100%;background:#22262C;color:var(--ink);font-family:v
 /* ── ⑤ 극단적 여백 ── */
 .d-blank .tt{position:absolute;left:6%;top:9%;font:800 6.4cqw/1.15 var(--ft);color:var(--ink);letter-spacing:-.03em;opacity:0}
 .d-blank .tt small{display:block;font:500 3.2cqw var(--fb);color:var(--sub);margin-top:1.4cqw;letter-spacing:0}
-.play .d-blank .tt{animation:fadeIn 1.2s .4s both}
+/* 빽빽한 장표(회색 상자 · 줄 · 표 · 막대)에서 하나씩 지워 제목 한 줄과 사물 하나만 남긴다 */
+.d-blank .clut{position:absolute;inset:0}
+.d-blank .clut i{position:absolute;display:block;left:var(--l);top:var(--t);width:var(--w);height:var(--h);background:#D3D8DE;border-radius:.6cqw}
+.d-blank .clut .hd{background:#AFC0D3}
+.d-blank .clut .tx{background:repeating-linear-gradient(#C3C9D0 0 1.3cqw,transparent 1.3cqw 3.2cqw);border-radius:0}
+.d-blank .clut .bx{background:#fff;box-shadow:inset 0 0 0 .4cqw #C3C9D0}
+.d-blank .clut .gr{background:linear-gradient(90deg,#B9C4CF 0 18%,transparent 18% 27%,#9FB0C2 27% 45%,transparent 45% 54%,#C9D1D9 54% 72%,transparent 72% 81%,#AFC0D3 81%);clip-path:polygon(0 45%,18% 45%,18% 100%,27% 100%,27% 15%,45% 15%,45% 100%,54% 100%,54% 60%,72% 60%,72% 100%,81% 100%,81% 0,100% 0,100% 100%,0 100%)}
+.d-blank .clut .tb{background:#fff;background-image:linear-gradient(#C3C9D0 .3cqw,transparent .3cqw),linear-gradient(90deg,#C3C9D0 .3cqw,transparent .3cqw);background-size:33.4% 25%;box-shadow:inset 0 0 0 .3cqw #C3C9D0;border-radius:0}
+.play .d-blank .clut i{animation:clutOff .45s cubic-bezier(.5,0,.75,0) both;animation-delay:calc(var(--i) * .1s + 1.1s)}
+@keyframes clutOff{from{opacity:1;transform:none}to{opacity:0;transform:scale(.6)}}
+.d-blank .clut i{opacity:0}
+.play .d-blank .tt{animation:fadeIn 1s 2.5s both}
 
 
 /* ── ⑥ 팡! 터뜨리기: 캔버스 입자 불꽃 ── */
@@ -559,21 +584,23 @@ html,body{margin:0;height:100%;background:#22262C;color:var(--ink);font-family:v
 .play .d-fan .cap2{animation:fadeIn .4s 2.6s both}
 @keyframes fanK{0%{transform:translate(var(--sx),var(--sy)) rotate(var(--sr));opacity:0}12%{opacity:1}45%,58%{transform:translateY(calc(var(--i) * -.7cqw)) rotate(0deg)}100%{transform:rotate(var(--fr))}}
 
-/* ── ⑩ 도형 쌓기: 도형이 떨어져 학교 모양 → 한 장의 제목으로 합쳐짐 ── */
-.d-build{background:#fff}
-.d-build .sh{position:absolute;display:block;left:12%;top:26%;width:76%;height:48%;border-radius:2cqw;background:#4A5563;clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
-.d-build .s2{clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
-.d-build .tt{position:absolute;left:12%;top:26%;width:76%;height:48%;padding:0 7%;display:flex;flex-direction:column;justify-content:center;gap:1.4cqw;color:#fff}
-.d-build .tt span{font:700 4cqw var(--fm);opacity:.8}
-.d-build .tt b{font:900 8cqw/1.15 var(--ft);letter-spacing:-.03em}
-.play .d-build .sh{animation:bDrop .6s cubic-bezier(.4,0,.6,1.3) both,bMerge .8s cubic-bezier(.6,0,.2,1) 2.7s both;animation-delay:calc(var(--i) * .32s + .2s),2.7s}
-.play .d-build .tt{animation:fadeIn .5s 3.5s both}
+/* ── ⑩ 도형 쌓기: 도형이 떨어져 학교 모양 → 하나씩 빨려 들어가 한 장의 제목으로 합쳐짐(주황 원은 제목의 점으로 남음) ──
+   클래스 이름은 d-pile: 처음엔 d-build 였는데 ② 점진적 공개와 겹쳐 그 바탕을 흰색으로 덮어썼다 */
+.d-pile{background:#fff}
+.d-pile .sh{position:absolute;display:block;left:12%;top:26%;width:76%;height:48%;border-radius:2cqw;background:#4A5563;clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
+.d-pile .s4{left:79%;top:31.5%;width:3.6%;height:4.8%;border-radius:50%;background:#E2571A;z-index:2}
+.d-pile .tt{position:absolute;z-index:3;left:12%;top:26%;width:76%;height:48%;padding:0 7%;display:flex;flex-direction:column;justify-content:center;gap:1.4cqw;color:#fff}
+.d-pile .tt span{font:700 4cqw var(--fm);opacity:.8}
+.d-pile .tt b{font:900 8cqw/1.15 var(--ft);letter-spacing:-.03em}
+.play .d-pile .sh{animation:bDrop .6s cubic-bezier(.4,0,.6,1.3) both,bMerge .7s cubic-bezier(.6,0,.2,1) both;animation-delay:calc(var(--i) * .32s + .2s),calc(var(--i) * .15s + 2.6s)}
+.play .d-pile .s2{animation-name:bDrop,bMergeT}
+.play .d-pile .s4{animation-name:bDrop,bMergeC}
+.play .d-pile .tt{animation:ttIn .5s cubic-bezier(.2,.8,.3,1) 3.55s both}
+@keyframes ttIn{from{opacity:0;transform:translateY(2cqw)}}
 @keyframes bDrop{from{transform:translateY(-130cqh)}to{transform:none}}
 @keyframes bMerge{from{left:var(--l);top:var(--t);width:var(--w);height:var(--h);background:var(--c);border-radius:0}to{left:12%;top:26%;width:76%;height:48%;background:#4A5563;border-radius:2cqw}}
-.play .d-build .s2{animation:bDrop .6s cubic-bezier(.4,0,.6,1.3) both,bMergeT .8s cubic-bezier(.6,0,.2,1) 2.7s both;animation-delay:calc(var(--i) * .32s + .2s),2.7s}
 @keyframes bMergeT{from{left:var(--l);top:var(--t);width:var(--w);height:var(--h);background:var(--c);border-radius:0;clip-path:polygon(50% 0,50% 0,100% 100%,0 100%)}to{left:12%;top:26%;width:76%;height:48%;background:#4A5563;border-radius:2cqw;clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}}
-.play .d-build .s4{animation-name:bDrop,bMergeC}
-@keyframes bMergeC{from{left:var(--l);top:var(--t);width:var(--w);height:var(--h);background:var(--c);border-radius:50%}to{left:12%;top:26%;width:76%;height:48%;background:#4A5563;border-radius:2cqw}}
+@keyframes bMergeC{from{left:var(--l);top:var(--t);width:var(--w);height:var(--h);border-radius:50%}to{left:79%;top:31.5%;width:3.6%;height:4.8%;border-radius:50%}}
 
 /* ── ⑩ 회전 글자 막대: 막대가 한 줄씩 돌아 뒷면의 바뀐 문구 ── */
 .d-prism{background:#1E2329}
@@ -595,9 +622,12 @@ html,body{margin:0;height:100%;background:#22262C;color:var(--ink);font-family:v
 .d-lens{background:#fff}
 .d-lens .ly{position:absolute;inset:0;display:grid;place-items:center;padding-bottom:10%}
 .d-lens .ly b{font:900 30cqw/1 var(--ft);letter-spacing:-.06em}
-.d-lens .bs b{color:#E6E2DA}
-.d-lens .ins{background:repeating-linear-gradient(135deg,#F6E9DA 0 3cqw,#FBF3EA 3cqw 6cqw);clip-path:circle(17cqw at 50% 45%)}
-.d-lens .ins b{background:linear-gradient(120deg,var(--g10),#E2571A);-webkit-background-clip:text;background-clip:text;color:transparent}
+.d-lens .bs b{color:#DDD8CE}
+/* 렌즈 속은 같은 낱말이 아니라 '그 안의 사람 · 숫자': 아이 모양이 빼곡하고, 가운데에 숫자 */
+.d-lens .ins{display:block;padding:0;background:#FFF4E8;clip-path:circle(17cqw at 50% 45%)}
+.d-lens .ins .ppl{position:absolute;inset:0;background-image:radial-gradient(circle at 50% 30%,#EE9A63 0 17%,transparent 18%),radial-gradient(ellipse 36% 30% at 50% 92%,#EE9A63 0 99%,transparent 100%);background-size:7cqw 8.4cqw;background-position:1cqw 0}
+.d-lens .ins .nm{position:absolute;left:50%;top:45%;transform:translate(-50%,-50%);margin:0;text-align:center;font:900 10cqw/1 var(--ft);letter-spacing:-.04em;color:#1C2128;text-shadow:0 0 1.2cqw #FFF4E8,0 0 2.4cqw #FFF4E8,0 0 2.4cqw #FFF4E8}
+.d-lens .ins .nm small{display:block;font:800 3.6cqw/1.4 var(--fb);letter-spacing:0;color:#B4440F}
 .d-lens .rg{position:absolute;left:50%;top:45%;width:34cqw;height:34cqw;margin:-17cqw 0 0 -17cqw;border-radius:50%;box-shadow:0 0 0 1.4cqw #1C2128,0 3cqw 5cqw -1cqw rgba(0,0,0,.35)}
 .d-lens .lc{position:absolute;left:0;right:0;bottom:6%;margin:0;text-align:center;font:700 4.4cqw var(--fb);color:#1C2128}
 .play .d-lens .ins{animation:lensC 3s cubic-bezier(.5,0,.3,1) .4s both}
@@ -790,9 +820,11 @@ html,body{margin:0;height:100%;background:#22262C;color:var(--ink);font-family:v
   <div class="head"><div><span class="chip"><b>3</b>숫자 체감</span><h2>숫자는 읽히는 게 아니라 보여야 한다</h2></div><div class="meta">기법 4</div></div>
   <div class="cards c4">
     <article class="card"><div class="demo d-big">
-        <div class="lead">민원 10건 중</div><div class="num">41<small>%</small></div>
-        <div class="rest"><span><b>18,400</b>연간 건수</span><span><b>6.2일</b>처리 기간</span></div>
-      </div><p class="steps"><i>①</i> 숫자 하나 크게 → <i>②</i> 나머지는 회색으로</p>
+        <div class="lead">민원 10건 중</div><div class="ln"></div>
+        <div class="k k1" style="--i:0"><b>41<small>%</small></b></div>
+        <div class="k k2" style="--i:1"><b>18,400</b><span>연간 건수</span></div>
+        <div class="k k3" style="--i:2"><b>6.2일</b><span>처리 기간</span></div>
+      </div><p class="steps"><i>①</i> 셋이 같은 크기면 안 보인다 → <i>②</i> 하나만 키움 → <i>③</i> 나머지는 회색 조연으로</p>
       <h3>큰 숫자 하나<small>주인공 하나</small></h3><p class="why">하나만 크게. 나머지는 조연으로 물린다.</p>
       <dl><dt>쓰는 곳</dt><dd>핵심 현황, 결론 장표</dd><dt>주의</dt><dd>한 화면에 큰 숫자는 하나만. 둘이면 둘 다 약해진다</dd><dt>PPT</dt><dd>숫자 120pt 이상, 보조 숫자는 회색 · 작게</dd></dl></article>
     <article class="card"><div class="demo d-unit">
@@ -872,7 +904,8 @@ html,body{margin:0;height:100%;background:#22262C;color:var(--ink);font-family:v
     <article class="card"><div class="demo d-tex">
         <div class="img" data-img="F" style="background-image:var(--img-F)"></div>
         <div class="tape"></div><div class="strip">다시 쓰는 학교</div><div class="strip2">2027 탄소중립 실천 계획</div>
-      </div><p class="steps"><i>①</i> 재질 바탕 → <i>②</i> 종이 조각 제목이 붙음</p>
+        <div class="flat"><b>다시 쓰는 학교</b><small>2027 탄소중립 실천 계획</small></div>
+      </div><p class="steps"><i>①</i> 매끈한 기본 화면 → <i>②</i> 찢어 걷으면 재질 바탕 → <i>③</i> 종이 조각 제목이 붙음</p>
       <h3>재질·질감<small>화면에 손맛</small></h3><p class="why">매끈한 화면 사이에서 만질 수 있을 것 같은 장면.</p>
       <dl><dt>쓰는 곳</dt><dd>친환경, 지역·문화, 아동 대상</dd><dt>주의</dt><dd>질감 위 글자는 바탕 띠로 대비를 확보한다</dd><dt>PPT</dt><dd>질감 사진 배경 + 찢은 종이 모양 도형</dd></dl></article>
     <article class="card"><div class="demo d-3d">
@@ -884,8 +917,9 @@ html,body{margin:0;height:100%;background:#22262C;color:var(--ink);font-family:v
       <dl><dt>쓰는 곳</dt><dd>누적 지원, 층위 구조, 지형·분포</dd><dt>주의</dt><dd>기울기 때문에 크기가 왜곡된다. 숫자를 같이 적는다</dd><dt>PPT</dt><dd>3D 회전 도형 + 위에서 날아오기</dd></dl></article>
     <article class="card"><div class="demo d-blank">
         <div class="img" data-img="H" style="background-image:var(--img-H)"></div>
+        <div class="clut" aria-hidden="true"><i class="hd" style="--i:0;--l:5%;--t:4%;--w:90%;--h:9%"></i><i class="tx" style="--i:1;--l:6%;--t:18%;--w:40%;--h:16%"></i><i class="gr" style="--i:2;--l:54%;--t:18%;--w:40%;--h:24%"></i><i class="tb" style="--i:3;--l:6%;--t:39%;--w:42%;--h:22%"></i><i class="bx" style="--i:4;--l:54%;--t:47%;--w:18%;--h:18%"></i><i style="--i:5;--l:76%;--t:47%;--w:18%;--h:18%"></i><i class="tx" style="--i:6;--l:6%;--t:66%;--w:56%;--h:12%"></i><i class="bx" style="--i:7;--l:6%;--t:82%;--w:26%;--h:11%"></i><i style="--i:8;--l:36%;--t:82%;--w:26%;--h:11%"></i><i class="hd" style="--i:9;--l:5%;--t:96%;--w:90%;--h:1.6%"></i></div>
         <div class="tt">멀리, 가볍게<small>2027 진로교육 기본계획(안)</small></div>
-      </div><p class="steps"><i>①</i> 빈 화면 → <i>②</i> 제목 한 줄과 사물 하나</p>
+      </div><p class="steps"><i>①</i> 빽빽한 장표 → <i>②</i> 하나씩 지움 → <i>③</i> 제목 한 줄과 사물 하나</p>
       <h3>극단적 여백<small>비울수록 강해짐</small></h3><p class="why">남은 하나에 시선이 전부 모인다.</p>
       <dl><dt>쓰는 곳</dt><dd>표지, 간지, 결론 한 문장</dd><dt>주의</dt><dd>앞뒤 장표가 빽빽할 때 효과가 난다. 연달아 쓰면 약해진다</dd><dt>PPT</dt><dd>개체 하나 + 제목 한 줄. 나머지는 지운다</dd></dl></article>
   </div>
@@ -1053,14 +1087,14 @@ html,body{margin:0;height:100%;background:#22262C;color:var(--ink);font-family:v
 <section class="slide g10" data-title="⑩ 형태·렌즈">
   <div class="head"><div><span class="chip"><b>10</b>형태·렌즈</span><h2>모양이 바뀌는 순간, 말도 바뀐다</h2></div><div class="meta">기법 3</div></div>
   <div class="cards c3">
-    <article class="card"><div class="demo d-build">
+    <article class="card"><div class="demo d-pile">
         <i class="sh s1" style="--i:0;--l:22%;--t:58%;--w:56%;--h:30%;--c:#4A5563"></i>
         <i class="sh s2" style="--i:1;--l:16%;--t:34%;--w:68%;--h:25%;--c:#6B7685"></i>
         <i class="sh s3" style="--i:2;--l:43%;--t:66%;--w:14%;--h:22%;--c:#C9CFD6"></i>
         <i class="sh s4" style="--i:3;--l:45.5%;--t:41%;--w:9%;--h:12%;--c:#E2571A"></i>
         <i class="sh s5" style="--i:4;--l:64%;--t:30%;--w:8%;--h:14%;--c:#98A2AF"></i>
         <div class="tt"><span>2027</span><b>학교 공간<br>바꾸기 계획</b></div>
-      </div><p class="steps"><i>①</i> 도형이 하나씩 떨어짐 → <i>②</i> 학교 모양으로 쌓임 → <i>③</i> 한 장의 제목으로 합쳐짐</p>
+      </div><p class="steps"><i>①</i> 도형이 하나씩 떨어짐 → <i>②</i> 학교 모양으로 쌓임 → <i>③</i> 하나씩 빨려 들어가 한 장의 제목으로</p>
       <h3>도형 쌓기<small>쌓여서 하나로</small></h3><p class="why">작은 조각이 모여 하나가 되는 걸 보면, 계획이 '여럿을 묶은 것'으로 읽힌다.</p>
       <dl><dt>쓰는 곳</dt><dd>표지, 여러 과제가 한 계획이 될 때</dd><dt>주의</dt><dd>도형은 다섯 개 안팎, 한 계열 색에 포인트 하나</dd><dt>PPT</dt><dd>도형 '떨어지기(바운드)' 차례로 + 모핑으로 한 사각형</dd></dl></article>
     <article class="card"><div class="demo d-prism">
@@ -1074,10 +1108,10 @@ html,body{margin:0;height:100%;background:#22262C;color:var(--ink);font-family:v
       <dl><dt>쓰는 곳</dt><dd>연도 · 슬로건 공개, 전 → 후 문구 두세 줄</dd><dt>주의</dt><dd>세 줄까지. 앞 · 뒷면 글자 수를 비슷하게</dd><dt>PPT</dt><dd>3D 회전 효과(뒤집기) 또는 앞 · 뒷면 두 장 + 모핑</dd></dl></article>
     <article class="card"><div class="demo d-lens">
         <div class="ly bs"><b>돌봄</b></div>
-        <div class="ly ins"><b>돌봄</b></div>
+        <div class="ly ins"><div class="ppl"></div><p class="nm"><small>아이</small>2,140<small>명의 저녁</small></p></div>
         <div class="rg"></div>
-        <p class="lc">렌즈로 보면 · 아이 2,140명의 저녁</p>
-      </div><p class="steps"><i>①</i> 흐린 낱말 → <i>②</i> 렌즈가 지나감 → <i>③</i> 렌즈 속만 진짜 색</p>
+        <p class="lc">돌봄 = 아이 2,140명의 저녁</p>
+      </div><p class="steps"><i>①</i> 흐린 낱말 → <i>②</i> 렌즈가 지나가며 속을 비춤 → <i>③</i> 렌즈 속에 사람 · 숫자</p>
       <h3>렌즈 속 장면<small>들여다보면 다른 것</small></h3><p class="why">겉으로 보던 낱말을 렌즈로 들여다보면, 그 안의 사람 · 숫자가 보인다.</p>
       <dl><dt>쓰는 곳</dt><dd>핵심어 하나에 뜻 입히기, 정책 이름 뒤의 대상 보여 주기</dd><dt>주의</dt><dd>낱말은 두세 글자, 렌즈는 하나</dd><dt>PPT</dt><dd>같은 낱말 두 겹 + 원형으로 자른 위 겹을 '이동 경로' 애니메이션</dd></dl></article>
   </div>
@@ -1357,23 +1391,25 @@ html,body{margin:0;height:100%;background:#22262C;color:var(--ink);font-family:v
   // ── 타이포 조립(타이포그래피 어셈블리): 글자를 획 조각으로 나눠, 자기 칸 안에서 탁탁 돌고 자리를 바꾸다 한순간 맞춘다 ──
   function Assembly(root) {
     const cv = root.querySelector('canvas'), g = cv.getContext('2d');
-    const LINES = [{ t: '2027', k: .8, ls: .95 }, { t: '새로운 시작', k: 1, ls: .3 }], ROT = [0, 90, -90, 180, 45, -45, 135, -135].map(d => d * Math.PI / 180);
+    // 맞춰진 글자가 '아!' 하게: 아주 굵고(Gothic A1 900) 크게. 2027은 주황, 아래 줄은 상아색
+    const LINES = [{ t: '2027', k: 1.3, ls: .06, c: [226, 87, 26] }, { t: '새로운 시작', k: .86, ls: .08, c: [242, 239, 232] }], AF = '900 {f}px "Gothic A1"', ROT = [0, 90, -90, 180, 45, -45, 135, -135].map(d => d * Math.PI / 180);
     const rnd = (a, b) => a + Math.random() * (b - a);
-    let W = 0, H = 0, fs = 0, ps = [], raf = 0, t0 = 0, end = 0, running = false;
+    let W = 0, H = 0, fs = 0, ps = [], raf = 0, t0 = 0, end = 0, running = false, txt = [];
     const build = () => {
       W = root.offsetWidth; H = root.offsetHeight;
       const R = Math.min(2, Math.max(1, (devicePixelRatio || 1) * (window.__k || 1)));
       cv.width = Math.round(W * R); cv.height = Math.round(H * R); g.setTransform(R, 0, 0, R, 0, 0);
-      fs = Math.round(W * (W < 800 ? .085 : .05));
+      fs = Math.round(W * (W < 800 ? .15 : .13));
       const cw = Math.ceil(W), ch = Math.ceil(H), c = document.createElement('canvas'), x = c.getContext('2d', { willReadFrequently: true });
       c.width = cw; c.height = ch; x.fillStyle = '#fff'; x.textBaseline = 'alphabetic';
-      const lh = fs * 1.5, top = H / 2 - lh * LINES.length / 2;
+      const lh = fs * 1.35, top = H / 2 - lh * LINES.length / 2, mid = top + lh * 1.12;
+      txt = [];
       LINES.forEach((ln, li) => {
-        const f = Math.round(fs * ln.k); x.font = '600 ' + f + 'px "Noto Sans KR"';
+        const f = Math.round(fs * ln.k); x.font = AF.replace('{f}', f);
         const chars = [...ln.t], ws = chars.map(t => x.measureText(t).width), sp = f * ln.ls, fm = x.measureText('국');
         const base = top + lh * li + lh / 2 + ((fm.fontBoundingBoxAscent || f * .88) - (fm.fontBoundingBoxDescent || f * .22)) / 2;
         let cx = (W - ws.reduce((a, b) => a + b, 0) - sp * (chars.length - 1)) / 2;
-        chars.forEach((t, i) => { x.fillText(t, cx, base); cx += ws[i] + sp; });
+        chars.forEach((t, i) => { x.fillText(t, cx, base); txt.push({ t, x: cx, y: base, font: x.font, fill: 'rgb(' + ln.c + ')' }); cx += ws[i] + sp; });
       });
       const d = x.getImageData(0, 0, cw, ch).data, M = new Uint8Array(cw * ch);
       for (let i = 0; i < M.length; i++) M[i] = d[i * 4 + 3] >= 128 ? 1 : 0;
@@ -1389,7 +1425,8 @@ html,body{margin:0;height:100%;background:#22262C;color:var(--ink);font-family:v
         let x0 = cw, y0 = ch, x1 = 0, y1 = 0; px.forEach(j => { const jx = j % cw, jy = (j / cw) | 0; if (jx < x0) x0 = jx; if (jx > x1) x1 = jx; if (jy < y0) y0 = jy; if (jy > y1) y1 = jy; });
         const w = x1 - x0 + 3, h = y1 - y0 + 3, sp = document.createElement('canvas'); sp.width = w; sp.height = h;
         const sx = sp.getContext('2d'), im = sx.createImageData(w, h);
-        px.forEach(j => { const k = ((((j / cw) | 0) - y0 + 1) * w + (j % cw) - x0 + 1) * 4; im.data[k] = 242; im.data[k + 1] = 239; im.data[k + 2] = 232; im.data[k + 3] = 255; });
+        const col = LINES[(y0 + y1) / 2 < mid ? 0 : 1].c;
+        px.forEach(j => { const k = ((((j / cw) | 0) - y0 + 1) * w + (j % cw) - x0 + 1) * 4; im.data[k] = col[0]; im.data[k + 1] = col[1]; im.data[k + 2] = col[2]; im.data[k + 3] = 255; });
         sx.putImageData(im, 0, 0);
         return { sp, w, h, hx: (x0 + x1) / 2, hy: (y0 + y1) / 2, nx: 0, dx: 0, dy: 0, r: 0, set: rnd(2, 2.7) };
       });
@@ -1397,6 +1434,8 @@ html,body{margin:0;height:100%;background:#22262C;color:var(--ink);font-family:v
     };
     const draw = t => {
       g.clearRect(0, 0, W, H);
+      // 다 맞춰진 뒤에는 조각(1배 해상도 · 이음매가 가는 금처럼 보임) 대신 온전한 글자를 그린다
+      if (t >= end - .2) { g.textBaseline = 'alphabetic'; for (const c of txt) { g.font = c.font; g.fillStyle = c.fill; g.fillText(c.t, c.x, c.y); } return; }
       for (const p of ps) {
         if (t < p.set) {
           if (t >= p.nx) { p.nx = t + rnd(.14, .3); p.dx = rnd(-1, 1) * fs * .3; p.dy = rnd(-1, 1) * fs * .24; p.r = ROT[(Math.random() * ROT.length) | 0]; }
@@ -1405,7 +1444,7 @@ html,body{margin:0;height:100%;background:#22262C;color:var(--ink);font-family:v
       }
     };
     const frame = now => { const t = (now - t0) / 1000; draw(t); if (running && t < end) raf = requestAnimationFrame(frame); else running = false; };
-    const ready = cb => (document.fonts ? document.fonts.load('600 40px "Noto Sans KR"').then(cb, cb) : cb());
+    const ready = cb => (document.fonts ? document.fonts.load(AF.replace('{f}', 40)).then(cb, cb) : cb());
     return {
       run() { this.stop(); ready(() => { build(); if (RM) return draw(99); ps.forEach(p => p.nx = 0); running = true; t0 = performance.now(); raf = requestAnimationFrame(frame); }); },
       stop() { running = false; cancelAnimationFrame(raf); },
