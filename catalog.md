@@ -143,8 +143,8 @@
 |---|---|---|---|---|---|---|
 | 01 | 리빌 | 드러내기·이동 | 가려 둔 만큼, 열릴 때 커진다. | "다음 단계로 넘어갑니다" / "새로 시작합니다" | 표지, 슬로건 공개, 새 출발 선언 | https://szxv7704-dot.github.io/design-reference-gallery/wow/01.html |
 | 02 | 점진적 공개 | 드러내기·이동 | 청중이 발표자 속도로 읽게 된다. | "구조가 복잡하지만 따라오세요" | 비전 체계도, 단계 절차, 복잡한 구조 | https://szxv7704-dot.github.io/design-reference-gallery/wow/02.html |
-| 03 | 줌 인 | 드러내기·이동 | 지도를 먼저 쥐여 주고 한 곳으로 데려간다. | "구조가 복잡하지만 따라오세요" | 공간·시설 계획, 세부 과제 설명 | https://szxv7704-dot.github.io/design-reference-gallery/wow/03.html |
-| 04 | 허브 이동 | 드러내기·이동 | 고른 곳으로 들어갔다 나온다. 질문에 바로 답한다. | — | 업무보고, 질의응답이 많은 자리 | https://szxv7704-dot.github.io/design-reference-gallery/wow/04.html |
+| 03 | 줌 인 | 드러내기·이동 | 지도를 먼저 쥐여 주고 한 곳으로 데려간다. | "구조가 복잡하지만 따라오세요" / "궁금하신 곳부터 보여 드립니다" | 공간·시설 계획, 세부 과제 설명 | https://szxv7704-dot.github.io/design-reference-gallery/wow/03.html |
+| 04 | 허브 이동 | 드러내기·이동 | 고른 곳으로 들어갔다 나온다. 질문에 바로 답한다. | "궁금하신 곳부터 보여 드립니다" | 업무보고, 질의응답이 많은 자리 | https://szxv7704-dot.github.io/design-reference-gallery/wow/04.html |
 | 05 | 비포/애프터 | 대비·전환 | 구도가 같으면 눈은 바뀐 곳만 본다. | "이만큼 바뀝니다" | 현행 대비 개선, 공간·환경 개선, 서식 간소화 | https://szxv7704-dot.github.io/design-reference-gallery/wow/05.html |
 | 06 | 연속 변형 | 대비·전환 | 같은 도형이 모양만 바꿔 '같은 돈'임을 증명한다. | "이만큼 바뀝니다" | 예산 재분할, 구성비 변화, 조직 개편 | https://szxv7704-dot.github.io/design-reference-gallery/wow/06.html |
 | 07 | 수미상관 | 대비·전환 | 첫 장면으로 돌아오면 이야기가 닫힌다. | "해마다 돌며 나아집니다" | 순환·환류 체계, 덱의 마지막 장 | https://szxv7704-dot.github.io/design-reference-gallery/wow/07.html |
@@ -153,11 +153,11 @@
 | 10 | 카운트업 | 숫자 체감 | 올라가는 동안 긴장이 쌓이고, 멈출 때 터진다. | "목표에 닿았습니다(닿을 겁니다)" | 참여 인원, 목표 달성, 누적 성과 | https://szxv7704-dot.github.io/design-reference-gallery/wow/10.html |
 | 11 | 데이터 레이스 | 숫자 체감 | 순위가 뒤집히는 순간이 곧 드라마다. | "순위·흐름이 뒤집혔습니다" | 연도별 추이, 기관·지역 순위 변화 | https://szxv7704-dot.github.io/design-reference-gallery/wow/11.html |
 | 12 | 시각 은유 | 은유·세계관 | 추상적인 정책이 사물 하나로 한 번에 이해된다. | "여럿이 함께 만듭니다" | 표지, 비전, 추진 체계 | https://szxv7704-dot.github.io/design-reference-gallery/wow/12.html |
-| 13 | 생활 서식 빌려 오기 | 은유·세계관 | 익숙한 틀을 엉뚱한 자리에 두면 눈이 멈춘다. | — | 표지, 홍보물, 연수 안내 | https://szxv7704-dot.github.io/design-reference-gallery/wow/13.html |
+| 13 | 생활 서식 빌려 오기 | 은유·세계관 | 익숙한 틀을 엉뚱한 자리에 두면 눈이 멈춘다. | "딱딱한 내용, 친근하게 풀어 봅니다" | 표지, 홍보물, 연수 안내 | https://szxv7704-dot.github.io/design-reference-gallery/wow/13.html |
 | 14 | 게임화 | 은유·세계관 | 다년 계획을 레벨처럼 '깨 나가는' 이야기로. | "목표에 닿았습니다(닿을 겁니다)" | 다년 계획, 단계별 확대, 학생·연수 대상 | https://szxv7704-dot.github.io/design-reference-gallery/wow/14.html |
 | 15 | 물리 모션 | 은유·세계관 | 무게와 충돌이 '진짜 같다'는 실감을 준다. | "여럿이 함께 만듭니다" | 분류, 선후 관계, 결합 구조 | https://szxv7704-dot.github.io/design-reference-gallery/wow/15.html |
-| 16 | 키네틱 타이포 | 감각·형식 | 그림 없이 글자만으로 장면이 된다. | — | 제목, 슬로건, 간지 | https://szxv7704-dot.github.io/design-reference-gallery/wow/16.html |
-| 17 | 재질·질감 | 감각·형식 | 매끈한 화면 사이에서 만질 수 있을 것 같은 장면. | — | 친환경, 지역·문화, 아동 대상 | https://szxv7704-dot.github.io/design-reference-gallery/wow/17.html |
+| 16 | 키네틱 타이포 | 감각·형식 | 그림 없이 글자만으로 장면이 된다. | "새로 시작합니다" | 제목, 슬로건, 간지 | https://szxv7704-dot.github.io/design-reference-gallery/wow/16.html |
+| 17 | 재질·질감 | 감각·형식 | 매끈한 화면 사이에서 만질 수 있을 것 같은 장면. | "딱딱한 내용, 친근하게 풀어 봅니다" | 친환경, 지역·문화, 아동 대상 | https://szxv7704-dot.github.io/design-reference-gallery/wow/17.html |
 | 18 | 3D·깊이 | 감각·형식 | 평면 장표들 사이에서 깊이 하나가 튀어 오른다. | "해마다 돌며 나아집니다" | 누적 지원, 층위 구조, 지형·분포 | https://szxv7704-dot.github.io/design-reference-gallery/wow/18.html |
 | 19 | 극단적 여백 | 감각·형식 | 남은 하나에 시선이 전부 모인다. | "새로 시작합니다" | 표지, 간지, 결론 한 문장 | https://szxv7704-dot.github.io/design-reference-gallery/wow/19.html |
 | 20 | 팡! 터뜨리기 | 소리가 보이는 모션 | 터지는 순간 화면이 축제가 된다. | "목표에 닿았습니다(닿을 겁니다)" | 목표 달성, 개막, 마무리 장 | https://szxv7704-dot.github.io/design-reference-gallery/wow/20.html |
