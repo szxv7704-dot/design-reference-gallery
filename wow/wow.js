@@ -309,83 +309,78 @@
       final() { this.stop(); ready(() => { build(); draw(99); }); }
     };
   };
-  // ── 흐름 띠(25): 금빛 알갱이 = 돈. 갈래마다 금액에 비례한 수만큼 흘러가고, 도착한 만큼 칸이 차오르며 금액이 센다 ──
-  // 좌표는 360 × 324(1/.9) 설계 단위. 띠 두께 = 금액 × 2.2, 도착 칸 사이는 26씩 벌려 띠가 S자로 휜다.
-  // 이름표 · 금액은 도착 칸 오른쪽 빈자리에(띠 위에 두면 알갱이가 지나가며 가린다).
+  // ── 흐름 띠(25): 굵은 띠 면 없이 가는 빛줄기 가닥으로. 가닥 하나 = 5억(학교 운영 8가닥 … 행정 3가닥) ──
+  // 금빛 알갱이(돈)가 가닥을 타고 흘러가고, 도착한 만큼 오른쪽 칸이 차오르며 금액을 센다.
+  // 처음 판은 금액만큼 굵은 띠(면)였는데 '뚱뚱한 띠가 밤티'라는 평 → 금액은 가닥 수 · 알갱이 수 · 칸 높이 · 숫자로.
+  // 좌표는 360 × 324(1/.9) 설계 단위. 이름표 · 금액은 도착 칸 오른쪽 빈자리에.
   function Money(root) {
     const cv = root.querySelector('canvas'), g = cv.getContext('2d');
-    const D = [['학교 운영', 40], ['교육 사업', 25], ['시설', 20], ['행정', 15]], K = 2.2, SX = 44, DX = 252, MX = 148, END = 7.2;
+    const D = [['학교 운영', 40], ['교육 사업', 25], ['시설', 20], ['행정', 15]], UNIT = 5, SP = 3.1, SX = 50, DX = 246, MX = 150, END = 7.2;
     const FT = '"Gothic A1"', FB = '"IBM Plex Sans KR"';
-    let W, H, u, bands, parts, dot;
-    const bz = (p, a, b) => { const q = 1 - p; return q * q * q * a + 3 * q * q * p * a + 3 * q * p * p * b + p * p * p * b; };   // 두 끝 높이 a → b, 손잡이는 각 끝과 같은 높이
-    const bx = p => { const q = 1 - p; return q * q * q * SX + 3 * q * q * p * MX + 3 * q * p * p * MX + p * p * p * DX; };
+    let W, H, u, bands, lines, parts, dot;
     const ease = x => x < 0 ? 0 : x > 1 ? 1 : x * x * (3 - 2 * x);
+    const cub = (p, a, b, c, d) => { const q = 1 - p; return q * q * q * a + 3 * q * q * p * b + 3 * q * p * p * c + p * p * p * d; };
+    const at = (L, p) => [cub(p, SX, MX, MX, DX) * u, cub(p, L.y0, L.y0, L.y1, L.y1) * u];
     const build = () => {
       [W, H] = fitCanvas(root, cv, g); u = Math.min(W / 360, H / 324);
-      bands = []; let ys = 46, yd = 18;
-      D.forEach(([name, v], i) => { const h = v * K; bands.push({ name, v, a: ys, b: ys + h, c: yd, d: yd + h }); ys += h; yd += h + 26; });
-      // 알갱이: 0.7 ~ 5.3초에 금액 비례로 출발(같은 씨앗 → 늘 같은 흐름)
+      const NL = D.reduce((s, d) => s + d[1] / UNIT, 0), s0 = 162 - (NL - 1) * SP / 2;
+      bands = []; lines = []; let yd = 24, k = 0;
+      D.forEach(([name, v], i) => {
+        const n = v / UNIT, h = v * 1.9, b = { name, v, i, top: yd, h, mid: yd + h / 2, ls: [] };
+        for (let j = 0; j < n; j++, k++) { const L = { i, y0: s0 + k * SP, y1: b.mid + (j - (n - 1) / 2) * SP }; b.ls.push(L); lines.push(L); }
+        bands.push(b); yd += h + 30;
+      });
+      // 알갱이: 금액 비례로 갈래를 고르고, 그 갈래의 가닥 하나를 탄다(같은 씨앗 → 늘 같은 흐름)
       let sd = 7; const rnd = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
-      parts = []; const N = 170;
-      for (let k = 0; k < N; k++) { let r = rnd() * 100, i = 0; while (r > D[i][1]) { r -= D[i][1]; i++; }
-        parts.push({ i, t0: .7 + 4.6 * k / N + rnd() * .05, dur: 1.35 + rnd() * .45, v: .14 + rnd() * .72, s: .8 + rnd() * .5 }); }
-      bands.forEach((b, i) => { b.n = parts.filter(p => p.i === i).length; });
-      parts.forEach(p => { p.end = p.t0 + p.dur; });
-      // 빛 알갱이 한 장(미리 그려 둠)
+      parts = []; const N = 150;
+      for (let q = 0; q < N; q++) { let r = rnd() * 100, i = 0; while (r > D[i][1]) { r -= D[i][1]; i++; }
+        const b = bands[i]; parts.push({ i, L: b.ls[Math.floor(rnd() * b.ls.length)], t0: .9 + 4.4 * q / N + rnd() * .05, dur: 1.4 + rnd() * .4, s: .8 + rnd() * .45 }); }
+      parts.forEach(p => { p.end = p.t0 + p.dur; }); bands.forEach(b => { b.n = parts.filter(p => p.i === b.i).length; });
       const R = Math.round(6 * u * (cv.width / W)); dot = document.createElement('canvas'); dot.width = dot.height = R * 2;
       const dg = dot.getContext('2d'), rg = dg.createRadialGradient(R, R, 0, R, R, R);
       rg.addColorStop(0, 'rgba(255,248,215,1)'); rg.addColorStop(.32, 'rgba(255,208,110,.95)'); rg.addColorStop(.55, 'rgba(255,175,60,.35)'); rg.addColorStop(1, 'rgba(255,160,50,0)');
       dg.fillStyle = rg; dg.fillRect(0, 0, R * 2, R * 2);
     };
-    const path = (b, x1) => {   // 띠 하나(오른쪽 끝을 x1까지만)
-      const n = 40; g.beginPath();
-      for (let k = 0; k <= n; k++) { const p = k / n, x = bx(p); if (x > x1) break; const y = bz(p, b.a, b.c); k ? g.lineTo(x * u, y * u) : g.moveTo(x * u, y * u); }
-      for (let k = n; k >= 0; k--) { const p = k / n, x = bx(p); if (x > x1) continue; g.lineTo(x * u, bz(p, b.b, b.d) * u); }
-      g.closePath();
-    };
-    const at = (b, p, v) => [bx(p) * u, (bz(p, b.a, b.c) + v * (bz(p, b.b, b.d) - bz(p, b.a, b.c))) * u];
+    const thread = (L, r) => { const n = 36; g.beginPath(); for (let k = 0; k <= n * r; k++) { const [x, y] = at(L, k / n); k ? g.lineTo(x, y) : g.moveTo(x, y); } g.stroke(); };
     const draw = t => {
       g.setTransform(cv.width / W, 0, 0, cv.height / H, 0, 0); g.clearRect(0, 0, W, H);
-      const bg = g.createRadialGradient(40 * u, 150 * u, 0, 40 * u, 150 * u, 320 * u); bg.addColorStop(0, '#13303A'); bg.addColorStop(1, '#0B1419');
+      const bg = g.createRadialGradient(46 * u, 162 * u, 0, 46 * u, 162 * u, 330 * u); bg.addColorStop(0, '#12303A'); bg.addColorStop(1, '#0A1318');
       g.fillStyle = bg; g.fillRect(0, 0, W, H);
-      const hl = 0, al = () => 1;
-      // 띠
-      bands.forEach((b, i) => {
-        const r = ease((t - .15 - i * .22) / .9); if (r <= 0) return;
-        const gr = g.createLinearGradient(SX * u, 0, DX * u, 0);
-        gr.addColorStop(0, 'rgba(31,163,176,' + (.62 * al(i)) + ')'); gr.addColorStop(1, 'rgba(70,205,214,' + ((i === 0 ? .42 + .18 * hl : .32) * al(i)) + ')');
-        g.fillStyle = gr; path(b, SX + (DX - SX) * r); g.fill();
+      // 빛줄기 가닥: 왼쪽 빛 기둥에서 갈래마다 차례로 뻗어 나감
+      g.lineCap = 'round';
+      lines.forEach((L, k) => {
+        const r = ease((t - .15 - L.i * .22 - k * .012) / .9); if (r <= 0) return;
+        g.strokeStyle = L.i === 0 ? 'rgba(98,224,232,.55)' : 'rgba(80,200,210,.38)'; g.lineWidth = .9 * u; thread(L, r);
       });
-      // 출발 막대 · 제목
-      g.shadowColor = 'rgba(70,205,214,.7)'; g.shadowBlur = 14 * u; g.fillStyle = '#2BB5C1'; g.fillRect(28 * u, 46 * u, 16 * u, 220 * u); g.shadowBlur = 0;
-      g.fillStyle = '#fff'; g.font = '800 ' + 15 * u + 'px ' + FT; g.textBaseline = 'alphabetic'; g.fillText('총 100억', 28 * u, 34 * u);
+      // 출발: 작은 빛 기둥 · 총액
+      const top = lines[0].y0 - 6, bot = lines[lines.length - 1].y0 + 6;
+      g.shadowColor = 'rgba(90,220,230,.9)'; g.shadowBlur = 12 * u; g.fillStyle = '#5FE0E8';
+      g.beginPath(); g.roundRect ? g.roundRect((SX - 7) * u, top * u, 5 * u, (bot - top) * u, 2.5 * u) : g.rect((SX - 7) * u, top * u, 5 * u, (bot - top) * u); g.fill(); g.shadowBlur = 0;
+      g.textAlign = 'left'; g.textBaseline = 'alphabetic';
+      g.fillStyle = '#9CC8CE'; g.font = '700 ' + 12 * u + 'px ' + FB; g.fillText('총', 22 * u, (top - 10) * u);
+      const tw = g.measureText('총').width; g.fillStyle = '#fff'; g.font = '900 ' + 21 * u + 'px ' + FT; g.fillText('100억', 22 * u + tw + 4 * u, (top - 10) * u);
       // 알갱이(겹치면 더 밝게)
-      g.globalCompositeOperation = 'lighter'; const S = 5.2 * u;
-      const live = t < END + 1;
+      g.globalCompositeOperation = 'lighter'; const S = 5 * u, live = t < END;
       for (const p of parts) {
         if (!live || t < p.t0 || t > p.end) continue;
-        const q = (t - p.t0) / p.dur, b = bands[p.i], [x, y] = at(b, q, p.v), s = S * p.s;
-        g.globalAlpha = al(p.i) * (q > .92 ? (1 - q) / .08 : 1); g.drawImage(dot, x - s, y - s, s * 2, s * 2);
-        const [x2, y2] = at(b, Math.max(0, q - .035), p.v); g.globalAlpha *= .45; g.drawImage(dot, x2 - s * .7, y2 - s * .7, s * 1.4, s * 1.4);
+        const q = (t - p.t0) / p.dur, [x, y] = at(p.L, q), s = S * p.s;
+        g.globalAlpha = q > .92 ? (1 - q) / .08 : 1; g.drawImage(dot, x - s, y - s, s * 2, s * 2);
+        const [x2, y2] = at(p.L, Math.max(0, q - .04)); g.globalAlpha *= .4; g.drawImage(dot, x2 - s * .7, y2 - s * .7, s * 1.4, s * 1.4);
       }
-      if (!live || t >= END) {   // 멈춘 화면에도 흐름이 보이게: 띠마다 알갱이를 띄엄띄엄 남김
-        bands.forEach((b, i) => { for (let k = 1; k <= 7; k++) { const [x, y] = at(b, k / 8, ((k * 37 + i * 11) % 10) / 10 * .7 + .15), s = S * .8; g.globalAlpha = .7 * al(i); g.drawImage(dot, x - s, y - s, s * 2, s * 2); } });
-      }
+      if (!live) lines.forEach((L, k) => { const [x, y] = at(L, ((k * 37) % 9 + 1) / 10), s = S * .75; g.globalAlpha = .75; g.drawImage(dot, x - s, y - s, s * 2, s * 2); });   // 멈춘 화면에도 흐름이 보이게
       g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
-      // 도착 칸: 들어온 만큼 아래부터 차오름 + 금액을 셈
-      bands.forEach((b, i) => {
-        const got = live && t < END ? parts.filter(p => p.i === i && p.end <= t).length / b.n : 1, h = (b.d - b.c);
-        g.globalAlpha = Math.max(al(i), .55);
-        g.fillStyle = 'rgba(255,255,255,.08)'; g.fillRect(DX * u, b.c * u, 16 * u, h * u);
-        g.fillStyle = i === 0 ? '#FFC65C' : '#E8B04F'; g.fillRect(DX * u, (b.d - h * got) * u, 16 * u, h * got * u);
-        const val = Math.round(b.v * got), mid = (b.c + b.d) / 2, X = (DX + 24) * u, big = i === 0;
-        g.textAlign = 'left'; g.fillStyle = '#BFDDE1'; g.font = '600 ' + 11.5 * u + 'px ' + FB; g.fillText(b.name, X, (mid - (big ? 6 : 3)) * u);
-        g.fillStyle = big ? '#FFD27A' : '#fff'; g.font = '900 ' + (big ? 24 : 16) * u + 'px ' + FT; g.fillText(val + '억', X, (mid + (big ? 17 : 13)) * u);
-        g.textAlign = 'left'; g.globalAlpha = 1;
+      // 도착 칸(가는 막대): 들어온 만큼 아래부터 차오름 + 금액을 셈
+      bands.forEach(b => {
+        const got = live ? parts.filter(p => p.i === b.i && p.end <= t).length / b.n : 1, big = b.i === 0;
+        g.fillStyle = 'rgba(255,255,255,.09)'; g.fillRect(DX * u, b.top * u, 6 * u, b.h * u);
+        g.fillStyle = big ? '#FFC65C' : '#E8B04F'; g.fillRect(DX * u, (b.top + b.h * (1 - got)) * u, 6 * u, b.h * got * u);
+        const X = (DX + 16) * u;
+        g.fillStyle = '#BFDDE1'; g.font = '600 ' + 11.5 * u + 'px ' + FB; g.fillText(b.name, X, (b.mid - (big ? 6 : 3)) * u);
+        g.fillStyle = big ? '#FFD27A' : '#fff'; g.font = '900 ' + (big ? 24 : 16) * u + 'px ' + FT; g.fillText(Math.round(b.v * got) + '억', X, (b.mid + (big ? 17 : 13)) * u);
       });
-      g.fillStyle = '#7FA2A8'; g.font = '500 ' + 10.5 * u + 'px ' + FB; g.fillText('빛 알갱이 = 돈', 28 * u, 300 * u);
+      g.fillStyle = '#7FA2A8'; g.font = '500 ' + 10.5 * u + 'px ' + FB; g.fillText('빛줄기 한 가닥 = 5억 · 알갱이 = 돈', 22 * u, 306 * u);
     };
-    return Loop(build, draw, END + .3, ['800 20px ' + FT, '900 20px ' + FT, '600 20px ' + FB, '500 20px ' + FB]);
+    return Loop(build, draw, END + .3, ['900 20px ' + FT, '700 20px ' + FB, '600 20px ' + FB, '500 20px ' + FB]);
   }
   // ── 입체 글자(공용): 아주 굵은 글자에 두께를 줘 덩어리처럼. 앞면은 위가 밝은 그러데이션, 옆면은 두 톤 ──
   const BHS = '"Black Han Sans"';
