@@ -10,8 +10,9 @@
 |---|---|
 | `data/styles.json` | **스타일 세트의 원천 데이터**: ID · 이름 · 분위기 · 전달 목적 · 유지/변경/피할 것 · 검증 기록. 화면과 AI용 목록이 모두 이것을 읽는다 |
 | `data/roles.json` · `data/patterns.json` | 세트가 갖출 열 가지 역할과 그 역할에 쓰는 구성(분량 · 넘칠 때 규칙) |
-| `index.html` · `present.html` · `concept.html` · `styles/{ID}.html` · `body.html` · `wow.html` · `print.html` · `icons.html` · `ai.html` · `catalog.md` | 화면과 AI용 목록. **`scripts/gallery.py`가 만든다(손으로 고치지 말 것).** 첫 화면(카드 넷: 발표자료 · 인쇄 · 홍보물 · 아이콘 · AI에게 맡기기) → 발표자료 고르기(컨셉 정하기 · 본문 지정하기 · 와우 포인트 적용하기) |
+| `index.html` · `present.html` · `concept.html` · `styles/{ID}.html` · `body.html` · `wow.html` · `print.html` · `icons.html` · `ai.html` · `catalog.md` | 화면과 AI용 목록. **`scripts/gallery.py`가 만든다(손으로 고치지 말 것).** 첫 화면(카드 넷: 발표자료 · 인쇄 · 홍보물 · 아이콘 · AI에게 맡기기) → 발표자료 고르기(컨셉 정하기 · 제목 글자 고르기 · 본문 지정하기 · 와우 포인트 적용하기) |
 | `wow/{01..39}.html`(30 · 34는 빈 번호) · `wow/wow.css` · `wow/wow.js` | 와우 포인트: 기법 하나 = 덱 하나(표지 · 크게 보기 · 쓰는 법). **`scripts/wow.py`가 `wow/wow.html`(한눈에 보기 13장)에서 만든다.** 썸네일 `wow/thumbs/{번호}-{1,2}.jpg`(640 × 360). 목록에 쓰는 `-2`는 **`scripts/wow_thumbs.js`가 만든다**: 크게 보기의 데모 상자만 잘라 '처음 → 결정적 순간' 두 장면(정지에 가까운 기법 · 16:9 영상형은 한 장면). 번호마다 찍는 시각은 스크립트의 `PICK` |
+| `type.html` · `data/type.json` · `type/type.css` · `type/type.js` | **제목 글자 고르기**: 표지 제목 글자 스타일 27가지(애시드 그래픽 ~ 엠보싱). 화면은 `gallery.py`가 `data/type.json`에서 만들고, 견본은 **손으로 쓴** `type/type.css` · `type/type.js`가 그 자리에서 그린다(썸네일 없음). 25개는 글꼴 + CSS라 입력칸의 글자로 바뀌고, 아르데코 · 블랙레터는 맞는 한글 글꼴이 없어 ㄱ · ㄴ · ㄷ · ㅏ를 SVG로 그린 '가나다 전용'. 발표자료 고르기의 두 번째 카드 그림도 같은 견본 |
 | `wow/parade.js` · `wow/parade.html` | **손으로 쓴 파일**(만들기 스크립트 없음). 39 뒷장 행렬을 완성 덱에 한 줄로 넣는 스크립트와, 그것을 덱 키트 예시 덱(A~L)에 넣어 보는 화면 |
 | `kit/` | 스타일 파일: 공용 부품(`parts.css`) · 스타일 CSS(`{ID}.css`) · 디자인 규칙(`{ID}.design.md`) · 10장 예시(`{ID}-set.html`) · 구성 모음(`{ID}-var.html`) · 다른 주제 시험(`{ID}-set2.html`) · AI 적용 안내(`{ID}.md`) · 배포 CSS(`v1/`) |
 | `covers/` | 표지에서 넓힌 10장 덱 27벌(`scripts/covers.py`): `{번호}.html` · `{번호}.css` · 썸네일 |

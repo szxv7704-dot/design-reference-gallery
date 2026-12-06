@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>발표자료 고르기 — 발표 디자인 라이브러리</title>
-<meta name="description" content="컨셉 정하기 · 본문 지정하기 · 와우 포인트 적용하기.">
+<meta name="description" content="컨셉 정하기 · 제목 글자 고르기 · 본문 지정하기 · 와우 포인트 적용하기.">
 <link rel="alternate" type="text/markdown" href="catalog.md" title="AI가 읽는 목록">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -58,7 +58,9 @@ h2 small,h3 small{margin-left:10px;font-size:14px;font-weight:400;color:var(--so
 .ai-vis{display:flex!important;flex-direction:column;justify-content:center;gap:12px;padding:22px 28px;background:linear-gradient(135deg,#E8EFFC,#F3EEFB)!important}
 .ai-vis p{margin:0;padding:14px 18px;border-radius:12px;background:#fff;font:13.5px/1.6 var(--m);color:var(--ink);box-shadow:0 10px 24px -18px rgba(27,30,36,.5)}
 .ai-vis p:nth-child(2){align-self:flex-end;background:#1F5FD0;color:#fff;font-family:var(--f);font-weight:700}
-.path{margin:30px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:20px;counter-reset:pt}
+.path{margin:30px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;counter-reset:pt}
+.path .vis .tsv{aspect-ratio:auto;height:100%;border-radius:0}
+@media (max-width:1100px) and (min-width:821px){.path{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .path > a{counter-increment:pt;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;text-decoration:none}
 .path > a:hover{border-color:var(--key)}
 .path .vis{aspect-ratio:16/10;display:grid;grid-template-columns:1fr 1fr;gap:3px;background:var(--chip)}.path .vis img{width:100%;height:100%;object-fit:cover}
@@ -159,13 +161,14 @@ footer{margin-top:56px;font-size:13px;color:var(--soft)}
   html{scroll-padding-top:12px}.hero,.two{grid-template-columns:1fr}.cmpgrid .row{grid-template-columns:repeat(3,1fr)}.cmpgrid .row b{grid-column:1 / -1}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
+<link rel="stylesheet" href="type/type.css">
 </head>
 <body>
 <!-- 이 파일은 scripts/gallery.py 가 만든다. 손으로 고치지 말 것 -->
 <header class="top"><div><a class="brand" href="index.html">발표 디자인 라이브러리</a><nav aria-label="메뉴"><a href="present.html" aria-current="page">발표자료</a><a href="print.html">인쇄 · 홍보물</a><a href="icons.html">아이콘</a><a href="ai.html">AI에게 맡기기</a></nav></div></header>
 <main class="wrap">
-<h1>발표자료 고르기</h1><p class="lead">세 가지를 차례로 고릅니다. 순서대로 하지 않아도 되고, 필요한 것만 골라도 됩니다.</p>
-<nav class="path" aria-label="발표자료 고르기"><a href="concept.html"><div class="vis"><img src="kit/thumbs/A-set-1.jpg" alt="" loading="lazy"><img src="covers/thumbs/74-1.jpg" alt="" loading="lazy"><img src="covers/thumbs/4-1.jpg" alt="" loading="lazy"><img src="covers/thumbs/31-1.jpg" alt="" loading="lazy"></div><div class="tx"><b>컨셉 정하기</b><span>표지부터 마무리까지 한 벌인 덱 40개 가운데 겉모습을 고릅니다</span></div></a><a href="body.html"><div class="vis"><img src="kit/thumbs/B-var-4.jpg" alt="" loading="lazy"><img src="kit/thumbs/B-var-10.jpg" alt="" loading="lazy"><img src="kit/thumbs/B-var-12.jpg" alt="" loading="lazy"><img src="kit/thumbs/B-var-21.jpg" alt="" loading="lazy"></div><div class="tx"><b>본문 지정하기</b><span>목차 · 개념 · 비교 · 절차처럼 전하려는 내용마다 배치를 고릅니다</span></div></a><a href="wow.html"><div class="vis"><img src="wow/thumbs/01-2.jpg" alt="" loading="lazy"><img src="wow/thumbs/37-2.jpg" alt="" loading="lazy"><img src="wow/thumbs/20-2.jpg" alt="" loading="lazy"><img src="wow/thumbs/21-2.jpg" alt="" loading="lazy"></div><div class="tx"><b>와우 포인트 적용하기</b><span>청중이 "와" 하는 연출 37가지. 기법 하나마다 덱 하나</span></div></a></nav>
+<h1>발표자료 고르기</h1><p class="lead">네 가지를 차례로 고릅니다. 순서대로 하지 않아도 되고, 필요한 것만 골라도 됩니다.</p>
+<nav class="path" aria-label="발표자료 고르기"><a href="concept.html"><div class="vis"><img src="kit/thumbs/A-set-1.jpg" alt="" loading="lazy"><img src="covers/thumbs/74-1.jpg" alt="" loading="lazy"><img src="covers/thumbs/4-1.jpg" alt="" loading="lazy"><img src="covers/thumbs/31-1.jpg" alt="" loading="lazy"></div><div class="tx"><b>컨셉 정하기</b><span>표지부터 마무리까지 한 벌인 덱 40개 가운데 겉모습을 고릅니다</span></div></a><a href="type.html"><div class="vis"><div class="tsv neon" data-ts="neon" data-text="가나다" aria-hidden="true"></div><div class="tsv inflate" data-ts="inflate" data-text="가나다" aria-hidden="true"></div><div class="tsv black" data-ts="black" data-text="가나다" aria-hidden="true"></div><div class="tsv neo" data-ts="neo" data-text="가나다" aria-hidden="true"></div></div><div class="tx"><b>제목 글자 고르기</b><span>표지 제목 글자를 네온 · 글리치 · 블랙레터처럼 스타일 이름 27가지로 고릅니다</span></div></a><a href="body.html"><div class="vis"><img src="kit/thumbs/B-var-4.jpg" alt="" loading="lazy"><img src="kit/thumbs/B-var-10.jpg" alt="" loading="lazy"><img src="kit/thumbs/B-var-12.jpg" alt="" loading="lazy"><img src="kit/thumbs/B-var-21.jpg" alt="" loading="lazy"></div><div class="tx"><b>본문 지정하기</b><span>목차 · 개념 · 비교 · 절차처럼 전하려는 내용마다 배치를 고릅니다</span></div></a><a href="wow.html"><div class="vis"><img src="wow/thumbs/01-2.jpg" alt="" loading="lazy"><img src="wow/thumbs/37-2.jpg" alt="" loading="lazy"><img src="wow/thumbs/20-2.jpg" alt="" loading="lazy"><img src="wow/thumbs/21-2.jpg" alt="" loading="lazy"></div><div class="tx"><b>와우 포인트 적용하기</b><span>청중이 "와" 하는 연출 37가지. 기법 하나마다 덱 하나</span></div></a></nav><script src="type/type.js" defer></script>
 <footer>모든 기관명 · 수치 · 사례는 가상 예시입니다. 새 발표에 그대로 가져오지 마세요. 사진은 AI로 만든 것이고, 글꼴은 모두 SIL Open Font License 1.1(<a href="fonts/LICENSES.md">저작권 고지</a>).</footer>
 </main>
 <script>

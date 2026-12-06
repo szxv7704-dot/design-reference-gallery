@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>제목 글자 고르기 — 발표 디자인 라이브러리</title>
+<meta name="description" content="표지 제목 글자 스타일 27가지를 스타일 이름으로 고른다. 견본은 화면에서 실제로 그린다.">
+<link rel="alternate" type="text/markdown" href="catalog.md" title="AI가 읽는 목록">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
+<style>
+:root{--bg:#F7F6F3;--card:#FFFFFF;--ink:#1B1E24;--soft:#5C616B;--line:#E3E1DB;--key:#1F5FD0;--keybg:#E8EFFC;--chip:#EDEBE5;--ok:#1E7B4F;--warn:#9A6400;
+  --f:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;--m:ui-monospace,SFMono-Regular,Consolas,monospace}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f);word-break:keep-all;line-height:1.6}
+a{color:inherit}img{max-width:100%;height:auto;display:block;background:var(--chip)}
+button{font-family:var(--f);cursor:pointer}
+.top{position:sticky;top:0;z-index:10;background:rgba(247,246,243,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top div{max-width:1280px;margin:0 auto;padding:0 16px;display:flex;align-items:center;gap:8px 26px;flex-wrap:wrap}
+.brand{font-weight:900;font-size:18px;text-decoration:none;padding:14px 0;margin-right:10px}
+.top nav{display:flex;gap:4px 22px;flex-wrap:wrap}
+.top nav a{padding:16px 2px 13px;text-decoration:none;font-size:15px;font-weight:500;border-bottom:3px solid transparent}
+.top nav a[aria-current=page]{color:var(--key);border-bottom-color:var(--key);font-weight:700}
+.wrap{max-width:1280px;margin:0 auto;padding:28px 16px 80px}
+h1{font-size:clamp(28px,4.4vw,44px);font-weight:900;letter-spacing:-.02em;line-height:1.25;margin:0}
+h2{font-size:26px;font-weight:900;margin:52px 0 6px;letter-spacing:-.01em}
+h3{font-size:17px;margin:28px 0 10px}
+h2 small,h3 small{margin-left:10px;font-size:14px;font-weight:400;color:var(--soft);letter-spacing:0}
+.lead{margin:10px 0 0;font-size:17px;color:var(--soft);max-width:60ch}
+.hero{display:grid;grid-template-columns:1fr auto;gap:20px 40px;align-items:start}
+.ask{background:var(--keybg);border-radius:14px;padding:20px 22px;display:flex;gap:14px 20px;align-items:center;flex-wrap:wrap;font-weight:700;font-size:17px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 18px;border-radius:10px;border:2px solid var(--key);background:var(--card);color:var(--key);font:700 15px var(--f);text-decoration:none}
+.btn.fill{background:var(--key);color:#fff}
+.btn.small{min-height:36px;padding:4px 12px;font-size:14px;border-width:1.5px}
+.steps{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;counter-reset:s;font-weight:700}
+.steps a{counter-increment:s;display:grid;grid-template-columns:34px 1fr;align-items:center;gap:0 14px;min-height:64px;padding:12px 18px;background:var(--card);border:1px solid var(--line);border-radius:12px;text-decoration:none;font-size:17px}
+.steps a::before{content:counter(s);grid-row:1 / 3;width:34px;height:34px;border-radius:50%;background:var(--keybg);color:var(--key);display:grid;place-items:center}
+.steps a small{grid-column:2;display:block;font-size:13.5px;font-weight:400;color:var(--soft)}
+.steps a:hover,.more a:hover,.short a:hover{border-color:var(--key)}
+.more{margin:12px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.more a{display:flex;flex-direction:column;gap:2px;padding:14px 18px;border-radius:12px;background:var(--chip);border:1px solid transparent;text-decoration:none}
+.more a b{font-size:16px;white-space:nowrap}.more a b::after{content:" ›";color:var(--soft)}.more a span{font-size:13.5px;color:var(--soft)}
+.main4{margin:34px 0 0;display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.main4 > a{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;text-decoration:none;transition:border-color .15s,box-shadow .15s}
+.main4 > a:hover{border-color:var(--key);box-shadow:0 18px 40px -28px rgba(27,30,36,.5)}
+.main4 .vis{aspect-ratio:16/8;background:var(--chip);display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:3px;overflow:hidden}
+.main4 .vis img{width:100%;height:100%;object-fit:cover}
+.main4 .vis.one{display:block}.main4 .vis.one img{width:100%;height:100%;object-fit:cover}
+.main4 .tx{padding:20px 24px 22px;display:grid;grid-template-columns:44px 1fr auto;align-items:center;gap:2px 16px}
+.main4 .tx i{grid-row:1 / 3;width:44px;height:44px;border-radius:50%;background:var(--keybg);color:var(--key);display:grid;place-items:center;font:900 20px var(--f);font-style:normal}
+.main4 .tx b{font-size:24px;font-weight:900}.main4 .tx span{grid-column:2;font-size:15px;color:var(--soft)}
+.main4 .tx::after{content:"›";grid-row:1 / 3;grid-column:3;font-size:34px;color:var(--soft)}
+.icons-vis{display:grid!important;grid-template-columns:repeat(6,1fr)!important;grid-template-rows:repeat(2,1fr)!important;place-items:center;padding:18px 28px;background:#EEF2FB!important;color:#1F5FD0}
+.icons-vis svg{width:56%;height:auto}
+.ai-vis{display:flex!important;flex-direction:column;justify-content:center;gap:12px;padding:22px 28px;background:linear-gradient(135deg,#E8EFFC,#F3EEFB)!important}
+.ai-vis p{margin:0;padding:14px 18px;border-radius:12px;background:#fff;font:13.5px/1.6 var(--m);color:var(--ink);box-shadow:0 10px 24px -18px rgba(27,30,36,.5)}
+.ai-vis p:nth-child(2){align-self:flex-end;background:#1F5FD0;color:#fff;font-family:var(--f);font-weight:700}
+.path{margin:30px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;counter-reset:pt}
+.path .vis .tsv{aspect-ratio:auto;height:100%;border-radius:0}
+@media (max-width:1100px) and (min-width:821px){.path{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.path > a{counter-increment:pt;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;text-decoration:none}
+.path > a:hover{border-color:var(--key)}
+.path .vis{aspect-ratio:16/10;display:grid;grid-template-columns:1fr 1fr;gap:3px;background:var(--chip)}.path .vis img{width:100%;height:100%;object-fit:cover}
+.path .tx{padding:18px 22px 22px}.path .tx b{display:flex;align-items:center;gap:12px;font-size:21px;font-weight:900}
+.path .tx b::before{content:counter(pt);width:34px;height:34px;border-radius:50%;background:var(--keybg);color:var(--key);display:grid;place-items:center;font-size:16px}
+.path .tx span{display:block;margin-top:8px;font-size:15px;color:var(--soft)}
+.crumb{margin:0 0 10px;font-size:14.5px}.crumb a{color:var(--soft);text-decoration:none}.crumb a:hover{color:var(--key)}
+.wowg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:16px}
+.wowg a{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;text-decoration:none}
+.wowg a:hover{border-color:var(--key)}.wowg img{aspect-ratio:16/9;object-fit:cover;border-bottom:1px solid var(--line)}
+.wowg b{margin:12px 14px 0;font-size:18px}.wowg b small{margin-left:8px;font-size:13.5px;font-weight:500;color:var(--soft)}
+.wowg p{margin:4px 14px 0;font-size:14.5px;color:var(--soft);line-height:1.5}.wowg p.w{margin:8px 14px 14px;font-size:13px;color:var(--key)}
+.citabs{display:flex;gap:8px;margin:0 0 14px}.citabs button{padding:9px 20px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);font:700 15px var(--f);color:var(--soft)}
+.citabs button[aria-pressed=true]{border-color:var(--key);background:var(--keybg);color:var(--key)}
+.cig{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
+.cig > div{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.cig > div:hover{border-color:var(--key)}
+.cig .cp{display:flex;flex-direction:column;align-items:stretch;padding:0;border:0;background:none;text-align:left;font:inherit;color:inherit;cursor:pointer}
+.cig .cp.ok .pv{outline:3px solid var(--ok);outline-offset:-3px}
+.cig .acts2{display:flex;gap:6px;padding:0 14px 14px}.cig .acts2 > *{flex:1;display:inline-flex;justify-content:center;align-items:center;min-height:36px;border-radius:8px;border:1.5px solid var(--line);background:var(--card);font:600 13.5px var(--f);color:var(--ink);text-decoration:none;cursor:pointer}
+.cig .acts2 > *:hover{border-color:var(--key);color:var(--key)}.cig .acts2 > .ok{border-color:var(--ok);color:var(--ok)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:30;padding:12px 20px;border-radius:999px;background:var(--ink);color:#fff;font-size:14.5px;font-weight:700;box-shadow:0 12px 30px -10px rgba(0,0,0,.5)}.toast[hidden]{display:none}
+.cig .pv{height:190px;display:grid;place-items:center;padding:18px;background:repeating-conic-gradient(#ECEDEF 0 25%,#fff 0 50%) 0 0/18px 18px}
+.cig .pv.dk{background:repeating-conic-gradient(#2A3A55 0 25%,#33465F 0 50%) 0 0/18px 18px}
+.cig .pv{overflow:hidden}.cig .pv img{max-width:100%;max-height:154px;width:auto;height:auto;object-fit:contain;background:none}
+.cig b{display:block;padding:12px 14px 2px;font-size:15.5px}.cig .cp span{display:block;padding:0 14px 10px;font-size:13px;color:var(--soft)}
+.ico{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px}
+.ico button{display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px 8px 12px;background:var(--card);border:1px solid var(--line);border-radius:12px;font:500 13px/1.35 var(--f);color:var(--ink);text-align:center}
+.ico button:hover{border-color:var(--key);color:var(--key)}.ico svg{width:34px;height:34px}
+.ico button.ok{border-color:var(--ok);color:var(--ok)}
+.aisteps{margin:18px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(5,1fr);gap:10px;counter-reset:ai}
+.aisteps li{counter-increment:ai;padding:16px;background:var(--card);border:1px solid var(--line);border-radius:12px;font-size:15px;line-height:1.5}
+.aisteps li::before{content:counter(ai);display:grid;place-items:center;width:30px;height:30px;margin-bottom:10px;border-radius:50%;background:var(--keybg);color:var(--key);font-weight:900}
+.aisteps b{display:block;font-size:16.5px}
+.finder{margin:40px 0 0;padding:24px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.finder h2{margin:0 0 4px}.finder .note{margin:0 0 16px}
+.tools{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin:14px 0 18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{border:1px solid #C9C6BE;background:var(--card);font:500 15px var(--f);padding:8px 18px;border-radius:999px;color:var(--ink)}
+.chips button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.tools input[type=search]{flex:1 1 220px;min-width:0;font:15px var(--f);padding:10px 14px;border:1px solid #C9C6BE;border-radius:10px;background:var(--card);color:var(--ink)}
+.tools label{display:inline-flex;align-items:center;gap:8px;font-size:15px}
+.tools input[type=checkbox],.cmp input{width:20px;height:20px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),1fr));gap:20px}
+.sc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;display:flex;flex-direction:column}
+.sc .cv img{border-radius:8px;aspect-ratio:16/9;object-fit:cover}
+.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:6px}.mc .tri{gap:1px;margin:0;border-bottom:1px solid var(--line)}.mc .tri img{border:0}
+.sc .tri img{border-radius:6px;aspect-ratio:16/9;object-fit:cover;border:1px solid var(--line)}
+.sc h3{margin:12px 6px 0;font-size:20px}
+.sc p{margin:2px 6px 0;font-size:14.5px;color:var(--soft)}
+.sc .ft{margin:12px 6px 4px;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.badge{display:inline-block;padding:3px 10px;border-radius:999px;background:var(--chip);font-size:13px;font-weight:500;color:var(--soft)}
+.badge.ok{background:#E2F2E9;color:var(--ok)}.badge.wip{background:#FBF0D9;color:var(--warn)}
+.cmp{margin-left:auto;display:inline-flex;align-items:center;gap:6px;font-size:14px}
+.minis{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:14px}
+.mc{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:13px;display:flex;flex-direction:column}
+.mc img{aspect-ratio:16/9;object-fit:cover;border-bottom:1px solid var(--line)}
+.mc b{display:block;margin:8px 10px 0;font-size:14.5px;line-height:1.4}.mc small{font-weight:400;color:var(--soft)}
+.mc p{margin:3px 10px 0;color:var(--soft);line-height:1.5}
+a.mc{text-decoration:none}.mc > b:last-child{margin-bottom:10px}
+.mc .lk{margin-top:auto;padding:8px 10px 10px;color:var(--ink)}
+.short{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.short a{display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 8px;padding:14px 16px;background:var(--bg);border:1px solid var(--line);border-radius:10px;text-decoration:none;font-weight:700}
+.short a small{grid-column:1;font-size:13px;font-weight:400;color:var(--soft);line-height:1.45}
+.short a::after{grid-row:1 / 3;grid-column:2}
+.short a::after{content:"›";color:var(--soft);font-size:20px}
+.var3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.vc{text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;font-size:14px}
+.vc img{aspect-ratio:16/9;object-fit:cover;border-bottom:1px solid var(--line);width:100%}
+.vc b{display:block;margin:10px 12px 0;font-size:16.5px}.vc p{margin:4px 12px 0;color:var(--soft);line-height:1.55}.vc p:last-child{margin-bottom:12px}
+.vc p.w{color:var(--ink)}.vc.on{border-color:var(--key);box-shadow:0 0 0 2px var(--key)}
+.sw{position:sticky;top:58px;z-index:5;background:var(--bg);padding:10px 0;margin:18px 0 0;display:flex;gap:8px 12px;align-items:center;flex-wrap:wrap;font-size:14px;border-bottom:1px solid var(--line)}
+.sw .chips button{padding:6px 14px;font-size:14px}
+@media (max-width:820px){.main4,.path{grid-template-columns:1fr}.main4 .tx b{font-size:20px}.aisteps{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr;gap:8px}.steps a{min-height:0;padding:10px 14px;font-size:16px}.steps a small{display:none}.steps a::before{width:28px;height:28px;grid-row:auto}.more{grid-template-columns:1fr 1fr 1fr;gap:8px}.more a{padding:10px 12px}.more a span{display:none}.more a b{font-size:14px;white-space:nowrap}.finder{padding:16px}.short{grid-template-columns:1fr 1fr}.short a{padding:10px 12px;font-size:14px}.var3{grid-template-columns:1fr}.sw{top:0}.sw .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;max-width:100%}.sw .chips button{white-space:nowrap}}
+.note{margin:12px 0 0;font-size:14px;color:var(--soft)}
+.empty{padding:40px 0;text-align:center;color:var(--soft)}
+table{border-collapse:collapse;width:100%;font-size:14px;background:var(--card);border-radius:10px;overflow:hidden}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{white-space:nowrap;background:var(--chip);font-weight:700}
+.tw{overflow-x:auto}
+.view{background:#111;border-radius:12px;overflow:hidden}.view iframe{display:block;width:100%;aspect-ratio:16/9;border:0;background:#111}
+.two{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;align-items:start}
+.kv{margin:0;display:grid;grid-template-columns:92px 1fr;gap:8px 12px;font-size:14.5px}.kv dt{color:var(--soft)}.kv dd{margin:0}
+.kv ul{margin:0;padding-left:1.1em}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+pre.req{white-space:pre-wrap;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;font:13.5px/1.6 var(--m);margin:10px 0 0;overflow-wrap:anywhere}
+details{background:var(--card);border:1px solid var(--line);border-radius:10px;margin:10px 0;padding:0 14px}
+summary{padding:12px 0;font-weight:700;cursor:pointer}
+.tray{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:20;background:var(--ink);color:#fff;border-radius:999px;padding:8px 10px 8px 18px;display:flex;gap:12px;align-items:center;font-size:14.5px;box-shadow:0 12px 30px -10px rgba(0,0,0,.5)}
+.tray[hidden]{display:none}.tray button{border:0;border-radius:999px;padding:8px 16px;font:700 14px var(--f);background:#fff;color:var(--ink)}
+dialog{width:min(1240px,calc(100vw - 24px));max-height:calc(100vh - 24px);padding:18px;border:0;border-radius:14px;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgba(20,22,26,.6)}
+.cmpgrid{display:grid;gap:14px}.cmpgrid .row{display:grid;grid-template-columns:140px repeat(5,1fr);gap:6px;align-items:center}
+.cmpgrid .row b{font-size:15px}.cmpgrid img{border-radius:6px;aspect-ratio:16/9;object-fit:cover;border:1px solid var(--line)}
+:focus-visible{outline:3px solid var(--key);outline-offset:2px}
+footer{margin-top:56px;font-size:13px;color:var(--soft)}
+@media (max-width:820px){.top{position:static}.top div{flex-wrap:nowrap;gap:0 14px}.brand{font-size:15px;padding:10px 0;margin-right:0;white-space:nowrap}
+  .top nav{flex-wrap:nowrap;gap:0 16px;overflow-x:auto;scrollbar-width:none;white-space:nowrap;min-width:0}.top nav::-webkit-scrollbar{display:none}.top nav a{padding:12px 2px 9px;font-size:14px}
+  html{scroll-padding-top:12px}.hero,.two{grid-template-columns:1fr}.cmpgrid .row{grid-template-columns:repeat(3,1fr)}.cmpgrid .row b{grid-column:1 / -1}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+<link rel="stylesheet" href="type/type.css">
+</head>
+<body>
+<!-- 이 파일은 scripts/gallery.py 가 만든다. 손으로 고치지 말 것 -->
+<header class="top"><div><a class="brand" href="index.html">발표 디자인 라이브러리</a><nav aria-label="메뉴"><a href="present.html" aria-current="page">발표자료</a><a href="print.html">인쇄 · 홍보물</a><a href="icons.html">아이콘</a><a href="ai.html">AI에게 맡기기</a></nav></div></header>
+<main class="wrap">
+<p class="crumb"><a href="present.html">← 발표자료 고르기</a></p><h1>제목 글자 고르기</h1><p class="lead">표지 제목 글자를 어떤 느낌으로 처리할지 <b>스타일 이름</b>으로 고릅니다. 27가지 모두 이 화면에서 실제로 그린 견본이고, 카드마다 알아보는 법 · 만드는 법 · 어울리는 자리를 적었습니다. 그대로 베끼지 말고 기법과 분위기를 빌려 쓰세요.</p>
+<div class="tstry"><label for="tstx">견본 글자 바꿔 보기</label><input id="tstx" value="가나다" maxlength="8" autocomplete="off"><button class="btn small" id="tsrs" type="button">가나다로</button><small>바꾸면 '아무 제목' 견본이 따라 바뀝니다. '가나다 전용' 둘은 한글 무료 글꼴이 없어 자모를 직접 그린 것이라, 다른 글자를 쓰려면 그 자모를 더 그려야 합니다.</small></div>
+<p class="tskey"><span><span class="tstag">아무 제목</span> 글꼴 + CSS — 제목을 바꿔도 그대로</span><span><span class="tstag h">가나다 전용</span> 자모를 직접 그린 SVG</span></p>
+<h2>1부 <small>화면과 빛, 손맛 · 9가지</small></h2><div class="tsg"><article id="acid"><div class="tsv acid" data-ts="acid" role="img" aria-label="애시드 그래픽 견본"></div><h3>애시드 그래픽<small>Acid graphic</small></h3><p>검은 바탕에 형광 초록, 녹아 일렁이는 굵은 글자</p><p class="mk"><b>만드는 법</b>굵은 고딕 + SVG 왜곡 필터(feTurbulence · feDisplacementMap) + 형광 번짐(drop-shadow)</p><p class="wh"><b>어울리는 자리</b>실험 · 도전 · 청소년 행사 표지</p><div class="ft"><span>Black Han Sans · <span class="tstag">아무 제목</span></span><button type="button" data-tscopy="표지 제목 글자를 &#x27;애시드 그래픽(Acid graphic)&#x27; 스타일로 만들어 주세요. 알아보는 법: 검은 바탕에 형광 초록, 녹아 일렁이는 굵은 글자. 만드는 법: 굵은 고딕 + SVG 왜곡 필터(feTurbulence · feDisplacementMap) + 형광 번짐(drop-shadow). 견본: https://szxv7704-dot.github.io/design-reference-gallery/type.html#acid">AI 요청문 복사</button></div></article><article id="glitch"><div class="tsv glitch" data-ts="glitch" role="img" aria-label="글리치 견본"></div><h3>글리치<small>Glitch</small></h3><p>빨강 · 청록 두 겹이 어긋나며 끊기는 화면 오류</p><p class="mk"><b>만드는 법</b>같은 글자 두 겹(::before · ::after)을 좌우로 밀고 가로 띠로 잘라(clip-path) 번갈아 보이기</p><p class="wh"><b>어울리는 자리</b>디지털 전환 · AI · 정보 보안</p><div class="ft"><span>Black Han Sans · <span class="tstag">아무 제목</span></span><button type="button" data-tscopy="표지 제목 글자를 &#x27;글리치(Glitch)&#x27; 스타일로 만들어 주세요. 알아보는 법: 빨강 · 청록 두 겹이 어긋나며 끊기는 화면 오류. 만드는 법: 같은 글자 두 겹(::before · ::after)을 좌우로 밀고 가로 띠로 잘라(clip-path) 번갈아 보이기. 견본: https://szxv7704-dot.github.io/design-reference-gallery/type.html#glitch">AI 요청문 복사</button></div></article><article id="inflate"><div class="tsv inflate" data-ts="inflate" role="img" aria-label="인플레이트 3D 견본"></div><h3>인플레이트 3D<small>Inflated 3D</small></h3><p>풍선처럼 빵빵하게 부푼 말랑한 글자</p><p class="mk"><b>만드는 법</b>둥글고 굵은 서체 + 위는 밝고 아래는 진한 그라데이션(background-clip:text) + 아래 그림자</p><p class="wh"><b>어울리는 자리</b>유아 · 놀이 · 축제</p><div class="ft"><span>Bagel Fat One · <span class="tstag">아무 제목</span></span><button type="button" data-tscopy="표지 제목 글자를 &#x27;인플레이트 3D(Inflated 3D)&#x27; 스타일로 만들어 주세요. 알아보는 법: 풍선처럼 빵빵하게 부푼 말랑한 글자. 만드는 법: 둥글고 굵은 서체 + 위는 밝고 아래는 진한 그라데이션(background-clip:text) + 아래 그림자. 견본: https://szxv7704-dot.github.io/design-reference-gallery/type.html#inflate">AI 요청문 복사</button></div></article><article id="bauhaus"><div class="tsv bauhaus" data-ts="bauhaus" role="img" aria-label="바우하우스 견본"></div><h3>바우하우스<small>Bauhaus</small></h3><p>빨강 원 · 파랑 네모 · 노랑 세모와 굵은 선 위의 글자</p><p class="mk"><b>만드는 법</b>기본 도형 셋을 글자 뒤에 겹쳐 놓고 굵은 가로선 하나</p><p class="wh"><b>어울리는 자리</b>기초 · 설계 · 구조를 말하는 발표</p><div class="ft"><span>Do Hyeon · <span class="tstag">아무 제목</span></span><button type="button" data-tscopy="표지 제목 글자를 &#x27;바우하우스(Bauhaus)&#x27; 스타일로 만들어 주세요. 알아보는 법: 빨강 원 · 파랑 네모 · 노랑 세모와 굵은 선 위의 글자. 만드는 법: 기본 도형 셋을 글자 뒤에 겹쳐 놓고 굵은 가로선 하나. 견본: https://szxv7704-dot.github.io/design-reference-gallery/type.html#bauhaus">AI 요청문 복사</button></div></article><article id="deco"><div class="tsv deco" data-ts="deco" role="img" aria-label="아르데코 견본"></div><h3>아르데코<small>Art deco</small></h3><p>굵은 기둥과 머리카락 같은 선의 대비, 금색 햇살</p><p class="mk"><b>만드는 법</b>자모를 굵은 면과 가는 선으로 나눠 그리고(SVG) 끝에 마름모, 굵은 면 속에 가는 선 한 줄, 바탕에 방사선</p><p class="wh"><b>어울리는 자리</b>기념식 · 시상 · 개교 기념</p><div class="ft"><span>자모 직접 그림 · <span class="tstag h">가나다 전용</span></span><button type="button" data-tscopy="표지 제목 글자를 &#x27;아르데코(Art deco)&#x27; 스타일로 만들어 주세요. 알아보는 법: 굵은 기둥과 머리카락 같은 선의 대비, 금색 햇살. 만드는 법: 자모를 굵은 면과 가는 선으로 나눠 그리고(SVG) 끝에 마름모, 굵은 면 속에 가는 선 한 줄, 바탕에 방사선. 견본: https://szxv7704-dot.github.io/design-reference-gallery/type.html#deco">AI 요청문 복사</button></div></article><article id="outline"><div class="tsv outline" data-ts="outline" role="img" aria-label="아웃라인 견본"></div><h3>아웃라인<small>Outline</small></h3><p>속을 비운 테두리 글자를 겹겹이, 마지막 줄만 채움</p><p class="mk"><b>만드는 법</b>테두리만 남긴 글자(-webkit-text-stroke)를 세 줄 반복하고 장평을 줄임</p><p class="wh"><b>어울리는 자리</b>반복 · 강조 · 구호</p><div class="ft"><span>Black Han Sans · <span class="tstag">아무 제목</span></span><button type="button" data-tscopy="표지 제목 글자를 &#x27;아웃라인(Outline)&#x27; 스타일로 만들어 주세요. 알아보는 법: 속을 비운 테두리 글자를 겹겹이, 마지막 줄만 채움. 만드는 법: 테두리만 남긴 글자(-webkit-text-stroke)를 세 줄 반복하고 장평을 줄임. 견본: https://szxv7704-dot.github.io/design-reference-gallery/type.html#outline">AI 요청문 복사</button></div></article><article id="mono"><div class="tsv mono" data-ts="mono" role="img" aria-label="모노스페이스 견본"></div><h3>모노스페이스<small>Monospace</small></h3><p>터미널 창, 같은 폭 글자와 깜빡이는 커서</p><p class="mk"><b>만드는 법</b>고정폭 서체 + 창 점 셋 + 명령 줄 + 블록 커서 깜빡임</p><p class="wh"><b>어울리는 자리</b>디지털 · 코딩 · 업무 자동화 연수</p><div class="ft"><span>Nanum Gothic Coding · <span class="tstag">아무 제목</span></span><button type="button" data-tscopy="표지 제목 글자를 &#x27;모노스페이스(Monospace)&#x27; 스타일로 만들어 주세요. 알아보는 법: 터미널 창, 같은 폭 글자와 깜빡이는 커서. 만드는 법: 고정폭 서체 + 창 점 셋 + 명령 줄 + 블록 커서 깜빡임. 견본: https://szxv7704-dot.github.io/design-reference-gallery/type.html#mono">AI 요청문 복사</button></div></article><article id="hand"><div class="tsv hand" data-ts="hand" role="img" aria-label="핸드레터링 견본"></div><h3>핸드레터링<small>Hand lettering</small></h3><p>손으로 쓴 획에 밑줄 한 번 휙</p><p class="mk"><b>만드는 법</b>손글씨 서체를 살짝 기울이고, 붓 획 밑줄(SVG 곡선) · 작은 하트</p><p class="wh"><b>어울리는 자리</b>감사 · 소감 · 학부모 대상</p><div class="ft"><span>Nanum Pen Script · <span class="tstag">아무 제목</span></span><button type="button" data-tscopy="표지 제목 글자를 &#x27;핸드레터링(Hand lettering)&#x27; 스타일로 만들어 주세요. 알아보는 법: 손으로 쓴 획에 밑줄 한 번 휙. 만드는 법: 손글씨 서체를 살짝 기울이고, 붓 획 밑줄(SVG 곡선) · 작은 하트. 견본: https://szxv7704-dot.github.io/design-reference-gallery/type.html#hand">AI 요청문 복사</button></div></article><article id="minimal"><div class="tsv minimal" data-ts="minimal" role="img" aria-label="미니멀 견본"></div><h3>미니멀<small>Minimal</small></h3><p>가늘게, 넓게 띄우고, 장식은 선 하나</p><p class="mk"><b>만드는 법</b>가는 굵기 + 큰 자간 + 짧은 가로선, 색은 무채색</p><p class="wh"><b>어울리는 자리</b>차분한 보고 · 비전 · 철학</p><div class="ft"><span>IBM Plex Sans KR 300 · <span class="tstag">아무 제목</span></span><button type="button" data-tscopy="표지 제목 글자를 &#x27;미니멀(Minimal)&#x27; 스타일로 만들어 주세요. 알아보는 법: 가늘게, 넓게 띄우고, 장식은 선 하나. 만드는 법: 가는 굵기 + 큰 자간 + 짧은 가로선, 색은 무채색. 견본: https://szxv7704-dot.github.io/design-reference-gallery/type.html#minimal">AI 요청문 복사</button></div></article></div>
+<h2>2부 <small>레이아웃이 글자를 끌고 가는 스타일 · 9가지</small></h2><div class="tsg"><article id="brutal"><div class="tsv brutal" data-ts="brutal" role="img" aria-label="브루탈리즘 견본"></div><h3>브루탈리즘<small>Brutalism</small></h3><p>굵은 글자를 화면 밖까지 꽉 채우기</p><p class="mk"><b>만드는 법</b>아주 큰 글자 두 겹을 화면 가장자리에서 잘리게 놓고, 작은 고정폭 메모</p><p class="wh"><b>어울리는 자리</b>강한 문제 제기 · 캠페인</p><div class="ft"><span>Black Han Sans · <span class="tstag">아무 제목</span></span><button type="button" data-tscopy="표지 제목 글자를 &#x27;브루탈리즘(Brutalism)&#x27; 스타일로 만들어 주세요. 알아보는 법: 굵은 글자를 화면 밖까지 꽉 채우기. 만드는 법: 아주 큰 글자 두 겹을 화면 가장자리에서 잘리게 놓고, 작은 고정폭 메모. 견본: https://szxv7704-dot.github.io/design-reference-gallery/type.html#brutal">AI 요청문 복사</button></div></article><article id="neo"><div class="tsv neo" data-ts="neo" role="img" aria-label="네오 브루탈리즘 견본"></div><h3>네오 브루탈리즘<small>Neo-brutalism</small></h3><p>두꺼운 검은 테두리와 번짐 없는 딱딱한 그림자</p><p class="mk"><b>만드는 법</b>굵은 테두리 + 그림자(box-shadow x y 0) + 원색 상자를 살짝 기울임</p><p class="wh"><b>어울리는 자리</b>홍보 · 공모 · 참여 안내</p><div class="ft"><span>Black Han Sans · <span class="tstag">아무 제목</span></span><button type="button" data-tscopy="표지 제목 글자를 &#x27;네오 브루탈리즘(Neo-brutalism)&#x27; 스타일로 만들어 주세요. 알아보는 법: 두꺼운 검은 테두리와 번짐 없는 딱딱한 그림자. 만드는 법: 굵은 테두리 + 그림자(box-shadow x y 0) + 원색 상자를 살짝 기울임. 견본: https://szxv7704-dot.github.io/design-reference-gallery/type.html#neo">AI 요청문 복사</button></div></article><article id="swiss"><div class="tsv swiss" data-ts="swiss" role="img" aria-label="스위스 스타일 견본"></div><h3>스위스 스타일<small>Swiss style</small></h3><p>격자선 위 왼쪽 정렬, 빨간 띠 하나</p><p class="mk"><b>만드는 법</b>가로 격자 + 왼쪽 맞춤 굵은 고딕 + 빨간 세로 띠 + 작은 설명 두 줄</p><p class="wh"><b>어울리는 자리</b>정책 · 통계 보고</p><div class="ft"><span>Gothic A1 900 · <span class="tstag">아무 제목</span></span><button type="button" data-tscopy="표지 제목 글자를 &#x27;스위스 스타일(Swiss style)&#x27; 스타일로 만들어 주세요. 알아보는 법: 격자선 위 왼쪽 정렬, 빨간 띠 하나. 만드는 법: 가로 격자 + 왼쪽 맞춤 굵은 고딕 + 빨간 세로 띠 + 작은 설명 두 줄. 견본: https://szxv7704-dot.github.io/design-reference-gallery/type.html#swiss">AI 요청문 복사</button></div></article><article id="editorial"><div class="tsv editorial" data-ts="editorial" role="img" aria-label="에디토리얼 견본"></div><h3>에디토리얼<small>Editorial</small></h3><p>잡지 표지 같은 굵은 명조, 한 글자만 기울여 색</p><p class="mk"><b>만드는 법</b>굵은 명조 + 위 가는 선 + 한 글자만 색 · 기울임 + 호수 표시</p><p class="wh"><b>어울리는 자리</b>소식지 · 성과 보고</p><div class="ft"><span>Nanum Myeongjo 800 · <span class="tstag">아무 제목</span></span><button type="button" data-tscopy="표지 제목 글자를 &#x27;에디토리얼(Editorial)&#x27; 스타일로 만들어 주세요. 알아보는 법: 잡지 표지 같은 굵은 명조, 한 글자만 기울여 색. 만드는 법: 굵은 명조 + 위 가는 선 + 한 글자만 색 · 기울임 + 호수 표시. 견본: https://szxv7704-dot.github.io/design-reference-gallery/type.html#editorial">AI 요청문 복사</button></div></article><article id="chunky"><div class="tsv chunky" data-ts="chunky" role="img" aria-label="청키 견본"></div><h3>청키<small>Chunky</small></h3><p>뭉툭하고 두툼한 덩어리 글자</p><p class="mk"><b>만드는 법</b>아주 굵은 서체 + 같은 계열의 진한 그림자를 아래로</p><p class="wh"><b>어울리는 자리</b>어린이 · 체육 · 축제</p><div class="ft"><span>Gasoek One · <span class="tstag">아무 제목</span></span><button type="button" data-tscopy="표지 제목 글자를 &#x27;청키(Chunky)&#x27; 스타일로 만들어 주세요. 알아보는 법: 뭉툭하고 두툼한 덩어리 글자. 만드는 법: 아주 굵은 서체 + 같은 계열의 진한 그림자를 아래로. 견본: https://szxv7704-dot.github.io/design-reference-gallery/type.html#chunky">AI 요청문 복사</button></div></article><article id="groovy"><div class="tsv groovy" data-ts="groovy" role="img" aria-label="레트로 그루비 견본"></div><h3>레트로 그루비<small>Retro groovy</small></h3><p>70년대 동심원 바탕에 물결치는 글자</p><p class="mk"><b>만드는 법</b>동심원 줄무늬 바탕 + 글자마다 높이 · 기울기를 다르게 + 두 겹 그림자</p><p class="wh"><b>어울리는 자리</b>레트로 행사 · 추억 · 동문</p><div class="ft"><span>Bagel Fat One · <span class="tstag">아무 제목</span></span><button type="button" data-tscopy="표지 제목 글자를 &#x27;레트로 그루비(Retro groovy)&#x27; 스타일로 만들어 주세요. 알아보는 법: 70년대 동심원 바탕에 물결치는 글자. 만드는 법: 동심원 줄무늬 바탕 + 글자마다 높이 · 기울기를 다르게 + 두 겹 그림자. 견본: https://szxv7704-dot.github.io/design-reference-gallery/type.html#groovy">AI 요청문 복사</button></div></article><article id="y2k"><div class="tsv y2k" data-ts="y2k" role="img" aria-label="Y2K 크롬 견본"></div><h3>Y2K 크롬<small>Y2K chrome</small></h3><p>거울처럼 반사되는 은빛 금속 글자</p><p class="mk"><b>만드는 법</b>흰 → 회청 → 흰 줄무늬 그라데이션을 글자에 오려 넣고 기울임 + 반짝 별</p><p class="wh"><b>어울리는 자리</b>미래 · 혁신 · 첫 출발</p><div class="ft"><span>Orbit · <span class="tstag">아무 제목</span></span><button type="button" data-tscopy="표지 제목 글자를 &#x27;Y2K 크롬(Y2K chrome)&#x27; 스타일로 만들어 주세요. 알아보는 법: 거울처럼 반사되는 은빛 금속 글자. 만드는 법: 흰 → 회청 → 흰 줄무늬 그라데이션을 글자에 오려 넣고 기울임 + 반짝 별. 견본: https://szxv7704-dot.github.io/design-reference-gallery/type.html#y2k">AI 요청문 복사</button></div></article><article id="pixel"><div class="tsv pixel" data-ts="pixel" role="img" aria-label="픽셀 견본"></div><h3>픽셀<small>Pixel</small></h3><p>오락실 화면처럼 네모 점으로 찍힌 글자</p><p class="mk"><b>만드는 법</b>글자를 작은 판에 그린 뒤 점마다 네모 블록으로 키움(캔버스) + 주사선</p><p class="wh"><b>어울리는 자리</b>게임화 · 퀘스트형 연수</p><div class="ft"><span>Black Han Sans → 점 · <span class="tstag">아무 제목</span></span><button type="button" data-tscopy="표지 제목 글자를 &#x27;픽셀(Pixel)&#x27; 스타일로 만들어 주세요. 알아보는 법: 오락실 화면처럼 네모 점으로 찍힌 글자. 만드는 법: 글자를 작은 판에 그린 뒤 점마다 네모 블록으로 키움(캔버스) + 주사선. 견본: https://szxv7704-dot.github.io/design-reference-gallery/type.html#pixel">AI 요청문 복사</button></div></article><article id="kinetic"><div class="tsv kinetic" data-ts="kinetic" role="img" aria-label="키네틱 견본"></div><h3>키네틱<small>Kinetic</small></h3><p>글자가 늘었다 줄었다 움직임</p><p class="mk"><b>만드는 법</b>글자마다 늘이고 줄이는 움직임을 차례로 늦춰 물결처럼</p><p class="wh"><b>어울리는 자리</b>오프닝 · 전환 장</p><div class="ft"><span>Black Han Sans · <span class="tstag">아무 제목</span></span><button type="button" data-tscopy="표지 제목 글자를 &#x27;키네틱(Kinetic)&#x27; 스타일로 만들어 주세요. 알아보는 법: 글자가 늘었다 줄었다 움직임. 만드는 법: 글자마다 늘이고 줄이는 움직임을 차례로 늦춰 물결처럼. 견본: https://szxv7704-dot.github.io/design-reference-gallery/type.html#kinetic">AI 요청문 복사</button></div></article></div>
+<h2>3부 <small>재료와 질감으로 알아보는 글자 · 9가지</small></h2><div class="tsg"><article id="neon"><div class="tsv neon" data-ts="neon" role="img" aria-label="네온 사인 견본"></div><h3>네온 사인<small>Neon sign</small></h3><p>어두운 벽에 빛나는 유리관, 가끔 깜빡</p><p class="mk"><b>만드는 법</b>밝은 글자 + 여러 겹 빛 번짐(text-shadow) + 짧은 깜빡임</p><p class="wh"><b>어울리는 자리</b>야간 행사 · 축제 · 마무리</p><div class="ft"><span>Do Hyeon · <span class="tstag">아무 제목</span></span><button type="button" data-tscopy="표지 제목 글자를 &#x27;네온 사인(Neon sign)&#x27; 스타일로 만들어 주세요. 알아보는 법: 어두운 벽에 빛나는 유리관, 가끔 깜빡. 만드는 법: 밝은 글자 + 여러 겹 빛 번짐(text-shadow) + 짧은 깜빡임. 견본: https://szxv7704-dot.github.io/design-reference-gallery/type.html#neon">AI 요청문 복사</button></div></article><article id="graffiti"><div class="tsv graffiti" data-ts="graffiti" role="img" aria-label="그래피티 견본"></div><h3>그래피티<small>Graffiti</small></h3><p>벽에 뿌린 스프레이와 흘러내린 물감</p><p class="mk"><b>만드는 법</b>붓 서체 기울임 + 청록 · 검정 두 겹 그림자 + 흘러내린 물감 줄기</p><p class="wh"><b>어울리는 자리</b>청소년 · 거리 · 자유</p><div class="ft"><span>Dokdo · <span class="tstag">아무 제목</span></span><button type="button" data-tscopy="표지 제목 글자를 &#x27;그래피티(Graffiti)&#x27; 스타일로 만들어 주세요. 알아보는 법: 벽에 뿌린 스프레이와 흘러내린 물감. 만드는 법: 붓 서체 기울임 + 청록 · 검정 두 겹 그림자 + 흘러내린 물감 줄기. 견본: https://szxv7704-dot.github.io/design-reference-gallery/type.html#graffiti">AI 요청문 복사</button></div></article><article id="black"><div class="tsv black" data-ts="black" role="img" aria-label="블랙레터 견본"></div><h3>블랙레터<small>Blackletter</small></h3><p>넓은 펜촉으로 꺾어 쓴 중세 필사본 획</p><p class="mk"><b>만드는 법</b>펜촉 각도(45°)대로 획을 평행사변형으로 그리고(SVG) 첫 자음만 붉게, 마름모 장식</p><p class="wh"><b>어울리는 자리</b>전통 · 역사 · 인증서</p><div class="ft"><span>자모 직접 그림 · <span class="tstag h">가나다 전용</span></span><button type="button" data-tscopy="표지 제목 글자를 &#x27;블랙레터(Blackletter)&#x27; 스타일로 만들어 주세요. 알아보는 법: 넓은 펜촉으로 꺾어 쓴 중세 필사본 획. 만드는 법: 펜촉 각도(45°)대로 획을 평행사변형으로 그리고(SVG) 첫 자음만 붉게, 마름모 장식. 견본: https://szxv7704-dot.github.io/design-reference-gallery/type.html#black">AI 요청문 복사</button></div></article><article id="stencil"><div class="tsv stencil" data-ts="stencil" role="img" aria-label="스텐실 견본"></div><h3>스텐실<small>Stencil</small></h3><p>상자에 찍힌 듯 가운데가 끊어진 글자</p><p class="mk"><b>만드는 법</b>굵은 글자 가운데를 가로로 비우는 마스크 + 점선 틀 + 상자 표기</p><p class="wh"><b>어울리는 자리</b>안전 · 점검 · 현장</p><div class="ft"><span>Black Han Sans · <span class="tstag">아무 제목</span></span><button type="button" data-tscopy="표지 제목 글자를 &#x27;스텐실(Stencil)&#x27; 스타일로 만들어 주세요. 알아보는 법: 상자에 찍힌 듯 가운데가 끊어진 글자. 만드는 법: 굵은 글자 가운데를 가로로 비우는 마스크 + 점선 틀 + 상자 표기. 견본: https://szxv7704-dot.github.io/design-reference-gallery/type.html#stencil">AI 요청문 복사</button></div></article><article id="comic"><div class="tsv comic" data-ts="comic" role="img" aria-label="코믹 팝아트 견본"></div><h3>코믹 팝아트<small>Comic pop art</small></h3><p>망점 바탕, 터지는 폭발 말풍선, 느낌표</p><p class="mk"><b>만드는 법</b>반복 망점(radial-gradient) + 별 모양 폭발 + 검은 테두리 기울인 글자</p><p class="wh"><b>어울리는 자리</b>깜짝 발표 · 퀴즈</p><div class="ft"><span>Black Han Sans · <span class="tstag">아무 제목</span></span><button type="button" data-tscopy="표지 제목 글자를 &#x27;코믹 팝아트(Comic pop art)&#x27; 스타일로 만들어 주세요. 알아보는 법: 망점 바탕, 터지는 폭발 말풍선, 느낌표. 만드는 법: 반복 망점(radial-gradient) + 별 모양 폭발 + 검은 테두리 기울인 글자. 견본: https://szxv7704-dot.github.io/design-reference-gallery/type.html#comic">AI 요청문 복사</button></div></article><article id="collage"><div class="tsv collage" data-ts="collage" role="img" aria-label="콜라주 견본"></div><h3>콜라주<small>Cutout collage</small></h3><p>잡지에서 한 글자씩 오려 붙이기</p><p class="mk"><b>만드는 법</b>글자마다 다른 서체 · 바탕 · 기울기 + 테이프 조각</p><p class="wh"><b>어울리는 자리</b>동아리 · 창작 · 참여형</p><div class="ft"><span>글자마다 4종 · <span class="tstag">아무 제목</span></span><button type="button" data-tscopy="표지 제목 글자를 &#x27;콜라주(Cutout collage)&#x27; 스타일로 만들어 주세요. 알아보는 법: 잡지에서 한 글자씩 오려 붙이기. 만드는 법: 글자마다 다른 서체 · 바탕 · 기울기 + 테이프 조각. 견본: https://szxv7704-dot.github.io/design-reference-gallery/type.html#collage">AI 요청문 복사</button></div></article><article id="extrude"><div class="tsv extrude" data-ts="extrude" role="img" aria-label="3D 입체 견본"></div><h3>3D 입체<small>3D extrude</small></h3><p>옆면이 길게 뽑혀 나온 입체 글자</p><p class="mk"><b>만드는 법</b>같은 방향 그림자를 한 칸씩 여러 겹 쌓기</p><p class="wh"><b>어울리는 자리</b>큰 숫자 · 성과 강조</p><div class="ft"><span>Black Han Sans · <span class="tstag">아무 제목</span></span><button type="button" data-tscopy="표지 제목 글자를 &#x27;3D 입체(3D extrude)&#x27; 스타일로 만들어 주세요. 알아보는 법: 옆면이 길게 뽑혀 나온 입체 글자. 만드는 법: 같은 방향 그림자를 한 칸씩 여러 겹 쌓기. 견본: https://szxv7704-dot.github.io/design-reference-gallery/type.html#extrude">AI 요청문 복사</button></div></article><article id="grad"><div class="tsv grad" data-ts="grad" role="img" aria-label="그라데이션 견본"></div><h3>그라데이션<small>Gradient</small></h3><p>보라에서 분홍으로 번지는 빛 글자</p><p class="mk"><b>만드는 법</b>글자 모양으로 그라데이션 오려 내기(background-clip:text) + 빛 번짐</p><p class="wh"><b>어울리는 자리</b>미래 · 꿈 · 비전</p><div class="ft"><span>Gothic A1 900 · <span class="tstag">아무 제목</span></span><button type="button" data-tscopy="표지 제목 글자를 &#x27;그라데이션(Gradient)&#x27; 스타일로 만들어 주세요. 알아보는 법: 보라에서 분홍으로 번지는 빛 글자. 만드는 법: 글자 모양으로 그라데이션 오려 내기(background-clip:text) + 빛 번짐. 견본: https://szxv7704-dot.github.io/design-reference-gallery/type.html#grad">AI 요청문 복사</button></div></article><article id="emboss"><div class="tsv emboss" data-ts="emboss" role="img" aria-label="엠보싱 견본"></div><h3>엠보싱<small>Emboss</small></h3><p>바탕과 같은 색, 빛과 그림자로만 도드라짐</p><p class="mk"><b>만드는 법</b>글자색 = 바탕색, 왼쪽 위 흰 그림자 + 오른쪽 아래 어두운 그림자</p><p class="wh"><b>어울리는 자리</b>차분한 공식 행사 · 인증</p><div class="ft"><span>Black Han Sans · <span class="tstag">아무 제목</span></span><button type="button" data-tscopy="표지 제목 글자를 &#x27;엠보싱(Emboss)&#x27; 스타일로 만들어 주세요. 알아보는 법: 바탕과 같은 색, 빛과 그림자로만 도드라짐. 만드는 법: 글자색 = 바탕색, 왼쪽 위 흰 그림자 + 오른쪽 아래 어두운 그림자. 견본: https://szxv7704-dot.github.io/design-reference-gallery/type.html#emboss">AI 요청문 복사</button></div></article></div>
+<p class="note">스타일 목록은 인스타그램 uxwoodytips '글자 스타일 9가지' 1~3부를 참고했고, 견본은 원본 이미지 없이 한글 글꼴과 CSS · SVG로 새로 만들었습니다.</p><script src="type/type.js" defer></script>
+<footer>모든 기관명 · 수치 · 사례는 가상 예시입니다. 새 발표에 그대로 가져오지 마세요. 사진은 AI로 만든 것이고, 글꼴은 모두 SIL Open Font License 1.1(<a href="fonts/LICENSES.md">저작권 고지</a>).</footer>
+</main>
+<script>
+document.addEventListener('click', async e => {
+  const b = e.target.closest('[data-copy]'); if (!b) return;
+  const t = document.getElementById(b.dataset.copy).textContent, old = b.textContent;
+  try { await navigator.clipboard.writeText(t); b.textContent = '요청문을 복사했습니다 — AI 대화창에 붙여 넣으세요'; }
+  catch (err) { const r = document.createRange(); r.selectNodeContents(document.getElementById(b.dataset.copy)); getSelection().removeAllRanges(); getSelection().addRange(r); b.textContent = '아래 글을 직접 복사하세요'; }
+  setTimeout(() => { b.textContent = old; }, 2600);
+});
+</script>
+</body>
+</html>
