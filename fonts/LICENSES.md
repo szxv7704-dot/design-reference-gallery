@@ -13,14 +13,17 @@
 | 글꼴(파일 이름) | 굵기 | 저작권 (파일 안 표기) | 예약 이름 | 파일 안 라이선스 표기 |
 |---|---|---|---|---|
 | Archivo | 500 · 700 · 800 · 900 | Copyright 2020 The Archivo Project Authors (https://github.com/Omnibus-Type/Archivo) | — | SIL OFL 1.1 |
+| BagelFatOne | 400 | Copyright 2022 The Bagel Fat Project Authors (https://github.com/JAMO-TYPEFACE/BagelFat) | — | SIL OFL 1.1 |
 | BarlowCondensed | 500 · 700 | Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) | — | SIL OFL 1.1 |
 | BlackHanSans | 400 | Copyright 2015 The Black Han Sans Project Authors (https://github.com/zesstype/Black-Han-Sans) | — | SIL OFL 1.1 |
 | DoHyeon | 400 | Copyright 2018 The Do Hyeon Project Authors | — | SIL OFL 1.1 |
+| Dokdo | 400 | Copyright (c) 2005-2017 FONTRIX. All Rights Reserved. | — | SIL OFL 1.1 |
 | DotGothic16 | 400 | Copyright 2020 The DotGothic16 Project Authors (https://github.com/fontworks-fonts/DotGothic16/) | — | SIL OFL 1.1 |
 | EBGaramondItalic | 400 | Copyright 2017 The EB Garamond Project Authors (https://github.com/octaviopardo/EBGaramond12) | — | SIL OFL 1.1 |
 | Fredoka | 500 · 600 · 700 | Copyright 2016 The Fredoka Project Authors (https://github.com/hafontia/Fredoka-One) | — | SIL OFL 1.1 |
 | Gaegu | 700 | Copyright 2018 The Gaegu Project Authors | — | SIL OFL 1.1 |
 | Galmuri11 | 400 · 700 | Copyright (c) 2019-2025 Lee Minseo (quiple@quiple.dev) | — | SIL OFL 1.1 |
+| GasoekOne | 400 | Copyright 2022 The Gasoek Project Authors (https://github.com/JAMO-TYPEFACE/Gasoek) | — | SIL OFL 1.1 |
 | GothicA1 | 300 · 400 · 500 · 600 · 700 · 800 · 900 | (C) Copyright HanYang I&C Co.,Ltd. All rights reserved. | — | SIL OFL 1.1 |
 | GowunBatang | 400 · 700 | Copyright 2021 The Gowun Batang Project Authors (https://github.com/yangheeryu/Gowun-Batang) | — | SIL OFL 1.1 |
 | GowunDodum | 400 | Copyright 2021 The Gowun Dodum Project Authors (https://github.com/yangheeryu/Gowun-Dodum) | — | SIL OFL 1.1 |
