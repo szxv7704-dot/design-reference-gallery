@@ -464,3 +464,84 @@ body{overflow:hidden;word-break:keep-all;overflow-wrap:break-word;-webkit-font-s
 .slide iframe.live,.slide.ref .r-win iframe.live{pointer-events:auto}
 .live-tip{position:fixed;left:50%;bottom:56px;transform:translateX(-50%);padding:8px 14px;border-radius:6px;background:rgba(0,0,0,.72);color:#fff;font:500 14px/1.4 system-ui,sans-serif;opacity:0;pointer-events:none;transition:opacity .2s;z-index:10}.live-tip.on{opacity:1}
 @media print{.live-tip{display:none}}
+/* 빌려 온 본문: 기존 본문 장표(light/번호.html)를 이 표지의 색 · 글꼴로 띄우는 16:9 창 */
+.slide.ref .r-win{flex:1;min-height:0;display:flex;justify-content:center;align-items:center;container-type:size}.slide.ref .r-win iframe{width:min(100cqw,177.78cqh);height:min(100cqh,56.25cqw);border:0;pointer-events:none;background:var(--ds-bg);box-sizing:border-box}
+
+/* ── 이 표지의 고유 장치(src/covers/38.css) ── */
+/* #38 열섬 육각 지형 — 표지의 장치를 본문 틀로
+   표지의 말: 열섬이 심한 칸일수록 진하고, 걸어서 5분 안에 쉼터가 없는 고위험 칸은 위로 솟는다. 쉼터를 옮기고 더할 때마다 솟은 칸이 꺼지고 오른쪽 숫자가 오른다.
+   본문 틀: 고정폭 머리말(청록 굵은 기관명 · 회색 절 번호) · 굵은 제목과 청록 숫자 · 검은 단계 칩 'n/4 · …' · 지형 + 오른쪽 세로줄 패널(물음 · 큰 숫자 · 비교 막대 · 범례) · 고정폭 '1칸 ≈ 300m'.
+   지형 그림은 표지 렌더러에서 단계마다 떠낸 SVG(covers/img/38-s0~s4.svg, scripts/cover38_states.js)만 쓴다. 장이 열리면 비교 막대가 차오른다. */
+:root{--hx-paper:#FBFCFA;--hx-ink:#17201D;--hx-sub:#5B6661;--hx-line:#DCE3DE;--hx-teal:#0E8C88;--hx-teal-d:#075E5B;--hx-water:#CFE6F0;--hx-bar:#E7ECE8;
+  --hx-h0:#E6EBE4;--hx-h1:#F7DDB0;--hx-h2:#F4A660;--hx-h3:#E2553A;--ds-radius:0px;--ds-shadow:none}
+.slide:not(.c-orig){background:var(--hx-paper);color:var(--hx-ink)}
+.slide:not(.c-orig)::before{content:none}
+.s-body{inset:72px 100px 108px;gap:22px}
+.kicker{padding:0;background:none;font:400 25px/1.3 var(--ds-font-num);letter-spacing:.08em;color:var(--hx-sub);white-space:nowrap}
+.kicker b{color:var(--hx-teal);font-weight:600}
+.title{font:700 60px/1.28 var(--ds-font-title);letter-spacing:-.02em;color:var(--hx-ink);max-width:1700px}
+.title em{font-style:normal;color:var(--hx-teal)}
+.page-no{right:100px;bottom:50px;font:500 22px/1 var(--ds-font-num);color:var(--hx-sub)}
+.src{left:100px;bottom:50px;font-size:22px;color:var(--hx-sub)}
+.org{position:absolute;left:100px;bottom:50px;margin:0;font:400 22px/1 var(--ds-font-num);letter-spacing:.06em;color:var(--hx-sub)}.org b{color:var(--hx-teal);font-weight:600}
+.slide:has(.src) .org{display:none}
+.slide .dev{display:none}
+.slide.ref .r-win iframe{border:1.5px solid var(--hx-line)}
+
+/* ── 지형 + 패널(이 표지만의 부품) ───────────────────────── */
+.hx-bd{display:grid;grid-template-columns:1fr 560px;gap:56px;min-height:0}
+.hx-mp{position:relative;min-height:0;display:flex;align-items:center;justify-content:center}
+.hx-mp img{display:block;width:100%;height:100%;object-fit:contain}
+.hx-chip{position:absolute;left:0;top:0;padding:10px 18px;background:var(--hx-ink);color:#fff;font:500 25px/1 var(--ds-font-num);letter-spacing:.06em;white-space:nowrap}
+.hx-pn{display:flex;flex-direction:column;gap:22px;padding-left:44px;border-left:1.5px solid var(--hx-line);min-height:0}
+.hx-q{margin:0;font:400 27px/1.45 var(--ds-font-body);color:var(--hx-sub)}
+.hx-big{font:700 150px/.92 var(--ds-font-title);letter-spacing:-.04em;color:var(--hx-ink);font-variant-numeric:tabular-nums}
+.hx-big small{font-size:64px;margin-left:4px;letter-spacing:0}
+.hx-big.t{color:var(--hx-teal)}
+.hx-rows{display:flex;flex-direction:column;gap:14px}
+.hx-rows > div{display:grid;grid-template-columns:170px 1fr 92px;align-items:center;gap:16px;font:400 26px/1.2 var(--ds-font-body);color:var(--hx-sub)}
+.hx-rows > div.on{color:var(--hx-ink);font-weight:600}
+.hx-rows i{display:block;height:18px;background:var(--hx-bar);position:relative;overflow:hidden}
+.hx-rows i::after{content:"";position:absolute;left:0;top:0;bottom:0;width:calc(var(--v,0) * 1%);background:var(--hx-teal)}
+.hx-rows b{font:500 26px/1 var(--ds-font-num);text-align:right;font-weight:inherit}
+.hx-lg{display:flex;flex-direction:column;gap:12px;margin-top:auto;padding-top:20px;border-top:1.5px solid var(--hx-line);font:400 23px/1.3 var(--ds-font-body);color:var(--hx-sub)}
+.hx-lg > div{display:flex;align-items:center;gap:14px}
+.hx-ramp{display:flex;gap:4px}.hx-ramp i{width:34px;height:20px}
+.hx-sym{width:46px;height:28px;flex:none}
+/* 패널 아래 목록: 옮긴 자리 · 새 자리 */
+.hx-ls{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;border-top:1.5px solid var(--hx-line)}
+.hx-ls li{display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:baseline;padding:9px 0;border-bottom:1px solid var(--hx-line);font:400 24px/1.35 var(--ds-font-body)}
+.hx-ls li::before{content:attr(data-n);font:500 22px/1 var(--ds-font-num);color:var(--hx-teal)}
+.hx-ls li.add::before{content:"◆";color:var(--hx-teal-d)}
+.hx-ls li s{text-decoration:none;color:var(--hx-sub)}.hx-ls li s::after{content:" → ";color:var(--hx-teal)}
+@keyframes hx-fill{from{width:0}}
+.slide.is-on .hx-rows i::after{animation:hx-fill .9s .25s cubic-bezier(.3,.7,.3,1) both}
+
+/* 2장: 네 단계 — 2 × 2, 칸마다 지형 · 칩 · 한 줄 · 숫자 */
+.hx-four{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:26px 60px}
+.hx-four > div{display:grid;grid-template-columns:1.7fr 1fr;gap:28px;align-items:center;min-width:0;min-height:0;border-top:1.5px solid var(--hx-line);padding-top:22px}
+.hx-four img{display:block;width:100%;max-height:100%;object-fit:contain;min-height:0}
+.hx-four > div > div{display:flex;flex-direction:column;gap:16px;align-items:flex-start}
+.hx-four .hx-chip{position:static;font-size:22px;padding:9px 14px}
+.hx-four p{margin:0;font:400 26px/1.45 var(--ds-font-body);color:var(--hx-sub)}
+.hx-four b{font:700 96px/1 var(--ds-font-title);letter-spacing:-.03em}
+.hx-four b small{font-size:40px;margin-left:2px}.hx-four > div:last-child b{color:var(--hx-teal)}
+.hx-four > div:first-child b{color:var(--hx-sub)}
+
+/* 3장: 강도별 칸 수 */
+.hx-cnt{display:flex;flex-direction:column;gap:0;border-top:1.5px solid var(--hx-line)}
+.hx-cnt > div{display:grid;grid-template-columns:44px 1fr 90px;gap:14px;align-items:center;padding:13px 0;border-bottom:1px solid var(--hx-line);font:400 26px/1.2 var(--ds-font-body)}
+.hx-cnt > div > i{width:44px;height:26px}
+.hx-cnt > div > b{font:500 30px/1 var(--ds-font-num);text-align:right}
+.hx-cnt > div.hi{font-weight:600}
+.hx-cnt > div.sum{border-bottom:0;padding-top:18px;grid-template-columns:1fr auto;color:var(--hx-teal)}
+.hx-cnt > div.sum b{font:700 44px/1 var(--ds-font-title);color:var(--hx-teal)}
+
+/* 마무리(.end): 왼쪽 결론 · 오른쪽 다 꺼진 지형 */
+.end{display:grid;grid-template-columns:700px 1fr;grid-template-rows:1fr;gap:50px;align-items:center;padding:60px 60px 110px 100px}
+.end > div{display:flex;flex-direction:column;justify-content:center;gap:26px}
+.end .kicker{white-space:normal}
+.end h2{margin:0;font:700 78px/1.25 var(--ds-font-title);letter-spacing:-.02em}.end h2 em{font-style:normal;color:var(--hx-teal)}
+.end .hx-big{font-size:180px}
+.end .hx-big span{font:500 40px/1 var(--ds-font-num);letter-spacing:.02em;color:var(--hx-sub);margin-right:18px;vertical-align:.9em}
+.end .hx-mp img{height:auto}

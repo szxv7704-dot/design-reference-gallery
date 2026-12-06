@@ -465,3 +465,147 @@ body{overflow:hidden;word-break:keep-all;overflow-wrap:break-word;-webkit-font-s
 .slide iframe.live,.slide.ref .r-win iframe.live{pointer-events:auto}
 .live-tip{position:fixed;left:50%;bottom:56px;transform:translateX(-50%);padding:8px 14px;border-radius:6px;background:rgba(0,0,0,.72);color:#fff;font:500 14px/1.4 system-ui,sans-serif;opacity:0;pointer-events:none;transition:opacity .2s;z-index:10}.live-tip.on{opacity:1}
 @media print{.live-tip{display:none}}
+/* 빌려 온 본문: 기존 본문 장표(light/번호.html)를 이 표지의 색 · 글꼴로 띄우는 16:9 창 */
+.slide.ref .r-win{flex:1;min-height:0;display:flex;justify-content:center;align-items:center;container-type:size}.slide.ref .r-win iframe{width:min(100cqw,177.78cqh);height:min(100cqh,56.25cqw);border:0;pointer-events:none;background:var(--ds-bg);box-sizing:border-box}
+
+/* ── 이 표지의 고유 장치(src/covers/20.css) ── */
+/* #20 예산집행 레이스 — 표지의 장치를 본문 틀로
+   표지의 말: 세부 사업 = 레인, 누계 집행률 = 달린 거리, 목표 집행률 = 결승선. 넘은 사업은 통과 순으로 기록판에 오르고, 못 넘은 사업은 목표선 앞에 멈춘 자리부터 빗금이 남는다.
+   본문 틀: 흰 머리 띠(파란 굵은 머리말 · 아주 굵은 제목 · 빨간 결론 줄) + 장 아래 잔디 · 경계석 · 트랙 띠.
+   이 표지만의 부품: 트랙(.rc-trk: 잔디 · 레인 번호 · 노란 눈금 · 흰 결승선 · 빛 · 미달 빗금과 %p · 통과일 도장 · 남색 눈금 띠), 남색 기록판(.rc-brd: 순위 · 레인 색 번호 칩 · 통과 · 집행률, 미달은 빨강).
+   트랙은 그림이 아니라 부품이다: 레인마다 --v(집행률) · 트랙에 --t(목표)만 바꾸면 빛 · 빗금 · 결승선이 제자리에 선다. 장이 열리면 빛이 출발선에서 달려 나간다(움직임 줄이기면 바로 선다). */
+:root{--rc-ink:#12203A;--rc-head:#101A2E;--rc-sub:#5A6474;--rc-blue:#2B62AE;--rc-red:#C83C2E;--rc-miss:#E5483A;--rc-hair:#D6DCE5;--rc-bg:#F6F8FB;--rc-track:#2F62A4;--rc-tick:#F2C230;--rc-line:#F4F6F8;
+  --rc-c1:#FFE45A;--rc-c2:#FF9D4D;--rc-c3:#A6FF6E;--rc-c4:#FF82C6;--rc-c5:#7CF7FF;
+  --rc-noise:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='a'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 1.5 0 0 0 -.78'/%3E%3C/filter%3E%3Cfilter id='b'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' seed='9' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .05 0 0 0 0 .1 0 0 0 0 .2 1.4 0 0 0 -.74'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23a)'/%3E%3Crect width='100%25' height='100%25' filter='url(%23b)'/%3E%3C/svg%3E");
+  --ds-radius:0px;--ds-shadow:none}
+.slide:not(.c-orig){background:linear-gradient(180deg,#FFFFFF 0,var(--rc-bg) 320px);color:var(--rc-ink)}
+.slide:not(.c-orig)::before{content:none}
+.s-body{inset:76px 110px 110px;gap:24px}
+.kicker{display:flex;align-items:center;gap:18px;padding:0;background:none;font:800 26px/1.3 var(--ds-font-title);letter-spacing:.04em;color:var(--rc-blue)}
+.kicker span{color:var(--rc-sub);font-weight:600;letter-spacing:.02em}.kicker span::before{content:"·";margin-right:18px;color:var(--rc-hair)}
+.title{font:900 64px/1.2 var(--ds-font-title);letter-spacing:-.03em;color:var(--rc-head);max-width:1700px}
+.title em{font-style:normal;color:var(--rc-red)}.title em.b{color:var(--rc-blue)}
+.page-no{right:110px;bottom:52px;font:600 24px/1 var(--ds-font-num);color:var(--rc-sub)}
+.src{left:110px;bottom:52px;font-size:22px;color:var(--rc-sub)}
+.org{position:absolute;left:110px;bottom:52px;margin:0;display:flex;align-items:center;gap:16px;font:600 22px/1 var(--ds-font-body);color:#3B4660}
+.org i{font-style:normal;font-size:22px;color:#6A7385;border:1.5px solid #9AA3B3;border-radius:4px;padding:5px 9px}
+.slide:has(.src) .org{display:none}
+/* 장 아래 띠(.dev): 잔디 · 경계석 · 트랙 — 모든 장이 트랙 옆에 서 있다 */
+.dev{position:absolute;left:0;right:0;bottom:0;height:30px;pointer-events:none;
+  background:linear-gradient(#5E9A55,#73AE62) 0 0/100% 10px no-repeat,linear-gradient(#CBD2DC,#E2E7EE) 0 10px/100% 6px no-repeat,var(--rc-noise) 0 16px/260px 260px,linear-gradient(var(--rc-track),var(--rc-track)) 0 16px/100% 14px no-repeat}
+.dev i{display:none}
+.slide.ref .r-win iframe{border:1.5px solid var(--rc-hair)}
+.slide.ref .s-body{inset:76px 110px 100px}
+
+/* ── 트랙(.rc-trk) ─────────────────────────────────────────── */
+.rc-trk{--lx:170px;--rx:64px;--ax:62px;position:relative;display:flex;flex-direction:column;min-height:0;padding-top:30px;padding-bottom:var(--ax);overflow:hidden;
+  background:linear-gradient(#5E9A55,#73AE62) 0 0/100% 22px no-repeat,linear-gradient(#CBD2DC,#E2E7EE) 0 22px/100% 8px no-repeat,var(--rc-noise) 0 0/260px 260px,var(--rc-track)}
+.rc-ln{flex:1;position:relative;min-height:0;border-bottom:5px solid var(--rc-line)}
+.rc-ln::before{content:"";position:absolute;left:var(--lx);top:0;bottom:-5px;width:5px;margin-left:-5px;background:var(--rc-line)}
+.rc-ln > b{position:absolute;left:0;top:0;bottom:0;width:var(--lx);display:flex;align-items:center;justify-content:center;font:600 112px/1 var(--ds-font-num);color:#F4F6F8;transform:scaleX(.82);opacity:.94}
+.rc-nm{position:absolute;left:calc(var(--lx) + 16px);top:12px;padding:6px 12px;background:rgba(14,26,48,.78);color:#fff;font:600 24px/1.1 var(--ds-font-body);white-space:nowrap}
+.rc-run{position:absolute;left:var(--lx);right:var(--rx);top:0;bottom:0}
+.rc-run::before{content:"";position:absolute;left:0;right:0;bottom:-18px;height:26px;z-index:1;
+  background:linear-gradient(var(--rc-tick),var(--rc-tick)) 25% 0/6px 100% no-repeat,linear-gradient(var(--rc-tick),var(--rc-tick)) 50% 0/6px 100% no-repeat,linear-gradient(var(--rc-tick),var(--rc-tick)) 100% 0/6px 100% no-repeat}
+.rc-ln:has(+ .rc-fl) .rc-run::before{display:none}
+/* 빛: 머리 = 누계 집행률 자리, 꼬리는 지나온 길 */
+.rc-cm{position:absolute;top:56%;left:calc(var(--v) * 1%);width:300px;height:22px;transform:translate(-100%,-50%);border-radius:22px;z-index:2;
+  background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--c) 45%,transparent) 55%,color-mix(in srgb,var(--c) 85%,#fff) 92%,#fff);filter:blur(1.5px)}
+.rc-cm::after{content:"";position:absolute;right:-10px;top:50%;width:30px;height:30px;margin-top:-15px;border-radius:50%;background:#fff;
+  box-shadow:0 0 14px 6px color-mix(in srgb,var(--c) 90%,#fff),0 0 44px 20px color-mix(in srgb,var(--c) 45%,transparent)}
+.rc-run > em{position:absolute;top:56%;left:calc(var(--v) * 1% + 34px);transform:translateY(-50%);z-index:3;padding:7px 16px 7px 14px;background:#fff;border-left:8px solid var(--c);
+  font:800 30px/1.1 var(--ds-font-title);font-style:normal;color:var(--rc-head);white-space:nowrap;box-shadow:0 4px 14px rgba(10,20,40,.25)}
+.rc-run > em b{font:600 32px/1 var(--ds-font-num);margin-left:6px}
+/* 미달: 빛은 목표선 앞에서 멈추고, 이름표는 빛 앞(왼쪽)에, 남은 거리는 빨간 빗금 + %p */
+.rc-run.miss > em{left:calc(var(--v) * 1% - 34px);transform:translate(-100%,-50%);border-left-color:var(--rc-miss);color:var(--rc-red)}
+.rc-run > s{position:absolute;top:56%;left:calc(var(--v) * 1%);width:calc((var(--t) - var(--v)) * 1%);height:48px;transform:translateY(-50%);z-index:1;text-decoration:none;
+  border:2px solid rgba(229,72,58,.95);background:repeating-linear-gradient(-45deg,rgba(229,72,58,.85) 0 5px,rgba(229,72,58,.08) 5px 17px)}
+.rc-run > s small{position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%);padding:5px 10px;background:var(--rc-miss);color:#fff;font:600 26px/1 var(--ds-font-num);white-space:nowrap}
+/* 통과일 도장: 결승선 오른쪽 아래 */
+.rc-ps{position:absolute;left:calc(var(--t) * 1% + 14px);bottom:12px;z-index:2;padding:6px 11px;background:var(--rc-ink);color:#fff;font:600 22px/1 var(--ds-font-body);white-space:nowrap}
+.rc-ps b{font:600 24px/1 var(--ds-font-num);margin-right:6px}
+/* 결승선 · 눈금 띠 */
+.rc-fl{position:absolute;top:30px;bottom:var(--ax);left:calc(var(--lx) + (100% - var(--lx) - var(--rx)) * var(--t) / 100);width:6px;margin-left:-3px;background:#fff;z-index:2;box-shadow:0 0 10px rgba(255,255,255,.5)}
+.rc-ax{position:absolute;left:0;right:0;bottom:0;height:var(--ax);background:var(--rc-ink);color:#C9D3E3}
+.rc-ax > span{position:absolute;left:20px;top:50%;transform:translateY(-50%);font:600 22px/1 var(--ds-font-body);color:#8E9AB2}
+.rc-ax > i{position:absolute;top:22px;left:calc(var(--lx) + (100% - var(--lx) - var(--rx)) * var(--p) / 100);transform:translateX(-50%);font:600 26px/1 var(--ds-font-num);font-style:normal}
+.rc-ax > i::before{content:"";position:absolute;left:50%;top:-22px;width:2px;height:14px;background:#C9D3E3}
+.rc-ax > b{position:absolute;top:12px;left:calc(var(--lx) + (100% - var(--lx) - var(--rx)) * var(--t) / 100);transform:translateX(-50%);padding:6px 12px;background:#fff;color:var(--rc-head);font:800 26px/1 var(--ds-font-title);white-space:nowrap}
+/* 장이 열리면 빛이 출발선에서 달려 나가고, 이름표 · 빗금 · 도장은 닿은 뒤에 */
+@keyframes rc-run{from{left:0}}
+@keyframes rc-in{from{opacity:0}}
+@keyframes rc-gap{from{clip-path:inset(0 100% 0 0)}}
+.slide.is-on .rc-cm{animation:rc-run 1.7s cubic-bezier(.2,.75,.25,1) both}
+.slide.is-on .rc-run > em,.slide.is-on .rc-ps{animation:rc-in .45s 1.55s both}
+.slide.is-on .rc-run > s{animation:rc-gap .6s 1.45s ease-out both}
+.slide.is-on .rc-ln:nth-of-type(2) .rc-cm{animation-delay:.08s}.slide.is-on .rc-ln:nth-of-type(3) .rc-cm{animation-delay:.16s}
+.slide.is-on .rc-ln:nth-of-type(4) .rc-cm{animation-delay:.24s}.slide.is-on .rc-ln:nth-of-type(5) .rc-cm{animation-delay:.32s}
+
+/* ── 기록판(.rc-brd) ───────────────────────────────────────── */
+.rc-brd{--cols:120px 1fr 200px 180px;display:flex;flex-direction:column;background:var(--rc-ink);color:#fff;border-radius:8px;overflow:hidden;min-height:0}
+.rc-bh{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:20px 30px 14px;border-bottom:1.5px solid rgba(255,255,255,.16)}
+.rc-bh span{font:800 24px/1 var(--ds-font-title);letter-spacing:.06em;color:#B9C3D6}
+.rc-bh b{font:600 38px/1 var(--ds-font-num);letter-spacing:.02em}
+.rc-row{display:grid;grid-template-columns:var(--cols);gap:20px;align-items:center;padding:0 30px;flex:1;min-height:0;border-top:1.5px solid rgba(255,255,255,.09);font:600 30px/1.25 var(--ds-font-body)}
+.rc-row.rc-cols{flex:none;padding-block:12px 10px;border-top:0;font:600 22px/1 var(--ds-font-body);color:#8E9AB2}
+.rc-row > :nth-child(n+3){text-align:right;justify-self:end}
+.rc-row .rk{font:600 36px/1 var(--ds-font-num);white-space:nowrap}.rc-row .rk small{font:600 22px/1 var(--ds-font-body);margin-left:3px;color:inherit}
+.rc-row .nm{display:flex;align-items:center;gap:14px;min-width:0}
+.rc-row .nm i{flex:none;width:38px;height:38px;display:grid;place-items:center;border-radius:5px;background:var(--c);color:#0E1626;font:600 26px/1 var(--ds-font-num);font-style:normal}
+.rc-row .dt{font:600 26px/1 var(--ds-font-body);color:#AEB9CE;white-space:nowrap}.rc-row .dt b{font:600 30px/1 var(--ds-font-num);color:#fff;margin-right:6px}
+.rc-row .rt{font:600 38px/1 var(--ds-font-num);white-space:nowrap}
+.rc-row .tx{font:500 26px/1.4 var(--ds-font-body);color:#C9D3E3;text-align:left;justify-self:stretch}
+.rc-row.miss .rk u{text-decoration:none;display:inline-block;padding:7px 11px;background:var(--rc-miss);color:#fff;font:800 24px/1 var(--ds-font-title)}
+.rc-row.miss .dt{color:#FF9C8F}.rc-row.miss .rt{color:#FFB3A8}
+.rc-row.wait{color:#7C88A0}.rc-row.wait .nm i{background:transparent;border:2px dashed #7C88A0;color:#7C88A0}
+
+/* 출전표(2장) · 구간 기록(7장)의 작은 칸 */
+.rc-row .mo{display:flex;flex-direction:column;align-items:flex-end;gap:8px;font:600 32px/1 var(--ds-font-num);justify-self:stretch}
+.rc-row .mo i{display:block;width:100%;height:8px;background:rgba(255,255,255,.12);position:relative}
+.rc-row .mo i::after{content:"";position:absolute;left:0;top:0;bottom:0;width:calc(var(--v) * 1%);background:var(--c)}
+.rc-note{margin:0;font:500 24px/1.45 var(--ds-font-body);color:var(--rc-sub)}.rc-note b{color:var(--rc-ink)}
+
+/* 3장: 트랙 읽는 법 — 번호 달린 다섯 풀이 */
+.rc-key{display:grid;grid-template-columns:repeat(5,1fr);gap:0;border-top:2px solid var(--rc-ink)}
+.rc-key > div{padding:20px 24px 0 0;display:flex;flex-direction:column;gap:10px}
+.rc-key > div + div{padding-left:24px;border-left:1.5px solid var(--rc-hair)}
+.rc-key b{display:flex;align-items:center;gap:12px;font:800 30px/1.2 var(--ds-font-title)}
+.rc-key b::before{content:attr(data-n);flex:none;width:38px;height:38px;display:grid;place-items:center;border-radius:50%;background:var(--rc-ink);color:#fff;font:600 24px/1 var(--ds-font-num)}
+.rc-key span{font:500 25px/1.45 var(--ds-font-body);color:var(--rc-sub)}
+.rc-pin{position:absolute;z-index:4;width:40px;height:40px;display:grid;place-items:center;border-radius:50%;background:#fff;color:var(--rc-ink);font:600 26px/1 var(--ds-font-num);box-shadow:0 0 0 4px var(--rc-ink)}
+
+/* 5장: 멈춘 이유 — 레인 색 왼쪽 띠, 빨간 %p */
+.rc-why{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.rc-why > div{background:#fff;border:1.5px solid var(--rc-hair);border-left:10px solid var(--c);padding:24px 30px;display:flex;flex-direction:column;gap:12px}
+.rc-why h3{margin:0;display:flex;align-items:center;gap:14px;font:800 32px/1.2 var(--ds-font-title)}
+.rc-why h3 i{flex:none;width:38px;height:38px;display:grid;place-items:center;border-radius:5px;background:var(--c);color:#0E1626;font:600 26px/1 var(--ds-font-num);font-style:normal}
+.rc-why h3 u{margin-left:auto;text-decoration:none;padding:6px 10px;background:var(--rc-miss);color:#fff;font:600 26px/1 var(--ds-font-num)}
+.rc-why ol{margin:0;padding:0;list-style:none;counter-reset:w;display:flex;flex-direction:column;gap:8px}
+.rc-why li{counter-increment:w;display:flex;gap:14px;font:500 27px/1.4 var(--ds-font-body)}
+.rc-why li::before{content:counter(w);flex:none;width:30px;font:600 27px/1.4 var(--ds-font-num);color:var(--rc-red)}
+
+/* 9장: 세 규칙 — 줄마다 머리가 레인 한 칸(번호 · 언제) */
+.rc-rule{display:grid;grid-template-rows:repeat(3,1fr);gap:22px}
+.rc-rule > div{display:grid;grid-template-columns:420px 1fr;align-items:stretch;background:#fff;border:1.5px solid var(--rc-hair)}
+.rc-rule header{position:relative;background:linear-gradient(#5E9A55,#73AE62) 0 0/100% 10px no-repeat,linear-gradient(#CBD2DC,#E2E7EE) 0 10px/100% 6px no-repeat,var(--rc-noise) 0 0/260px 260px,var(--rc-track)}
+.rc-rule header b{position:absolute;left:26px;top:50%;margin-top:8px;transform:translateY(-50%) scaleX(.82);transform-origin:left;font:600 120px/1 var(--ds-font-num);color:#F4F6F8}
+.rc-rule header i{position:absolute;right:26px;top:50%;margin-top:8px;transform:translateY(-50%);padding:8px 14px;background:rgba(14,26,48,.78);color:#fff;font:600 28px/1.1 var(--ds-font-body);font-style:normal}
+.rc-rule header::after{content:"";position:absolute;right:0;top:16px;bottom:0;width:6px;background:#fff}
+.rc-rule > div > div{display:flex;flex-direction:column;justify-content:center;gap:12px;padding:0 44px}
+.rc-rule h3{margin:0;font:800 42px/1.25 var(--ds-font-title);color:var(--rc-head)}.rc-rule h3 em{font-style:normal;color:var(--rc-red)}
+.rc-rule p{margin:0;font:500 29px/1.5 var(--ds-font-body);color:var(--rc-sub)}
+
+/* 마무리(.end): 표지처럼 위 흰 띠에 결론, 아래 트랙이 장 끝까지 */
+.end{display:grid;grid-template-rows:420px 1fr}
+.end > header{padding:34px 50px 26px 110px;display:grid;grid-template-columns:1fr 760px;gap:50px;align-items:stretch}
+.end > header > div:first-child{display:flex;flex-direction:column;justify-content:center;gap:20px}
+.end > header .rc-brd{--cols:84px 1fr 150px 130px}.end .rc-bh{padding:14px 24px 10px}.end .rc-bh b{font-size:32px}.end .rc-row{padding:0 24px;font-size:26px}.end .rc-row.rc-cols{font-size:22px;padding-block:8px 6px}.end .rc-row .rk,.end .rc-row .rt{font-size:30px}.end .rc-row .nm i{width:32px;height:32px;font-size:22px}.end .rc-row .dt{font-size:22px}.end .rc-row .dt b{font-size:26px}
+.end > header p{margin:0;font:800 26px/1.3 var(--ds-font-title);letter-spacing:.04em;color:var(--rc-blue)}
+.end > header h2{margin:0;font:900 74px/1.18 var(--ds-font-title);letter-spacing:-.03em;color:var(--rc-head)}.end > header h2 em{font-style:normal;color:var(--rc-blue)}
+.end > header small{font:600 24px/1 var(--ds-font-body);color:#3B4660}
+.end .rc-trk{--lx:190px;--rx:80px;--ax:70px}
+.end .rc-ps{left:auto;right:calc((100 - var(--t)) * 1% + 16px);bottom:12px}
+.end .rc-ps b{font-size:28px}
+.end .page-no{color:#C9D3E3;bottom:22px;right:34px;z-index:3;font-size:22px}
+.end .rc-ax > b{margin-left:-40px}
+.end .dev,.end .org{display:none}
