@@ -10,7 +10,7 @@
 3. 장마다 알맞은 본문 구성을 고른다(아래 "구성" 표). 한 장에 구성 하나.
 4. 고른 스타일의 **적용 안내**(표의 주소)를 열어 디자인 규칙 · 구성별 코드 · HTML 뼈대를 확인한다.
 5. 유지할 요소를 지키면서 실제 내용을 넣는다. 내용이 넘치면 글자를 줄이지 말고 장을 나눈다. 사용자의 핵심 내용을 임의로 빼지 않는다.
-6. 꼭 기억시킬 한두 장(표지 · 결론)에는 "와우 포인트" 표에서 기법 하나를 골라 쓸 수 있다. 덱 전체에 한두 번만.
+6. 꼭 기억시킬 한두 장(표지 · 결론)에는 "와우 포인트" 표에서 기법 하나를 골라 쓸 수 있다. 덱 전체에 한두 번만. 표지 제목 글자는 "제목 글자 스타일" 표에서 이름으로 고를 수 있다(사용자가 이름을 말하면 그 스타일).
 7. 전체가 한 디자인으로 보이는지, 글자가 잘리지 않는지, 장이 넘어가는지 확인한다.
 
 **자료를 실제로 열어 읽지 못했다면 읽고 적용한 것처럼 말하지 않는다.** 열 수 없는 주소가 있으면 사용자에게 그 파일을 첨부해 달라고 한다. 사용자가 주지 않은 숫자 · 사실을 지어내지 않는다.
@@ -182,6 +182,41 @@
 | 39 | 뒷장 행렬 | 장면 잇기 | 발표 전체가 첫 장에서 한 줄로 지나가니, 오늘 볼 흐름과 분량이 먼저 보인다. | "다음 단계로 넘어갑니다" | 덱을 다 만든 뒤 표지에 · 연수 · 업무 보고 · 행사 첫 장 | https://szxv7704-dot.github.io/design-reference-gallery/wow/39.html |
 
 - **39 뒷장 행렬은 덱을 다 만든 뒤 한 줄로 넣는다**: HTML 덱 맨 끝(`</body>` 앞)에 `<script src="https://szxv7704-dot.github.io/design-reference-gallery/wow/parade.js"></script>`. 덱 안의 장을 그대로 떠서 쓰므로 덱을 고쳐도 다시 할 일이 없다. 설정은 script 태그에 `data-dir="up"`(올라오기) · `data-count`(줄에 세울 장 수, 기본 8) · `data-title`(솟아오를 표지 제목 선택자, 기본 h1). 덱 엔진은 건드리지 않고 끝에서 → 키를 보낸다(`window.DECK` 이 있으면 `DECK.next()`). 보기: https://szxv7704-dot.github.io/design-reference-gallery/wow/parade.html
+
+## 제목 글자 스타일 (27가지)
+
+표지 제목 글자 처리. 사용자가 "네온 사인으로", "블랙레터 느낌" 처럼 이름으로 말하면 이 표의 만드는 법을 따른다. 견본(사람용): https://szxv7704-dot.github.io/design-reference-gallery/type.html · 견본 코드: https://szxv7704-dot.github.io/design-reference-gallery/type/type.css · https://szxv7704-dot.github.io/design-reference-gallery/type/type.js
+글꼴은 저장소 `fonts/`의 OFL 글꼴. 아르데코 · 블랙레터는 맞는 한글 글꼴이 없어 자모를 SVG로 그린 것이라 견본은 "가나다"뿐이다 — 다른 제목에 쓰려면 같은 방법(굵은 면 + 가는 선 / 45° 펜촉 평행사변형)으로 그 글자의 자모를 새로 그린다.
+
+| 스타일 | 영문 | 알아보는 법 | 만드는 법 | 어울리는 자리 | 글꼴 | 견본 |
+|---|---|---|---|---|---|---|
+| 애시드 그래픽 | Acid graphic | 검은 바탕에 형광 초록, 녹아 일렁이는 굵은 글자 | 굵은 고딕 + SVG 왜곡 필터(feTurbulence · feDisplacementMap) + 형광 번짐(drop-shadow) | 실험 · 도전 · 청소년 행사 표지 | Black Han Sans | https://szxv7704-dot.github.io/design-reference-gallery/type.html#acid |
+| 글리치 | Glitch | 빨강 · 청록 두 겹이 어긋나며 끊기는 화면 오류 | 같은 글자 두 겹(::before · ::after)을 좌우로 밀고 가로 띠로 잘라(clip-path) 번갈아 보이기 | 디지털 전환 · AI · 정보 보안 | Black Han Sans | https://szxv7704-dot.github.io/design-reference-gallery/type.html#glitch |
+| 인플레이트 3D | Inflated 3D | 풍선처럼 빵빵하게 부푼 말랑한 글자 | 둥글고 굵은 서체 + 위는 밝고 아래는 진한 그라데이션(background-clip:text) + 아래 그림자 | 유아 · 놀이 · 축제 | Bagel Fat One | https://szxv7704-dot.github.io/design-reference-gallery/type.html#inflate |
+| 바우하우스 | Bauhaus | 빨강 원 · 파랑 네모 · 노랑 세모와 굵은 선 위의 글자 | 기본 도형 셋을 글자 뒤에 겹쳐 놓고 굵은 가로선 하나 | 기초 · 설계 · 구조를 말하는 발표 | Do Hyeon | https://szxv7704-dot.github.io/design-reference-gallery/type.html#bauhaus |
+| 아르데코 | Art deco | 굵은 기둥과 머리카락 같은 선의 대비, 금색 햇살 | 자모를 굵은 면과 가는 선으로 나눠 그리고(SVG) 끝에 마름모, 굵은 면 속에 가는 선 한 줄, 바탕에 방사선 | 기념식 · 시상 · 개교 기념 | 자모 직접 그림 (가나다 전용) | https://szxv7704-dot.github.io/design-reference-gallery/type.html#deco |
+| 아웃라인 | Outline | 속을 비운 테두리 글자를 겹겹이, 마지막 줄만 채움 | 테두리만 남긴 글자(-webkit-text-stroke)를 세 줄 반복하고 장평을 줄임 | 반복 · 강조 · 구호 | Black Han Sans | https://szxv7704-dot.github.io/design-reference-gallery/type.html#outline |
+| 모노스페이스 | Monospace | 터미널 창, 같은 폭 글자와 깜빡이는 커서 | 고정폭 서체 + 창 점 셋 + 명령 줄 + 블록 커서 깜빡임 | 디지털 · 코딩 · 업무 자동화 연수 | Nanum Gothic Coding | https://szxv7704-dot.github.io/design-reference-gallery/type.html#mono |
+| 핸드레터링 | Hand lettering | 손으로 쓴 획에 밑줄 한 번 휙 | 손글씨 서체를 살짝 기울이고, 붓 획 밑줄(SVG 곡선) · 작은 하트 | 감사 · 소감 · 학부모 대상 | Nanum Pen Script | https://szxv7704-dot.github.io/design-reference-gallery/type.html#hand |
+| 미니멀 | Minimal | 가늘게, 넓게 띄우고, 장식은 선 하나 | 가는 굵기 + 큰 자간 + 짧은 가로선, 색은 무채색 | 차분한 보고 · 비전 · 철학 | IBM Plex Sans KR 300 | https://szxv7704-dot.github.io/design-reference-gallery/type.html#minimal |
+| 브루탈리즘 | Brutalism | 굵은 글자를 화면 밖까지 꽉 채우기 | 아주 큰 글자 두 겹을 화면 가장자리에서 잘리게 놓고, 작은 고정폭 메모 | 강한 문제 제기 · 캠페인 | Black Han Sans | https://szxv7704-dot.github.io/design-reference-gallery/type.html#brutal |
+| 네오 브루탈리즘 | Neo-brutalism | 두꺼운 검은 테두리와 번짐 없는 딱딱한 그림자 | 굵은 테두리 + 그림자(box-shadow x y 0) + 원색 상자를 살짝 기울임 | 홍보 · 공모 · 참여 안내 | Black Han Sans | https://szxv7704-dot.github.io/design-reference-gallery/type.html#neo |
+| 스위스 스타일 | Swiss style | 격자선 위 왼쪽 정렬, 빨간 띠 하나 | 가로 격자 + 왼쪽 맞춤 굵은 고딕 + 빨간 세로 띠 + 작은 설명 두 줄 | 정책 · 통계 보고 | Gothic A1 900 | https://szxv7704-dot.github.io/design-reference-gallery/type.html#swiss |
+| 에디토리얼 | Editorial | 잡지 표지 같은 굵은 명조, 한 글자만 기울여 색 | 굵은 명조 + 위 가는 선 + 한 글자만 색 · 기울임 + 호수 표시 | 소식지 · 성과 보고 | Nanum Myeongjo 800 | https://szxv7704-dot.github.io/design-reference-gallery/type.html#editorial |
+| 청키 | Chunky | 뭉툭하고 두툼한 덩어리 글자 | 아주 굵은 서체 + 같은 계열의 진한 그림자를 아래로 | 어린이 · 체육 · 축제 | Gasoek One | https://szxv7704-dot.github.io/design-reference-gallery/type.html#chunky |
+| 레트로 그루비 | Retro groovy | 70년대 동심원 바탕에 물결치는 글자 | 동심원 줄무늬 바탕 + 글자마다 높이 · 기울기를 다르게 + 두 겹 그림자 | 레트로 행사 · 추억 · 동문 | Bagel Fat One | https://szxv7704-dot.github.io/design-reference-gallery/type.html#groovy |
+| Y2K 크롬 | Y2K chrome | 거울처럼 반사되는 은빛 금속 글자 | 흰 → 회청 → 흰 줄무늬 그라데이션을 글자에 오려 넣고 기울임 + 반짝 별 | 미래 · 혁신 · 첫 출발 | Orbit | https://szxv7704-dot.github.io/design-reference-gallery/type.html#y2k |
+| 픽셀 | Pixel | 오락실 화면처럼 네모 점으로 찍힌 글자 | 글자를 작은 판에 그린 뒤 점마다 네모 블록으로 키움(캔버스) + 주사선 | 게임화 · 퀘스트형 연수 | Black Han Sans → 점 | https://szxv7704-dot.github.io/design-reference-gallery/type.html#pixel |
+| 키네틱 | Kinetic | 글자가 늘었다 줄었다 움직임 | 글자마다 늘이고 줄이는 움직임을 차례로 늦춰 물결처럼 | 오프닝 · 전환 장 | Black Han Sans | https://szxv7704-dot.github.io/design-reference-gallery/type.html#kinetic |
+| 네온 사인 | Neon sign | 어두운 벽에 빛나는 유리관, 가끔 깜빡 | 밝은 글자 + 여러 겹 빛 번짐(text-shadow) + 짧은 깜빡임 | 야간 행사 · 축제 · 마무리 | Do Hyeon | https://szxv7704-dot.github.io/design-reference-gallery/type.html#neon |
+| 그래피티 | Graffiti | 벽에 뿌린 스프레이와 흘러내린 물감 | 붓 서체 기울임 + 청록 · 검정 두 겹 그림자 + 흘러내린 물감 줄기 | 청소년 · 거리 · 자유 | Dokdo | https://szxv7704-dot.github.io/design-reference-gallery/type.html#graffiti |
+| 블랙레터 | Blackletter | 넓은 펜촉으로 꺾어 쓴 중세 필사본 획 | 펜촉 각도(45°)대로 획을 평행사변형으로 그리고(SVG) 첫 자음만 붉게, 마름모 장식 | 전통 · 역사 · 인증서 | 자모 직접 그림 (가나다 전용) | https://szxv7704-dot.github.io/design-reference-gallery/type.html#black |
+| 스텐실 | Stencil | 상자에 찍힌 듯 가운데가 끊어진 글자 | 굵은 글자 가운데를 가로로 비우는 마스크 + 점선 틀 + 상자 표기 | 안전 · 점검 · 현장 | Black Han Sans | https://szxv7704-dot.github.io/design-reference-gallery/type.html#stencil |
+| 코믹 팝아트 | Comic pop art | 망점 바탕, 터지는 폭발 말풍선, 느낌표 | 반복 망점(radial-gradient) + 별 모양 폭발 + 검은 테두리 기울인 글자 | 깜짝 발표 · 퀴즈 | Black Han Sans | https://szxv7704-dot.github.io/design-reference-gallery/type.html#comic |
+| 콜라주 | Cutout collage | 잡지에서 한 글자씩 오려 붙이기 | 글자마다 다른 서체 · 바탕 · 기울기 + 테이프 조각 | 동아리 · 창작 · 참여형 | 글자마다 4종 | https://szxv7704-dot.github.io/design-reference-gallery/type.html#collage |
+| 3D 입체 | 3D extrude | 옆면이 길게 뽑혀 나온 입체 글자 | 같은 방향 그림자를 한 칸씩 여러 겹 쌓기 | 큰 숫자 · 성과 강조 | Black Han Sans | https://szxv7704-dot.github.io/design-reference-gallery/type.html#extrude |
+| 그라데이션 | Gradient | 보라에서 분홍으로 번지는 빛 글자 | 글자 모양으로 그라데이션 오려 내기(background-clip:text) + 빛 번짐 | 미래 · 꿈 · 비전 | Gothic A1 900 | https://szxv7704-dot.github.io/design-reference-gallery/type.html#grad |
+| 엠보싱 | Emboss | 바탕과 같은 색, 빛과 그림자로만 도드라짐 | 글자색 = 바탕색, 왼쪽 위 흰 그림자 + 오른쪽 아래 어두운 그림자 | 차분한 공식 행사 · 인증 | Black Han Sans | https://szxv7704-dot.github.io/design-reference-gallery/type.html#emboss |
 
 ## 구성 (역할마다 배치가 다른 셋. 모든 스타일에서 같은 이름으로 쓴다)
 
