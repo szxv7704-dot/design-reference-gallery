@@ -1,7 +1,8 @@
 # 갤러리 화면 만들기: 사람이 고르고, AI가 그것을 읽어 적용하게 하는 화면들.
 #   index.html        첫 화면: 카드 넷(발표자료 고르기 · 인쇄 · 홍보물 고르기 · 아이콘 고르기 · AI에게 맡기기)
-#   present.html      발표자료 고르기: 컨셉 정하기(concept.html) · 본문 지정하기(body.html) · 와우 포인트 적용하기(wow.html)
+#   present.html      발표자료 고르기: 컨셉 정하기(concept.html) · 제목 글자 고르기(type.html) · 본문 지정하기(body.html) · 와우 포인트 적용하기(wow.html)
 #   concept.html      스타일 세트 12(무난한 기하 넷이 앞) · 표지에서 넓힌 덱(covers/) · styles/{id}.html 스타일 하나
+#   type.html         제목 글자 고르기: 표지 제목 글자 스타일 27(data/type.json · 견본은 손으로 쓴 type/type.css · type/type.js가 그 자리에서 그린다)
 #   wow.html          와우 포인트 39(기법 하나 = 덱 하나, wow/{번호}.html — scripts/wow.py) · 완성 덱에 한 줄로 넣는 기법(apply)은 wow/parade.html 로 이어 줌
 #   print.html · icons.html · ai.html
 #   catalog.md        AI가 읽는 차례: 적용 순서 · 스타일 목록 · 구성 목록
@@ -82,7 +83,9 @@ h2 small,h3 small{margin-left:10px;font-size:14px;font-weight:400;color:var(--so
 .ai-vis{display:flex!important;flex-direction:column;justify-content:center;gap:12px;padding:22px 28px;background:linear-gradient(135deg,#E8EFFC,#F3EEFB)!important}
 .ai-vis p{margin:0;padding:14px 18px;border-radius:12px;background:#fff;font:13.5px/1.6 var(--m);color:var(--ink);box-shadow:0 10px 24px -18px rgba(27,30,36,.5)}
 .ai-vis p:nth-child(2){align-self:flex-end;background:#1F5FD0;color:#fff;font-family:var(--f);font-weight:700}
-.path{margin:30px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:20px;counter-reset:pt}
+.path{margin:30px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;counter-reset:pt}
+.path .vis .tsv{aspect-ratio:auto;height:100%;border-radius:0}
+@media (max-width:1100px) and (min-width:821px){.path{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .path > a{counter-increment:pt;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;text-decoration:none}
 .path > a:hover{border-color:var(--key)}
 .path .vis{aspect-ratio:16/10;display:grid;grid-template-columns:1fr 1fr;gap:3px;background:var(--chip)}.path .vis img{width:100%;height:100%;object-fit:cover}
@@ -193,7 +196,7 @@ document.addEventListener('click', async e => {
   setTimeout(() => { b.textContent = old; }, 2600);
 });
 '''
-def page(path, title, desc, cur, body, js='', up=''):
+def page(path, title, desc, cur, body, js='', up='', head=''):
     nav = ''.join('<a href="%s%s"%s>%s</a>' % (up, h, ' aria-current="page"' if h == cur else '', E(t)) for h, t in NAV)
     s = '''<!doctype html>
 <html lang="ko">
@@ -206,7 +209,7 @@ def page(path, title, desc, cur, body, js='', up=''):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
-<style>%s</style>
+<style>%s</style>%s
 </head>
 <body>
 <!-- 이 파일은 scripts/gallery.py 가 만든다. 손으로 고치지 말 것 -->
@@ -218,7 +221,7 @@ def page(path, title, desc, cur, body, js='', up=''):
 <script>%s%s</script>
 </body>
 </html>
-''' % (E(title), E(desc), up, CSS, up, nav, body, up, COPY_JS, js)
+''' % (E(title), E(desc), up, CSS, head, up, nav, body, up, COPY_JS, js)
     os.makedirs(os.path.dirname(os.path.join(ROOT, path)) or ROOT, exist_ok=True)
     open(os.path.join(ROOT, path), 'w', encoding='utf-8').write(s)
     return len(re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', re.sub(r'<(script|style).*?</\1>', '', s, flags=re.S))))
@@ -428,18 +431,37 @@ for g in dict.fromkeys(w['g'] for w in WOW):
 B.append('<p class="note">%d가지를 한 덱에 모아 보려면 <a href="wow/wow.html" target="_blank" rel="noopener">한눈에 보기(13장)</a>.</p>' % len(WOW))
 sizes['wow'] = page('wow.html', '와우 포인트 적용하기 — 발표 디자인 라이브러리', '발표 연출 기법 %d가지, 기법 하나마다 덱 하나.' % len(WOW), 'present.html', '\n'.join(B))
 
+# ── type.html: 제목 글자 고르기(표지 제목 글자 스타일, 견본은 그 자리에서 그린다) ──
+TY = J('data', 'type.json'); TYS = TY['styles']
+TYHEAD = '\n<link rel="stylesheet" href="%stype/type.css">'
+TYJS = '<script src="%stype/type.js" defer></script>'
+TYREQ = lambda t: '표지 제목 글자를 \'%s(%s)\' 스타일로 만들어 주세요. 알아보는 법: %s. 만드는 법: %s. 견본: %stype.html#%s' % (t['name'], t['en'], t['how'], t['make'], BASE, t['id'])
+B = ['<p class="crumb"><a href="present.html">← 발표자료 고르기</a></p><h1>제목 글자 고르기</h1><p class="lead">표지 제목 글자를 어떤 느낌으로 처리할지 <b>스타일 이름</b>으로 고릅니다. %d가지 모두 이 화면에서 실제로 그린 견본이고, 카드마다 알아보는 법 · 만드는 법 · 어울리는 자리를 적었습니다. 그대로 베끼지 말고 기법과 분위기를 빌려 쓰세요.</p>' % len(TYS),
+     '<div class="tstry"><label for="tstx">견본 글자 바꿔 보기</label><input id="tstx" value="가나다" maxlength="8" autocomplete="off"><button class="btn small" id="tsrs" type="button">가나다로</button><small>바꾸면 \'아무 제목\' 견본이 따라 바뀝니다. \'가나다 전용\' 둘은 한글 무료 글꼴이 없어 자모를 직접 그린 것이라, 다른 글자를 쓰려면 그 자모를 더 그려야 합니다.</small></div>',
+     '<p class="tskey"><span><span class="tstag">아무 제목</span> 글꼴 + CSS — 제목을 바꿔도 그대로</span><span><span class="tstag h">가나다 전용</span> 자모를 직접 그린 SVG</span></p>']
+for g in TY['groups']:
+    ts = [t for t in TYS if t['g'] == g['g']]
+    B.append('<h2>%d부 <small>%s · %d가지</small></h2><div class="tsg">%s</div>' % (g['g'], E(g['name']), len(ts), ''.join(
+        '<article id="%s"><div class="tsv %s" data-ts="%s" role="img" aria-label="%s 견본"></div><h3>%s<small>%s</small></h3><p>%s</p><p class="mk"><b>만드는 법</b>%s</p><p class="wh"><b>어울리는 자리</b>%s</p><div class="ft"><span>%s · <span class="tstag%s">%s</span></span><button type="button" data-tscopy="%s">AI 요청문 복사</button></div></article>' % (
+            t['id'], t['id'], t['id'], E(t['name']), E(t['name']), E(t['en']), E(t['how']), E(t['make']), E(t['when']), E(t['font']),
+            ' h' if t['hand'] else '', '가나다 전용' if t['hand'] else '아무 제목', E(TYREQ(t))) for t in ts)))
+B.append('<p class="note">스타일 목록은 인스타그램 uxwoodytips \'글자 스타일 9가지\' 1~3부를 참고했고, 견본은 원본 이미지 없이 한글 글꼴과 CSS · SVG로 새로 만들었습니다.</p>' + TYJS % '')
+sizes['type'] = page('type.html', '제목 글자 고르기 — 발표 디자인 라이브러리', '표지 제목 글자 스타일 %d가지를 스타일 이름으로 고른다. 견본은 화면에서 실제로 그린다.' % len(TYS), 'present.html', '\n'.join(B), head=TYHEAD % '')
+
 # ── present.html: 발표자료 고르기 ──
 IMGS = lambda xs: ''.join('<img src="%s" alt="" loading="lazy">' % x for x in xs)
-B = ['<h1>발표자료 고르기</h1><p class="lead">세 가지를 차례로 고릅니다. 순서대로 하지 않아도 되고, 필요한 것만 골라도 됩니다.</p>',
+B = ['<h1>발표자료 고르기</h1><p class="lead">네 가지를 차례로 고릅니다. 순서대로 하지 않아도 되고, 필요한 것만 골라도 됩니다.</p>',
      '<nav class="path" aria-label="발표자료 고르기">'
      + '<a href="concept.html"><div class="vis">%s</div><div class="tx"><b>컨셉 정하기</b><span>표지부터 마무리까지 한 벌인 덱 %d개 가운데 겉모습을 고릅니다</span></div></a>' % (
          IMGS([th('A', '-set', 1), 'covers/thumbs/74-1.jpg', 'covers/thumbs/4-1.jpg', 'covers/thumbs/31-1.jpg']), len(STYLES) + len(CDECK))
+     + '<a href="type.html"><div class="vis">%s</div><div class="tx"><b>제목 글자 고르기</b><span>표지 제목 글자를 네온 · 글리치 · 블랙레터처럼 스타일 이름 %d가지로 고릅니다</span></div></a>' % (
+         ''.join('<div class="tsv %s" data-ts="%s" data-text="가나다" aria-hidden="true"></div>' % (i, i) for i in ['neon', 'inflate', 'black', 'neo']), len(TYS))
      + '<a href="body.html"><div class="vis">%s</div><div class="tx"><b>본문 지정하기</b><span>목차 · 개념 · 비교 · 절차처럼 전하려는 내용마다 배치를 고릅니다</span></div></a>' % (
          IMGS([th('B', '-var', VARN[k]) for k in [('flow', 'c'), ('compare', 'c'), ('steps', 'b'), ('numbers', 'b')]]))
      + '<a href="wow.html"><div class="vis">%s</div><div class="tx"><b>와우 포인트 적용하기</b><span>청중이 "와" 하는 연출 %d가지. 기법 하나마다 덱 하나</span></div></a>' % (
          IMGS(['wow/thumbs/%s-2.jpg' % n for n in ['01', '37', '20', '21']]), len(WOW))
      + '</nav>']
-sizes['present'] = page('present.html', '발표자료 고르기 — 발표 디자인 라이브러리', '컨셉 정하기 · 본문 지정하기 · 와우 포인트 적용하기.', 'present.html', '\n'.join(B))
+sizes['present'] = page('present.html', '발표자료 고르기 — 발표 디자인 라이브러리', '컨셉 정하기 · 제목 글자 고르기 · 본문 지정하기 · 와우 포인트 적용하기.', 'present.html', '\n'.join(B) + TYJS % '', head=TYHEAD % '')
 
 # ── icons.html: 아이콘 고르기 ──
 ICONS = J('icons', 'icons.json')
@@ -495,7 +517,7 @@ sizes['ai'] = page('ai.html', 'AI에게 맡기기 — 발표 디자인 라이브
 # ── index.html: 카드 넷 ──
 B = ['<section class="hero"><div><h1>무엇을 만들까요?</h1><p class="lead">고르면, AI가 내 문서(계획안 · 강의안)에 적용합니다.</p></div></section>',
      '<nav class="main4" aria-label="무엇을 할까요">'
-     + '<a href="present.html"><div class="vis">%s</div><div class="tx"><i>1</i><b>발표자료 고르기</b><span>컨셉 정하기 · 본문 지정하기 · 와우 포인트 적용하기</span></div></a>' % IMGS([th('D', '-set', 1), 'covers/thumbs/4-1.jpg', 'covers/thumbs/7-3.jpg', 'wow/thumbs/21-2.jpg'])
+     + '<a href="present.html"><div class="vis">%s</div><div class="tx"><i>1</i><b>발표자료 고르기</b><span>컨셉 정하기 · 제목 글자 고르기 · 본문 지정하기 · 와우 포인트 적용하기</span></div></a>' % IMGS([th('D', '-set', 1), 'covers/thumbs/4-1.jpg', 'covers/thumbs/7-3.jpg', 'wow/thumbs/21-2.jpg'])
      + '<a href="print.html"><div class="vis">%s</div><div class="tx"><i>2</i><b>인쇄 · 홍보물 고르기</b><span>포스터 · 리플렛 · 소식지 · 특수 발표 틀</span></div></a>' % IMGS([r['thumb'] + ver(r) for r in pr[:4]])
      + '<a href="icons.html"><div class="vis icons-vis">%s</div><div class="tx"><i>3</i><b>아이콘 고르기</b><span>교육청 비전 · 슬로건 · 로고와 아이콘 %d개</span></div></a>' % (''.join(SVG(i) for i in ICONS[:12]), len(ICONS))
      + '<a href="ai.html"><div class="vis ai-vis"><p>이 계획안으로 10분짜리 발표를 만들어 줘. 디자인은 갤러리에서 어울리는 걸 골라 줘.</p><p>요청문 복사</p></div><div class="tx"><i>4</i><b>AI에게 맡기기</b><span>고르는 것부터 맡기고 싶을 때</span></div></a>'
@@ -512,7 +534,7 @@ C = ['# 발표 디자인 라이브러리 — AI가 읽는 목록', '',
      '3. 장마다 알맞은 본문 구성을 고른다(아래 "구성" 표). 한 장에 구성 하나.',
      '4. 고른 스타일의 **적용 안내**(표의 주소)를 열어 디자인 규칙 · 구성별 코드 · HTML 뼈대를 확인한다.',
      '5. 유지할 요소를 지키면서 실제 내용을 넣는다. 내용이 넘치면 글자를 줄이지 말고 장을 나눈다. 사용자의 핵심 내용을 임의로 빼지 않는다.',
-     '6. 꼭 기억시킬 한두 장(표지 · 결론)에는 "와우 포인트" 표에서 기법 하나를 골라 쓸 수 있다. 덱 전체에 한두 번만.',
+     '6. 꼭 기억시킬 한두 장(표지 · 결론)에는 "와우 포인트" 표에서 기법 하나를 골라 쓸 수 있다. 덱 전체에 한두 번만. 표지 제목 글자는 "제목 글자 스타일" 표에서 이름으로 고를 수 있다(사용자가 이름을 말하면 그 스타일).',
      '7. 전체가 한 디자인으로 보이는지, 글자가 잘리지 않는지, 장이 넘어가는지 확인한다.', '',
      '**자료를 실제로 열어 읽지 못했다면 읽고 적용한 것처럼 말하지 않는다.** 열 수 없는 주소가 있으면 사용자에게 그 파일을 첨부해 달라고 한다. 사용자가 주지 않은 숫자 · 사실을 지어내지 않는다.', '',
      '## 스타일', '', '| ID | 이름 | 분위기 | 알맞은 전달 목적 | 상태 | 적용 안내 | 10장 예시 | 화면 |', '|---|---|---|---|---|---|---|---|']
@@ -533,6 +555,11 @@ C += ['## 와우 포인트 (%d가지, 기법 하나 = 덱 하나)' % len(WOW), '
       '| 번호 | 기법 | 묶음 | 한 줄 | 이럴 때 | 쓰는 곳 | 덱 |', '|---|---|---|---|---|---|---|']
 for w in WOW: C.append('| %s | %s | %s | %s | %s | %s | %swow/%s.html |' % (w['no'], w['name'], w['gname'], w['why'], ' / '.join(w['when']) or '—', w['use'].get('쓰는 곳', ''), BASE, w['no']))
 C += [''] + ['- **%s %s%s 덱을 다 만든 뒤 한 줄로 넣는다**: HTML 덱 맨 끝(`</body>` 앞)에 `%s`. 덱 안의 장을 그대로 떠서 쓰므로 덱을 고쳐도 다시 할 일이 없다. 설정은 script 태그에 `data-dir="up"`(올라오기) · `data-count`(줄에 세울 장 수, 기본 8) · `data-title`(솟아오를 표지 제목 선택자, 기본 h1). 덱 엔진은 건드리지 않고 끝에서 → 키를 보낸다(`window.DECK` 이 있으면 `DECK.next()`). 보기: %swow/parade.html' % (w['no'], w['name'], JOSA(w['name']), w['apply'], BASE) for w in WOW if w.get('apply')] + ['']
+C += ['## 제목 글자 스타일 (%d가지)' % len(TYS), '', '표지 제목 글자 처리. 사용자가 "네온 사인으로", "블랙레터 느낌" 처럼 이름으로 말하면 이 표의 만드는 법을 따른다. 견본(사람용): %stype.html · 견본 코드: %stype/type.css · %stype/type.js' % (BASE, BASE, BASE),
+      '글꼴은 저장소 `fonts/`의 OFL 글꼴. 아르데코 · 블랙레터는 맞는 한글 글꼴이 없어 자모를 SVG로 그린 것이라 견본은 "가나다"뿐이다 — 다른 제목에 쓰려면 같은 방법(굵은 면 + 가는 선 / 45° 펜촉 평행사변형)으로 그 글자의 자모를 새로 그린다.', '',
+      '| 스타일 | 영문 | 알아보는 법 | 만드는 법 | 어울리는 자리 | 글꼴 | 견본 |', '|---|---|---|---|---|---|---|']
+for t in TYS: C.append('| %s | %s | %s | %s | %s | %s | %stype.html#%s |' % (t['name'], t['en'], t['how'], t['make'], t['when'], t['font'] + (' (가나다 전용)' if t['hand'] else ''), BASE, t['id']))
+C += ['']
 C += ['## 구성 (역할마다 배치가 다른 셋. 모든 스타일에서 같은 이름으로 쓴다)', '', '| 역할 | 구성 | 모습 | 이럴 때 | 알맞은 분량 | 부품 | 보기(B 스타일) |', '|---|---|---|---|---|---|---|']
 for r in VAR['order']:
     for i, v in enumerate(VAR['roles'][r]): C.append('| %s | %s | %s | %s | %s | `%s` | %skit/B-var.html#%d |' % (RN[r]['name'] if i == 0 else '', v['name'], v['look'], v['when'], v['cond'], v['part'], BASE, VARN[(r, v['v'])]))
