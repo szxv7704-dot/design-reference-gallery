@@ -1,0 +1,62 @@
+<style>
+/* 재밌는 ② 가로세로 낱말 — 네모 칸 선과 글자만으로 만든 낱말 퍼즐. 연수에서 바로 퀴즈로 바꿔 쓴다. 포인트(보라)는 세로 낱말 하나 */
+.@P{--bg:#FAFAF7;--ink:#1B1B1F;--acc:#6A35F0;--sub:color-mix(in srgb,var(--ink) 60%,var(--bg));--hair:color-mix(in srgb,var(--ink) 22%,var(--bg));
+  --ft:"Do Hyeon","Gothic A1",sans-serif;--fb:"IBM Plex Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif;--fm:"IBM Plex Mono",Consolas,monospace;font-family:var(--fb)}
+.@P .pz{display:grid;grid-template-columns:repeat(6,var(--c));grid-template-rows:repeat(4,var(--c))}
+.@P .q{position:relative;outline:3u solid var(--ink);outline-offset:-1.5u;display:grid;place-items:center;font:400 calc(var(--c)*.6)/1 var(--ft)}
+.@P .q em{position:absolute;left:.12em;top:.1em;font:500 max(calc(var(--u)*20),calc(var(--c)*.2))/1 var(--fm);color:var(--sub)}
+.@P .q.d{background:color-mix(in srgb,var(--acc) 12%,var(--bg));color:var(--acc)}
+.@P .q.d em{color:var(--acc)}
+.@P .k{font-size:27u;font-weight:600;color:var(--sub);letter-spacing:.02em}
+/* 표지 */
+.@P .hd{left:120u;top:150u}
+.@P .tt{font:400 138u/1.04 var(--ft);margin-top:30u;letter-spacing:-.01em}
+.@P .sb{font-size:34u;margin-top:34u}
+.@P .p1{--c:104u;right:120u;top:248u}
+.@P .ft{left:120u;bottom:68u;font-size:23u;color:var(--sub)}
+.@P .hint{right:120u;top:700u;font-size:24u;color:var(--sub)}
+.@P .hint b{color:var(--acc);font-family:var(--fm);font-weight:500;margin-right:6u}
+/* 본문 */
+.@P .bt{left:120u;top:92u;font:400 66u var(--ft)}
+.@P .p2{--c:80u;left:120u;top:292u}
+.@P .cl{left:700u;right:120u;top:270u;display:grid;gap:10u}
+.@P .cl h3{font-size:24u;font-weight:600;color:var(--sub);padding-bottom:10u;border-bottom:2u solid var(--ink);margin-top:16u;letter-spacing:.04em}
+.@P .cl p{display:grid;grid-template-columns:44u 1fr;padding:12u 0 16u;border-bottom:1.5u solid var(--hair)}
+.@P .cl em{font:500 26u var(--fm);color:var(--sub);padding-top:8u}
+.@P .cl b{font:400 44u/1.15 var(--ft)}
+.@P .cl span{display:block;font-size:26u;color:var(--sub);margin-top:4u;line-height:1.45}
+.@P .cl .hot em,.@P .cl .hot b{color:var(--acc)}
+.@P .bn{left:120u;bottom:66u;font-size:23u;color:var(--sub)}
+</style>
+<section data-v="cover" aria-label="표지: 가로세로 유보통합 — 2027 유보통합 용어 바로 알기 연수">
+  <div class="a hd">
+    <p class="k e-up">2027 유보통합 용어 바로 알기 연수</p>
+    <h1 class="tt e-up" style="--d:.1s">가로세로<br>유보통합</h1>
+    <p class="sb e-up" style="--d:.2s">열쇠 세 개로 푸는 새 낱말</p>
+  </div>
+  <div class="a pz p1">
+    <span class="q e-grow" style="grid-area:1/1;--d:.4s"><em>1</em>어</span><span class="q e-grow" style="grid-area:1/2;--d:.48s">린</span><span class="q d e-grow" style="grid-area:1/3;--d:.56s"><em>2</em>이</span><span class="q e-grow" style="grid-area:1/4;--d:.64s">집</span>
+    <span class="q d e-grow" style="grid-area:2/3;--d:.76s">음</span>
+    <span class="q d e-grow" style="grid-area:3/3;--d:.88s"><em>3</em>교</span><span class="q e-grow" style="grid-area:3/4;--d:1.04s">육</span><span class="q e-grow" style="grid-area:3/5;--d:1.12s">과</span><span class="q e-grow" style="grid-area:3/6;--d:1.2s">정</span>
+    <span class="q d e-grow" style="grid-area:4/3;--d:.96s">육</span>
+  </div>
+  <p class="a hint e-fade" style="--d:1.35s"><b>2↓</b>유치원 · 어린이집과 초등학교 사이</p>
+  <p class="a ft e-fade" style="--d:1.35s">○○교육청 유보통합추진단 · 2027. 1.</p>
+</section>
+<section data-v="body" aria-label="본문: 세 낱말만 알면 내년 계획이 읽힙니다">
+  <h2 class="a bt e-up">세 낱말만 알면 내년 계획이 읽힙니다</h2>
+  <div class="a pz p2 e-fade" style="--d:.2s">
+    <span class="q" style="grid-area:1/1"><em>1</em>어</span><span class="q" style="grid-area:1/2">린</span><span class="q d" style="grid-area:1/3"><em>2</em>이</span><span class="q" style="grid-area:1/4">집</span>
+    <span class="q d" style="grid-area:2/3">음</span>
+    <span class="q d" style="grid-area:3/3"><em>3</em>교</span><span class="q" style="grid-area:3/4">육</span><span class="q" style="grid-area:3/5">과</span><span class="q" style="grid-area:3/6">정</span>
+    <span class="q d" style="grid-area:4/3">육</span>
+  </div>
+  <div class="a cl">
+    <h3 class="e-fade" style="--d:.35s;margin-top:0">가로 열쇠</h3>
+    <p class="e-up" style="--d:.45s"><em>1</em><span><b>어린이집</b><span>0~5세 영유아를 맡아 돌보고 가르치는 기관</span></span></p>
+    <p class="e-up" style="--d:.55s"><em>3</em><span><b>교육과정</b><span>기관이 한 해 동안 무엇을 어떻게 배우게 할지 짠 계획</span></span></p>
+    <h3 class="e-fade" style="--d:.65s">세로 열쇠</h3>
+    <p class="hot e-up" style="--d:.75s"><em>2</em><span><b>이음교육</b><span>유치원 · 어린이집에서 초등학교 1학년으로 넘어가는 때를 잇는 교육</span></span></p>
+  </div>
+  <p class="a bn e-fade" style="--d:.9s">글자를 지우면 연수 시작 퀴즈로 바로 씁니다</p>
+</section>

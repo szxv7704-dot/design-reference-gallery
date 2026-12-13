@@ -1,0 +1,49 @@
+<style>
+/* 재밌는 ① 괄호와 취소선 — 화면을 채우는 가는 괄호 한 쌍과 제목 뒤의 '(진짜로)', 본문은 줄일 일을 취소선으로 긋는다. 포인트(주황)는 '(진짜로)'와 취소선 */
+.@P{--bg:#F2F0E9;--ink:#151515;--acc:#FF4F1F;--sub:color-mix(in srgb,var(--ink) 60%,var(--bg));--hair:color-mix(in srgb,var(--ink) 22%,var(--bg));
+  --ft:"Black Han Sans","Gothic A1",sans-serif;--fb:"Gothic A1","Malgun Gothic","Apple SD Gothic Neo",sans-serif;font-family:var(--fb)}
+.@P .pa{top:50%;font:300 700u/1 var(--fb);margin-top:-380u;color:var(--ink)}
+.@P .pl{left:96u}.@P .pr{right:96u}
+@keyframes @P-inl{from{opacity:0;transform:translateX(calc(var(--u)*-140))}to{opacity:1;transform:none}}
+@keyframes @P-inr{from{opacity:0;transform:translateX(calc(var(--u)*140))}to{opacity:1;transform:none}}
+.@P-s.run .pl.e-up{animation-name:@P-inl}.@P-s.run .pr.e-up{animation-name:@P-inr}
+.@P .mid{left:0;right:0;top:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.@P .k{font-size:28u;font-weight:500;color:var(--sub);letter-spacing:.04em}
+.@P .tt{font:400 168u/1.05 var(--ft);letter-spacing:-.01em;margin-top:26u}
+.@P .jk{font-size:58u;font-weight:700;color:var(--acc);margin-top:18u;letter-spacing:.02em}
+.@P .ft{left:0;right:0;bottom:62u;text-align:center;font-size:23u;color:var(--sub)}
+/* 본문 */
+.@P .bt{left:120u;top:88u;font:400 70u var(--ft)}
+.@P .lab{top:228u;font-size:25u;font-weight:700;color:var(--sub);letter-spacing:.04em}
+.@P .rows{left:120u;right:120u;top:282u;display:grid;grid-template-columns:600u 120u 1fr;border-bottom:1.5u solid var(--hair)}
+.@P .rows > *{display:flex;align-items:center;height:104u;border-top:1.5u solid var(--hair)}
+.@P .rows .x{font-size:44u;font-weight:700;color:var(--sub)}
+.@P .rows .x s{text-decoration:none;position:relative}
+.@P .rows .x s::after{content:"";position:absolute;left:-.1em;right:-.1em;top:39%;height:7u;background:var(--acc);transform-origin:left;border-radius:4u}
+.@P-s.run .rows .x s::after{animation:@P-dx .45s cubic-bezier(.45,0,.2,1) var(--sd,1s) both}
+.@P .rows .ar{font-size:54u;font-weight:300;justify-content:center}
+.@P .rows .o{font-size:42u;font-weight:800;letter-spacing:-.02em}
+.@P .sum{left:120u;bottom:64u;display:flex;align-items:baseline;gap:22u}
+.@P .sum b{font:400 46u var(--ft)}
+.@P .sum span{font-size:24u;color:var(--sub)}
+</style>
+<section data-v="cover" aria-label="표지: 회의는 짧게 (진짜로) — 2027 학교 회의 문화 바꾸기">
+  <p class="a pa pl e-up">(</p><p class="a pa pr e-up">)</p>
+  <div class="a mid">
+    <p class="k e-up" style="--d:.35s">2027 학교 회의 문화 바꾸기</p>
+    <h1 class="tt e-up" style="--d:.45s">회의는 짧게</h1>
+    <p class="jk e-up" style="--d:1.05s">(진짜로)</p>
+  </div>
+  <p class="a ft e-fade" style="--d:1.2s">○○교육청 교원업무지원과 · 시범학교 12곳과 함께</p>
+</section>
+<section data-v="body" aria-label="본문: 줄일 것은 긋고, 남길 것만 남겼습니다">
+  <h2 class="a bt e-up">줄일 것은 긋고, 남길 것만 남겼습니다</h2>
+  <p class="a lab e-fade" style="left:120u;--d:.2s">줄인 것</p><p class="a lab e-fade" style="left:840u;--d:.2s">대신 이렇게</p>
+  <div class="a rows">
+    <span class="x e-fade" style="--d:.3s"><s style="--sd:.9s">회의 자료 출력</s></span><span class="ar e-fade" style="--d:1.2s">→</span><span class="o e-up" style="--d:1.25s">화면으로 하루 전 공유</span>
+    <span class="x e-fade" style="--d:.4s"><s style="--sd:1.05s">전달만 하는 회의</s></span><span class="ar e-fade" style="--d:1.3s">→</span><span class="o e-up" style="--d:1.35s">메신저 공지로 대신</span>
+    <span class="x e-fade" style="--d:.5s"><s style="--sd:1.2s">끝나는 시간 없는 회의</s></span><span class="ar e-fade" style="--d:1.4s">→</span><span class="o e-up" style="--d:1.45s">30분 알람, 넘치면 다음에</span>
+    <span class="x e-fade" style="--d:.6s"><s style="--sd:1.35s">회의 뒤 결과 보고서</s></span><span class="ar e-fade" style="--d:1.5s">→</span><span class="o e-up" style="--d:1.55s">정한 것 세 줄만 남기기</span>
+  </div>
+  <p class="a sum e-fade" style="--d:1.7s"><b>평균 52분 → 28분</b><span>시범학교 12곳 한 학기 회의 시간(가상 예시)</span></p>
+</section>

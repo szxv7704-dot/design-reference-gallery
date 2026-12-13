@@ -148,6 +148,8 @@ h2 small,h3 small{margin-left:10px;font-size:14px;font-weight:400;color:var(--so
 a.mc{text-decoration:none}.mc > b:last-child{margin-bottom:10px}
 .mc .lk{margin-top:auto;padding:8px 10px 10px;color:var(--ink)}
 .mc .tg{color:var(--key);font-weight:700}
+.lt2{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border-bottom:1px solid var(--line)}.lt2 img{border-bottom:0}
+.ltg{grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr))}.ltf{margin:4px 0 16px}
 .short{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
 .short a{display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 8px;padding:14px 16px;background:var(--bg);border:1px solid var(--line);border-radius:10px;text-decoration:none;font-weight:700}
 .short a small{grid-column:1;font-size:13px;font-weight:400;color:var(--soft);line-height:1.45}
@@ -287,6 +289,32 @@ H.append('</div>')
 H.append('<div id="coverwrap"><h2 id="covers">표지에서 넓힌 덱 <small>%d벌 — 표지마다 10장, 구성 조합이 모두 다릅니다</small></h2>' % len(covers))
 NB = sum(1 for d in CDECK.values() if d.get('bespoke'))
 H.append('<p class="note">표지마다 10장: 그 표지만의 장치(띠 · 절취선 · 이름표 · 진행 표시 같은 것)를 본문 틀로 옮기고, 기존 본문 장표를 서로 다르게 빌려 섞었습니다. 한 표지의 장치는 다른 덱에 쓰지 않습니다.%s</p>' % ((' 아직 색 · 글꼴만 맞춘 덱 %d벌.' % (len(CDECK) - NB)) if len(CDECK) > NB else '') + '<div class="minis">%s</div></div>' % ''.join(cover_card(r) for r in sorted(covers, key=lambda r: (not CDECK.get(r['no'], {}).get('bespoke'), r['no']))))
+# 선과 글자 장표(scripts/linetype.py): 그림 없이 선과 글자만으로 정돈한 표지 + 본문 한 쌍. 단정한 분위기의 세부 분위기 넷으로 골라 본다
+import linetype
+LT = [r for r in vis if r.get('series') == '선과 글자']
+LT_SUB = [v['name'] for v in linetype.SUBS.values()]
+def lt_card(r, up=''):
+    body = '%s%s%s' % (r['file'], ver(r), '&v=body' if ver(r) else '?v=body')
+    return ('<article class="mc ltc" data-sub="%s"><div class="lt2"><a href="%s%s%s" target="_blank" rel="noopener"><img src="%s%s%s" alt="%s 표지" loading="lazy" width="640" height="360"></a>'
+            '<a href="%s%s" target="_blank" rel="noopener"><img src="%s%s%s" alt="%s 본문" loading="lazy" width="640" height="360"></a></div>'
+            '<b>%s <small>#%d</small></b><p class="tg">단정한 › %s</p><p>%s</p>'
+            '<p class="lk"><a href="%s%s%s" target="_blank" rel="noopener">표지</a> · <a href="%s%s" target="_blank" rel="noopener">본문</a> · <a href="%sdeck.html?cover=%d" target="_blank" rel="noopener">덱으로 넘겨 보기</a> · <a href="%s%s" target="_blank" rel="noopener">가벼운 코드</a></p></article>') % (
+        E(r['subtone']), up, E(r['file']), ver(r), up, E(r['thumb']), ver(r), E(name(r)), up, E(body), up, E(r['body_thumb']), ver(r), E(name(r)),
+        E(name(r)), r['no'], E(r['subtone']), E(r.get('takeaway') or ''), up, E(r['file']), ver(r), up, E(body), up, r['no'], up, E(RS.light(r)))
+if LT:
+    H.append('<h2 id="linetype">선과 글자 장표 <small>%d쌍 — 그림 · 사진 없이 선과 글자만으로 정돈하고 시선을 모은 표지 + 본문</small></h2>'
+             '<p class="note">단정한 분위기를 <b>%s</b> 넷으로 나눴습니다. 색은 바탕 + 글자색 + 포인트 1색, 포인트는 한 장에 한 곳. 카드의 두 그림은 같은 쌍의 표지와 본문입니다. AI에게는 <b>가벼운 코드</b> 주소를 주고 "이 장표처럼"이라고 요청하세요.</p>'
+             '<div class="chips ltf" id="ltf" role="group" aria-label="세부 분위기"><button type="button" data-s="" aria-pressed="true">전체 %d</button>%s</div>'
+             '<div class="minis ltg" id="ltg">%s</div>' % (len(LT), ' · '.join(LT_SUB), len(LT),
+                 ''.join('<button type="button" data-s="%s" aria-pressed="false">%s %d</button>' % (E(n), E(n), sum(1 for r in LT if r['subtone'] == n)) for n in LT_SUB),
+                 ''.join(lt_card(r) for n in LT_SUB for r in LT if r['subtone'] == n)))
+LT_JS = r'''
+// 선과 글자: 세부 분위기로 거르기
+const ltf = document.getElementById('ltf');
+if (ltf) ltf.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return;
+  ltf.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  document.querySelectorAll('#ltg .ltc').forEach(c => { c.hidden = !!b.dataset.s && c.dataset.sub !== b.dataset.s; }); });
+'''
 H.append('<pre class="req" id="reqPick" hidden>%s</pre>' % E(REQ_PICK))
 H.append('<div class="tray" id="tray" hidden><span id="trayN"></span><button type="button" id="trayGo">비교하기</button><button type="button" id="trayX" aria-label="비교 비우기">비우기</button></div>'
          '<dialog id="cmp" aria-label="스타일 비교"><div class="cmpgrid" id="cmpgrid"></div><div class="acts"><button type="button" class="btn" id="cmpClose">닫기</button></div></dialog>')
@@ -309,7 +337,7 @@ if DECKS:
     H.append('<h2 id="decks">한 벌로 만든 덱 <small>%d벌 — 표지 연출부터 본문까지 통째로 만든 발표 덱. 스타일 세트와 달리 적용 안내 · 구성 모음은 없고, 페이지에서 코드를 복사해 씁니다</small></h2><div class="minis">%s</div>' % (
         len(DECKS), ''.join('<article class="mc"><a href="%s%s" target="_blank" rel="noopener"><img src="%s%s" alt="%s" loading="lazy" width="640" height="360"></a><b>%s <small>#%d</small></b><p>%s</p><p class="lk"><a href="%s%s" target="_blank" rel="noopener">넘겨 보기 · 코드 복사</a></p></article>' % (
             E(r['file']), ver(r), E(r['thumb']), ver(r), E(name(r)), E(name(r)), r['no'], E((r.get('takeaway') or r.get('topic') or '')[:70]), E(r['file']), ver(r)) for r in DECKS)))
-sizes = {'concept': page('concept.html', '컨셉 정하기 — 발표 디자인 라이브러리', '표지부터 마무리까지 한 벌인 덱: 스타일 세트 %d · 표지에서 넓힌 덱 %d.' % (len(STYLES), len(CDECK)), 'present.html', '\n'.join(H), INDEX_JS)}
+sizes = {'concept': page('concept.html', '컨셉 정하기 — 발표 디자인 라이브러리', '표지부터 마무리까지 한 벌인 덱: 스타일 세트 %d · 표지에서 넓힌 덱 %d · 선과 글자 장표 %d쌍.' % (len(STYLES), len(CDECK), len(LT)), 'present.html', '\n'.join(H), INDEX_JS + LT_JS)}
 
 # ── 역할별 구성 셋(스타일 화면 · 본문 구성 · catalog 가 함께 쓴다) ──
 def var_cards(role, f, up='', mark=False):
@@ -353,7 +381,7 @@ for s in STYLES:
 
 # ── body.html: 역할마다 배치가 다른 구성을 나란히 ──
 B = ['<p class="crumb"><a href="present.html">← 발표자료 고르기</a></p><h1>본문 지정하기</h1><p class="lead">같은 내용도 보여 주는 방식이 여럿입니다. 역할마다 <b>배치가 다른 구성 셋</b>을 나란히 놓았습니다. 내용에 맞는 구성을 고르세요.</p><div class="short" style="margin-top:20px">%s</div>' % ''.join(
-    '<a href="#r-%s">%s</a>' % (r, E(RN[r]['name']) if r in RN else {'more': '그 밖의 구성', 'move': '움직이는 분류', 'own': '분위기별 본문', 'shared': '공용 본문 모음'}[r]) for r in VAR['order'] + ['more', 'move', 'own', 'shared']),
+    '<a href="#r-%s">%s</a>' % (r, E(RN[r]['name']) if r in RN else {'more': '그 밖의 구성', 'move': '움직이는 분류', 'lt': '선과 글자 본문', 'own': '분위기별 본문', 'shared': '공용 본문 모음'}[r]) for r in VAR['order'] + ['more', 'move', 'lt', 'own', 'shared']),
      '<div class="sw"><span>입혀 볼 스타일</span><div class="chips" id="sw" role="group" aria-label="입혀 볼 스타일">%s</div></div>' % ''.join(
          '<button type="button" data-f="%s" aria-pressed="%s">%s</button>' % (s['id'], 'true' if s['id'] == 'B' else 'false', E(s['name'])) for s in STYLES)]
 for r in VAR['order']:
@@ -380,6 +408,16 @@ def ref_body(r, tag=''):
         E(r['file']), ver(r), E(r['thumb']), ver(r), E(name(r)), E(name(r)), r['no'], ('<p class="tg">%s</p>' % ' · '.join(E(b) for b in bits)) if bits else '', E(RS.one(r)),
         E(r['file']), ver(r), E(RS.light(r)))
 ref_grid = lambda rs, tag=lambda r: '': '<div class="minis">%s</div>' % ''.join(ref_body(r, tag(r)) for r in rs)
+# 선과 글자 본문: 표지와 한 쌍인 완성 본문(본문만 보기 = ?v=body). 세부 분위기별로
+if LT:
+    B.append('<h2 id="r-lt">선과 글자 본문 <small>%d개 — 그림 없이 선과 글자만. 단정한 › %s</small></h2><p class="note">표지와 한 쌍으로 만든 완성 본문입니다. 스타일을 입혀 바꾸지 않습니다. 짝인 표지는 <a href="concept.html#linetype">컨셉 정하기 · 선과 글자 장표</a>에 있습니다.</p>' % (len(LT), ' · '.join(LT_SUB)))
+    for n in LT_SUB:
+        rs = [r for r in LT if r['subtone'] == n]
+        if rs: B.append('<h3>%s <small>%s</small></h3><div class="minis">%s</div>' % (E(n), E(next(v['desc'] for v in linetype.SUBS.values() if v['name'] == n)), ''.join(
+            '<article class="mc"><a href="%s%s%s" target="_blank" rel="noopener"><img src="%s%s" alt="%s 본문" loading="lazy" width="640" height="360"></a><b>%s <small>#%d</small></b><p>%s</p>'
+            '<p class="lk"><a href="%s%s%s" target="_blank" rel="noopener">원본</a> · <a href="%s?v=body" target="_blank" rel="noopener">가벼운 코드</a></p></article>' % (
+                E(r['file']), ver(r), '&v=body' if ver(r) else '?v=body', E(r['body_thumb']), ver(r), E(name(r)), E(name(r)), r['no'], E(re.sub(r'^.*?—\s*', '', r['topic'])[:70]),
+                E(r['file']), ver(r), '&v=body' if ver(r) else '?v=body', E(RS.light(r))) for r in rs)))
 own_n = len({r['no'] for f in RS.FAMS for r in RS.own(f)})
 B.append('<h2 id="r-own">분위기별 본문 <small>%d개 — 그 분위기에서만 어울리는 완성 장표</small></h2><p class="note">위 구성 셋과 달리 스타일을 입혀 바꾸지 않는 완성 장표입니다. 그림을 누르면 원본이 열립니다. AI에게는 <b>가벼운 코드</b> 주소를 주고 "이 장표처럼"이라고 요청하세요. 두 분위기에 어울리는 장표는 양쪽에 다 있습니다.</p>' % own_n)
 for f in RS.FAMS:
@@ -551,6 +589,11 @@ for no in sorted(CDECK):
     d = CDECK[no]; C.append('| #%d | %s | %s | %scovers/%d.html | %scovers/%d.css | %s |' % (no, d['name'], d['base'], BASE, no, BASE, no,
         ('**표지의 장치를 본문까지** — ' + d['device'] + ' · 빌린 본문 ' + ' '.join('#%d' % x for x in d['refs'])) if d.get('bespoke') else '색 · 글꼴만 맞춤 — ' + ' / '.join(d['combo'])))
 C += ['']
+if LT:
+    C += ['## 선과 글자 장표 (%d쌍, 표지 + 본문)' % len(LT), '',
+          '그림 · 사진 없이 선과 글자만으로 정돈하고 시선을 모은 장표. 단정한 분위기의 세부 분위기(%s)마다 두 쌍. 색은 바탕 + 글자색 + 포인트 1색, 포인트는 한 장에 한 곳. 사용자가 세부 분위기로 말하면("정중하게", "신뢰감 있게", "약간 귀엽게", "재밌게") 여기서 고른다. 자세한 목록: %scatalog/linetype.md' % (' · '.join(LT_SUB), BASE), '',
+          '| 번호 | 이름 | 세부 분위기 | 가져갈 장치 | 코드(표지 · 본문은 ?v=body) |', '|---|---|---|---|---|']
+    C += ['| #%d | %s | 단정한 › %s | %s | %s%s |' % (r['no'], name(r), r['subtone'], r.get('takeaway', ''), BASE, RS.light(r)) for n in LT_SUB for r in LT if r['subtone'] == n] + ['']
 C += ['## 와우 포인트 (%d가지, 기법 하나 = 덱 하나)' % len(WOW), '', '발표 연출 기법. 덱마다 3장(표지 · 크게 보기 · 쓰는 법). 한 발표에 한두 번만 쓴다.', '',
       '| 번호 | 기법 | 묶음 | 한 줄 | 이럴 때 | 쓰는 곳 | 덱 |', '|---|---|---|---|---|---|---|']
 for w in WOW: C.append('| %s | %s | %s | %s | %s | %s | %swow/%s.html |' % (w['no'], w['name'], w['gname'], w['why'], ' / '.join(w['when']) or '—', w['use'].get('쓰는 곳', ''), BASE, w['no']))

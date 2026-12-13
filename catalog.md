@@ -137,6 +137,21 @@
 | #106 | 새로운 일상이 도착했습니다 | B | https://szxv7704-dot.github.io/design-reference-gallery/covers/106.html | https://szxv7704-dot.github.io/design-reference-gallery/covers/106.css | **표지의 장치를 본문까지** — 고정폭 'DELIVERED · …' 줄 · 주황 테이프 띠(화살표 + OPEN NEW POSSIBILITIES) · 송장 라벨(바코드 · 보내는 분 · 받는 분 · 물품명 · NXT 번호 · 주황 도장) · 위 테두리 주황인 꺼낸 카드 세 장 · 표지 원화의 택배 상자 · 빌린 본문 #87 #76 #73 |
 | #109 | 피사체는 그대로, 시선은 새로 | B | https://szxv7704-dot.github.io/design-reference-gallery/covers/109.html | https://szxv7704-dot.github.io/design-reference-gallery/covers/109.css | **표지의 장치를 본문까지** — 전시 포스터 틀(위 가는 줄 'NEW WAYS OF SEEING ··· EXHIBITION / 0n', 아래 질문과 'PERSPECTIVE / ANALOG STUDY') · 아주 굵은 고딕 결론 · 렌즈 조각 줄(장마다 하나씩 끼워짐) · 빨간 뷰파인더 꺾쇠 · 표지 원화의 렌즈 조각과 고양이 · 카메라 사진 · 빌린 본문 #53 #94 |
 
+## 선과 글자 장표 (8쌍, 표지 + 본문)
+
+그림 · 사진 없이 선과 글자만으로 정돈하고 시선을 모은 장표. 단정한 분위기의 세부 분위기(정중한 · 신뢰감 · 약간 귀여운 · 재밌는)마다 두 쌍. 색은 바탕 + 글자색 + 포인트 1색, 포인트는 한 장에 한 곳. 사용자가 세부 분위기로 말하면("정중하게", "신뢰감 있게", "약간 귀엽게", "재밌게") 여기서 고른다. 자세한 목록: https://szxv7704-dot.github.io/design-reference-gallery/catalog/linetype.md
+
+| 번호 | 이름 | 세부 분위기 | 가져갈 장치 | 코드(표지 · 본문은 ?v=body) |
+|---|---|---|---|---|
+| #123 | 모시는 글 겹괘선 | 단정한 › 정중한 | 겹괘선 액자 + 가운데 맞춤 명조, 식순은 점선 이음줄로 시각과 담당을 잇는다 | https://szxv7704-dot.github.io/design-reference-gallery/light/123.html |
+| #124 | 세로로 쓴 인사 | 단정한 › 정중한 | 세로 글줄 + 세로 괘선으로 편지처럼, 본문은 같은 괘선을 칸막이로 숫자 셋 | https://szxv7704-dot.github.io/design-reference-gallery/light/124.html |
+| #125 | 기준선에 선 숫자 | 단정한 › 신뢰감 | 굵은 기준선 하나 + 눈금, 결과 숫자는 선 위에 서고 근거는 번호 줄로 | https://szxv7704-dot.github.io/design-reference-gallery/light/125.html |
+| #126 | 각주 달린 보고 | 단정한 › 신뢰감 | 여백 세로줄 + 위첨자 번호 + 각주 줄로 '근거가 붙은 보고'를 생김새로 보여 준다 | https://szxv7704-dot.github.io/design-reference-gallery/light/126.html |
+| #127 | 둥근 밑줄 | 단정한 › 약간 귀여운 | 끝이 둥근 굵은 밑줄 하나 + 둥근 글꼴, 본문은 둥근 선 네 칸에 같은 밑줄 한 번 | https://szxv7704-dot.github.io/design-reference-gallery/light/127.html |
+| #128 | 공책 줄 위의 크기 놀이 | 단정한 › 약간 귀여운 | 네 줄 공책 선 위에 작은 글자와 큰 글자를 나란히 — 크기 대비가 곧 내용 | https://szxv7704-dot.github.io/design-reference-gallery/light/128.html |
+| #129 | 괄호와 취소선 | 단정한 › 재밌는 | 화면 높이의 가는 괄호 + 혼잣말 같은 '(진짜로)', 본문은 취소선으로 줄일 것을 긋는다 | https://szxv7704-dot.github.io/design-reference-gallery/light/129.html |
+| #130 | 가로세로 낱말 | 단정한 › 재밌는 | 네모 칸 선 + 글자로 낱말 퍼즐, 본문은 가로 · 세로 열쇠로 풀이 | https://szxv7704-dot.github.io/design-reference-gallery/light/130.html |
+
 ## 와우 포인트 (37가지, 기법 하나 = 덱 하나)
 
 발표 연출 기법. 덱마다 3장(표지 · 크게 보기 · 쓰는 법). 한 발표에 한두 번만 쓴다.

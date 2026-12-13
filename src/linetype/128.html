@@ -1,0 +1,48 @@
+<style>
+/* 약간 귀여운 ② 공책 줄과 글자 크기 — 네 줄 공책의 가는 선 위에 아주 작은 글자와 아주 큰 글자를 나란히 앉힌다. 포인트(노랑)는 형광펜 줄 하나 */
+.@P{--bg:#EAF3F1;--ink:#20313B;--acc:#FFC23C;--sub:color-mix(in srgb,var(--ink) 62%,var(--bg));--hair:color-mix(in srgb,var(--ink) 26%,var(--bg));
+  --ft:"Gothic A1","Malgun Gothic","Apple SD Gothic Neo",sans-serif;font-family:var(--ft)}
+.@P .ln{left:0;right:0;height:1.5u;background:var(--hair)}
+.@P .ln.mid{height:0;background:none;border-top:1.5u dashed var(--hair)}
+.@P .ln.base{height:3u;background:color-mix(in srgb,var(--ink) 55%,var(--bg))}
+.@P .k{font-size:27u;font-weight:500;color:var(--sub)}
+.@P .row{display:flex;align-items:baseline;white-space:nowrap}
+.@P .hl{position:relative;z-index:0}
+.@P .hl::before{content:"";position:absolute;z-index:-1;left:-.12em;right:-.12em;bottom:.02em;height:.42em;background:var(--acc);border-radius:.1em;transform-origin:left;transform:scaleX(var(--hs,1))}
+.@P-s.run .hl::before{animation:@P-dx .7s cubic-bezier(.45,0,.2,1) var(--hd,1s) both}
+/* 표지: 기준선 y=612 */
+.@P .hd{left:120u;top:110u}
+.@P .note{right:120u;top:112u;font-size:28u;font-weight:300;color:var(--sub)}
+.@P .cv{left:116u;bottom:calc(var(--u)*258);line-height:1}
+.@P .xs{font-size:40u;font-weight:500;margin-right:26u}
+.@P .xl{font-size:400u;font-weight:900;letter-spacing:-.04em;line-height:.8;margin-right:30u;position:relative;top:-22u}
+.@P .md{font-size:76u;font-weight:900;letter-spacing:-.03em}
+.@P .ft{left:120u;bottom:70u;font-size:24u;color:var(--sub)}
+/* 본문: 기준선 y=580 */
+.@P .bt{left:120u;top:92u;font-size:54u;font-weight:900;letter-spacing:-.03em}
+.@P .bs{left:120u;top:170u;font-size:27u;color:var(--sub)}
+.@P .steps{left:120u;right:120u;bottom:calc(var(--u)*320);display:grid;grid-template-columns:230u 100u 420u 100u 1fr;align-items:baseline;line-height:1;white-space:nowrap}
+.@P .s1{font-size:46u;font-weight:700;justify-self:start}
+.@P .s2{font-size:74u;font-weight:800;letter-spacing:-.02em}
+.@P .s3{font-size:116u;font-weight:900;letter-spacing:-.04em}
+.@P .ar{font-size:44u;font-weight:300;color:var(--sub);justify-self:center}
+.@P .info{left:120u;right:120u;top:622u;display:grid;grid-template-columns:230u 100u 420u 100u 1fr;font-size:26u;line-height:1.45;color:var(--sub)}
+.@P .info b{display:block;color:var(--ink);font-weight:800}
+.@P .info i{visibility:hidden}
+.@P .bn{left:120u;bottom:70u;font-size:22u;color:var(--sub)}
+</style>
+<section data-v="cover" aria-label="표지: 작은 손이 큰 생각을 키워요 — 2027 유아 탐구 놀이 지원 계획">
+  <i class="a ln e-dx" style="top:330u;--d:0s"></i><i class="a ln mid e-dx" style="top:470u;--d:.1s"></i><i class="a ln base e-dx" style="top:610u;--d:.2s"></i><i class="a ln e-dx" style="top:720u;--d:.3s"></i>
+  <div class="a hd e-up" style="--d:.3s"><p class="k">2027 유아 탐구 놀이 지원 계획</p></div>
+  <p class="a note e-fade" style="--d:1.3s">작게 시작해서, 크게.</p>
+  <p class="a cv row"><span class="xs hl e-up" style="--d:.5s;--hd:1.2s">작은 손이</span><span class="xl e-grow" style="--d:.7s">큰</span><span class="md e-up" style="--d:.95s">생각을 키워요</span></p>
+  <p class="a ft e-fade" style="--d:1.3s">○○교육청 유아교육과 · 2027. 2.</p>
+</section>
+<section data-v="body" aria-label="본문: 탐구 놀이 공간은 작게 시작해 크게 넓힙니다">
+  <i class="a ln e-dx" style="top:400u"></i><i class="a ln mid e-dx" style="top:490u;--d:.08s"></i><i class="a ln base e-dx" style="top:578u;--d:.16s"></i><i class="a ln e-dx" style="top:612u;--d:.24s"></i>
+  <h2 class="a bt e-up" style="--d:.2s">탐구 놀이 공간은 작게 시작해 크게 넓힙니다</h2>
+  <p class="a bs e-up" style="--d:.3s">한 해에 한 칸씩, 놀이가 머무는 자리를 넓혀 갑니다</p>
+  <p class="a steps"><span class="s1 hl e-up" style="--d:.45s;--hd:1.3s">교실 한 켠</span><span class="ar e-fade" style="--d:.7s">→</span><span class="s2 e-up" style="--d:.75s">유치원 마당</span><span class="ar e-fade" style="--d:.95s">→</span><span class="s3 e-up" style="--d:1s">마을 전체</span></p>
+  <div class="a info e-fade" style="--d:1.15s"><span><b>2027</b>유치원 120곳</span><i>→</i><span><b>2028</b>마당 놀이터 60곳</span><i>→</i><span><b>2029</b>마을 연계 20곳</span></div>
+  <p class="a bn e-fade" style="--d:1.2s">※ 곳 수는 계획 목표(가상 예시)</p>
+</section>

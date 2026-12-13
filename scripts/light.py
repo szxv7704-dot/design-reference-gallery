@@ -81,7 +81,11 @@ def slide_js():
     for fn in os.listdir(os.path.join(ROOT, 'fonts')):
         m = re.match(r'(.+)-(\d+)\.woff2$', fn)
         if m: have.setdefault(m.group(1), []).append(m.group(2))
-    for no, c in json.load(open(os.path.join(ROOT, 'data', 'covers.json'), encoding='utf-8'))['covers'].items():
+    covs = json.load(open(os.path.join(ROOT, 'data', 'covers.json'), encoding='utf-8'))['covers']
+    # 선과 글자 장표(scripts/linetype.py)의 표지도 같은 다섯 값으로(covers.json 에 넣으면 covers.py 가 10장 덱을 만들려 해서 따로 둔다)
+    sys.path.insert(0, os.path.join(ROOT, 'scripts')); import linetype
+    covs.update({str(m['no']): linetype.token(m) for m in linetype.PAIRS})
+    for no, c in covs.items():
         fb = '"Apple SD Gothic Neo","Malgun Gothic",sans-serif'
         vars_ = {'--ds-bg': c['bg'], '--ds-surface': mix(c['bg'], '#FFFFFF', .7), '--ds-ink': c['ink'], '--ds-sub': mix(c['ink'], c['bg'], .42), '--ds-line': mix(c['ink'], c['bg'], .84),
                  '--ds-accent': c['accent'], '--ds-accent2': c['base'], '--ds-c1': mix(c['base'], c['ink'], .4), '--ds-c2': c['base'], '--ds-c3': mix(c['base'], '#FFFFFF', .32),

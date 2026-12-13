@@ -18,6 +18,6 @@ const { chromium } = require('playwright');
     return null;
   });
   const clip = box || { x: 0, y: 0, width: 1280, height: 720 };
-  await page.screenshot({ path: out, type: 'jpeg', quality: 78, clip });
+  await page.screenshot({ path: out, type: 'jpeg', quality: 78, clip, fullPage: true });   // fullPage: 표지가 첫 화면 아래로 조금 내려가도 잘리지 않게
   await browser.close();
 })();

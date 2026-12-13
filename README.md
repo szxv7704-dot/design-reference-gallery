@@ -19,6 +19,7 @@
 | `src/flows/` | 예시 발표의 원본(스타일 공용): `var.html`(구성 모음 — 역할마다 배치가 다른 구성 셋. 10장 예시는 여기서 스타일마다 다른 조합을 골라 만든다, `data/variants.json`) · `set2.html`(다른 주제) · `plan.html` · `share.html` |
 | `refs.html` · `deck.html` · `catalog/` · `light/` · `data/covers.json` | 참고 장표 모음(기존 장표 118개 · 아이콘) · 표지별 미리보기 · 참고 목록 · 가벼운 코드. `scripts/site.py` · `scripts/light.py`가 만든다. 참고 장표를 나누는 기준(분위기 전용 본문 · 공용 본문 · 덱 대표)은 `scripts/refsel.py` 하나에 두고 `site.py` · `gallery.py`(본문 지정하기)가 같이 쓴다 |
 | `refs/NN.html` · `thumbs/NN.jpg` · `data/rounds.json` | 참고 장표 원본 · 썸네일 · 목록 |
+| `src/linetype/{번호}.html` · `data/linetype.json` · `scripts/linetype.py` | **선과 글자 장표**(#123~#130): 그림 없이 선과 글자만으로 정돈한 표지 + 본문 한 쌍 = 한 회차, 단정한 분위기의 세부 분위기(정중한 · 신뢰감 · 약간 귀여운 · 재밌는) × 두 쌍. 장표 CSS · 표지 · 본문은 손으로 쓰고(`.@P` 접두어 · `24u` = 가상 1600 × 900 단위), 설명 · 색 · 글꼴은 json. `linetype.py`가 `src/{번호}/page.html`을 만든다. 본문만 보기는 `?v=body`, 본문 썸네일 `thumbs/{번호}-body.jpg`. 컨셉 정하기 · 본문 지정하기 · 참고 장표 모음에 따로 묶인다 |
 | `docs/worklog.md` | 작업 기록: 스타일 현황 · 한 검증 · 다음 시작점 |
 
 다시 만드는 순서:
@@ -31,6 +32,16 @@ node scripts/wow_thumbs.js        # 와우 포인트 목록 썸네일(데모를 
 python3 scripts/gallery.py        # 화면 · catalog.md
 node scripts/check.js kit C-set C-set2   # 넘침 · 글자 크기 · 인터넷 없이 열리는지
 node scripts/check_decks.js       # 표지별 미리보기 전체 검사
+```
+
+선과 글자 장표(#123~#130)를 고쳤을 때:
+
+```
+python3 scripts/linetype.py [번호]                 # src/linetype · data/linetype.json → src/{번호}/page.html
+python3 scripts/build.py 번호 && python3 scripts/light.py 번호
+node scripts/thumb.js refs/번호.html thumbs/번호.jpg && node scripts/thumb.js "refs/번호.html?v=body" thumbs/번호-body.jpg
+python3 scripts/linetype.py --rounds && python3 scripts/triage.py && python3 scripts/site.py && python3 scripts/gallery.py
+node scripts/check.js refs 번호
 ```
 
 ## 레퍼런스 장표의 옛 분류 (rounds.json 필드)

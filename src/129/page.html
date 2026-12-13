@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>레퍼런스 #129 괄호와 취소선</title>
+<style>
+/*@@FONTS@@*/
+/* 페이지 틀: 장표가 맨 위 주인공, 아래로 설명 칸이 차례로. 왼쪽 정렬 한 줄 기준 */
+:root{
+  --pg-bg:#EEF1F5; --pg-panel:#FFFFFF; --pg-ink:#17213A; --pg-sub:#596379; --pg-line:#D3D9E2;
+  --pg-accent:#2D4D85; --pg-code-bg:#141B2B; --pg-code-ink:#DCE3EF;
+  --pg-l1:#1B2E57; --pg-l2:#2D4D85; --pg-l3:#5474AB;
+  --pg-font:"IBM Plex Sans KR","Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --pg-head:"Gothic A1","Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --pg-mono:"IBM Plex Mono","SFMono-Regular",Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --pg-bg:#111827; --pg-panel:#1A2336; --pg-ink:#E6EBF3; --pg-sub:#A4AEC2; --pg-line:#2E3A52;
+  --pg-accent:#9DB6E6; --pg-code-bg:#0B111D; --pg-code-ink:#DCE3EF;
+  --pg-l1:#C9D6F0; --pg-l2:#9DB6E6; --pg-l3:#7C98CC; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --pg-bg:#111827; --pg-panel:#1A2336; --pg-ink:#E6EBF3; --pg-sub:#A4AEC2; --pg-line:#2E3A52;
+  --pg-accent:#9DB6E6; --pg-code-bg:#0B111D; --pg-code-ink:#DCE3EF;
+  --pg-l1:#C9D6F0; --pg-l2:#9DB6E6; --pg-l3:#7C98CC; color-scheme:dark}
+body{background:var(--pg-bg);color:var(--pg-ink);font-family:var(--pg-font);font-size:15px;line-height:1.65}
+.pg{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 64px;display:grid;gap:40px}
+.pg > *{min-width:0}
+.pg-top{display:grid;gap:6px}
+.pg-kicker{font-family:var(--pg-mono);font-size:12px;letter-spacing:.14em;color:var(--pg-sub)}
+.pg-top h1{font-family:var(--pg-head);font-weight:800;font-size:clamp(24px,3.4vw,34px);line-height:1.25;margin:0;text-wrap:balance}
+.pg-lead{margin:0;color:var(--pg-sub);max-width:68ch}
+.pg > section > h2{font-family:var(--pg-head);font-weight:800;font-size:20px;margin:0 0 14px;display:flex;gap:10px;align-items:baseline}
+.pg > section > h2 small{font-family:var(--pg-mono);font-size:12px;font-weight:500;color:var(--pg-sub);letter-spacing:.08em}
+.pg h3:not([data-slide] h3){font-size:15px;margin:18px 0 6px;font-weight:700}
+.pg p:not([data-slide] p){margin:0 0 10px;max-width:72ch}
+.pg a{color:var(--pg-accent)}
+.stage{display:grid;gap:12px}
+.stage-frame{border:1px solid var(--pg-line);background:var(--pg-panel);padding:10px;border-radius:6px;overflow-x:auto}
+.stage-hint{display:none;font-size:12px;color:var(--pg-sub);margin:0}
+.pick{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pick span{font-size:13px;color:var(--pg-sub);margin-right:4px}
+.btn{font:inherit;font-size:13px;padding:6px 12px;border:1px solid var(--pg-line);background:var(--pg-panel);color:var(--pg-ink);border-radius:4px;cursor:pointer}
+.btn[aria-pressed="true"]{border-color:var(--pg-accent);box-shadow:inset 0 0 0 1px var(--pg-accent);font-weight:700}
+.btn:focus-visible{outline:2px solid var(--pg-accent);outline-offset:2px}
+.pick .btn-replay{margin-left:auto}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.two > *{min-width:0}
+.panel{background:var(--pg-panel);border:1px solid var(--pg-line);border-radius:6px;padding:20px}
+.raw{font-size:15px;line-height:2.1}
+.raw mark{background:none;color:inherit;padding-bottom:1px}
+.raw mark::after{content:attr(data-n);font-family:var(--pg-mono);font-size:11px;font-weight:600;vertical-align:super;margin-left:2px}
+.raw .o{border-bottom:2px dotted var(--pg-l3)}.raw .o::after{color:var(--pg-l3)}
+.raw .g{border-bottom:2px solid var(--pg-l3)}.raw .g::after{color:var(--pg-l3)}
+.raw .f{border-bottom:2px dashed var(--pg-l2)}.raw .f::after{color:var(--pg-l2)}
+.raw .k{border-bottom:4px double var(--pg-l1)}.raw .k::after{color:var(--pg-l1)}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--pg-sub);margin:10px 0 0}
+.key i{font-style:normal;display:inline-block;width:26px;height:9px;vertical-align:1px;margin-right:6px}
+.key .ko{border-bottom:2px dotted var(--pg-l3)}.key .kg{border-bottom:2px solid var(--pg-l3)}.key .kf{border-bottom:2px dashed var(--pg-l2)}.key .kk{border-bottom:4px double var(--pg-l1)}
+.grp{display:grid;gap:12px;margin:0;padding:0;list-style:none}
+.grp li{display:grid;grid-template-columns:62px 1fr;gap:10px;align-items:start}
+.grp .n{font-family:var(--pg-mono);font-weight:600;font-size:12px;height:26px;padding:0 4px;display:grid;place-items:center;border-radius:4px;border:1.5px solid var(--pg-l3);color:var(--pg-l2)}
+.grp .n1{background:var(--pg-l1);border-color:var(--pg-l1);color:var(--pg-panel)}
+.grp .n2{border-color:var(--pg-l2);border-width:2px}
+.grp b{display:block}
+.grp em{font-style:normal;color:var(--pg-sub);font-size:14px}
+.grp-h{font-family:var(--pg-mono);font-size:12px;letter-spacing:.1em;color:var(--pg-sub);margin:0 0 8px}
+.rels{margin:16px 0 0;padding:14px 0 0;border-top:1px solid var(--pg-line);display:grid;gap:6px;font-size:14px}
+.rels div{display:grid;grid-template-columns:120px 1fr;gap:10px}
+.rels .k{font-family:var(--pg-mono);font-size:12px;color:var(--pg-sub);padding-top:2px}
+.code{background:var(--pg-code-bg);color:var(--pg-code-ink);font-family:var(--pg-mono);font-size:12.5px;line-height:1.55;max-height:520px;overflow:auto;padding:18px;border-radius:6px;margin:0;white-space:pre}
+.code-bar{display:flex;gap:10px;align-items:center;margin-bottom:8px}
+.code-bar .msg{font-size:13px;color:var(--pg-sub)}
+.pg code{font-family:var(--pg-mono);font-size:.9em}
+ol.steps,ul.plain{margin:0;padding-left:20px;display:grid;gap:4px;max-width:78ch}
+.tbl-wrap{overflow-x:auto}
+table.spec{border-collapse:collapse;width:100%;font-size:13px;min-width:640px}
+.spec th,.spec td{border-bottom:1px solid var(--pg-line);padding:7px 8px;text-align:left;vertical-align:middle}
+.spec th{font-weight:700;color:var(--pg-sub);font-size:12px}
+.spec td code{font-family:var(--pg-mono);font-size:12px}
+.sw{display:inline-block;width:12px;height:12px;border-radius:2px;border:1px solid var(--pg-line);vertical-align:-1px;margin-right:6px}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:16px}
+.meta div{border-top:1px solid var(--pg-line);padding-top:8px;font-size:14px}
+.meta b{display:block;font-size:12px;color:var(--pg-sub);font-weight:600}
+@media (max-width:760px){
+  .two{grid-template-columns:1fr}.pick .btn-replay{margin-left:0}.rels div{grid-template-columns:1fr;gap:0}
+  .stage-frame [data-slide]{min-width:880px}.stage-hint{display:block}
+}
+
+.cover-note{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.cover-note > div{background:var(--pg-panel);border:1px solid var(--pg-line);border-radius:6px;padding:16px 18px}
+.cover-note b{display:block;font-family:var(--pg-head);font-size:15px;margin-bottom:6px}
+.cover-note p{margin:0;font-size:14px;color:var(--pg-sub)}
+.dl{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.dl a{font-size:13px;padding:7px 12px;border:1px solid var(--pg-line);border-radius:4px;text-decoration:none;background:var(--pg-panel)}
+table.slog{border-collapse:collapse;width:100%;font-size:14px;margin-top:6px}
+.slog th,.slog td{border-bottom:1px solid var(--pg-line);padding:8px;text-align:left;vertical-align:top}
+.slog th{font-size:12px;color:var(--pg-sub);font-weight:600}
+@media (max-width:760px){.cover-note{grid-template-columns:1fr}.stage-frame [data-slide]{min-width:880px}}
+.lt-tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 10px;border-radius:999px;border:1px solid var(--pg-line);margin-right:6px;background:var(--pg-panel)}
+.pick .btn[data-v]{min-width:64px}
+.stage-frame [data-slide]{display:block}
+</style>
+<style id="lt129-css">
+.lt129{position:relative;width:100%;max-width:100%;aspect-ratio:16/9;container-type:inline-size;overflow:hidden;background:var(--bg);color:var(--ink);word-break:keep-all;line-height:1.35;-webkit-font-smoothing:antialiased;cursor:pointer}
+.lt129 *{box-sizing:border-box;margin:0;padding:0}
+.lt129-s{position:absolute;inset:0;--u:calc(100cqw / 1600);display:none}
+.lt129-s.on{display:block}
+.lt129 .a{position:absolute}
+.lt129 i,.lt129 em{font-style:normal}
+.lt129 .e-dx{transform-origin:left center}.lt129 .e-dxc{transform-origin:center}.lt129 .e-dy{transform-origin:center top}.lt129 .e-dyb,.lt129 .e-grow{transform-origin:center bottom}
+.lt129-s .e-up,.lt129-s .e-fade,.lt129-s .e-dx,.lt129-s .e-dxc,.lt129-s .e-dy,.lt129-s .e-dyb,.lt129-s .e-clip,.lt129-s .e-clipd,.lt129-s .e-clipr,.lt129-s .e-grow{opacity:0}
+.lt129-s .e-draw{stroke-dasharray:1;stroke-dashoffset:1}
+.lt129-s.run .e-up{animation:lt129-up .8s cubic-bezier(.2,.7,.2,1) var(--d,0s) both}
+.lt129-s.run .e-fade{animation:lt129-fade .8s ease var(--d,0s) both}
+.lt129-s.run .e-dx,.lt129-s.run .e-dxc{animation:lt129-dx .7s cubic-bezier(.45,0,.2,1) var(--d,0s) both}
+.lt129-s.run .e-dy,.lt129-s.run .e-dyb{animation:lt129-dy .8s cubic-bezier(.45,0,.2,1) var(--d,0s) both}
+.lt129-s.run .e-grow{animation:lt129-grow .9s cubic-bezier(.2,.7,.2,1) var(--d,0s) both}
+.lt129-s.run .e-clip{animation:lt129-clip 1.1s cubic-bezier(.45,0,.2,1) var(--d,0s) both}
+.lt129-s.run .e-clipd{animation:lt129-clipd .9s cubic-bezier(.45,0,.2,1) var(--d,0s) both}
+.lt129-s.run .e-clipr{animation:lt129-clipr .8s cubic-bezier(.45,0,.2,1) var(--d,0s) both}
+.lt129-s.run .e-draw{animation:lt129-draw .9s cubic-bezier(.45,0,.2,1) var(--d,0s) both}
+@keyframes lt129-up{from{opacity:0;transform:translateY(calc(var(--u)*18))}to{opacity:1;transform:none}}
+@keyframes lt129-fade{from{opacity:0}to{opacity:1}}
+@keyframes lt129-dx{from{opacity:1;transform:scaleX(0)}to{opacity:1;transform:none}}
+@keyframes lt129-dy{from{opacity:1;transform:scaleY(0)}to{opacity:1;transform:none}}
+@keyframes lt129-grow{from{opacity:0;transform:scale(.72)}to{opacity:1;transform:none}}
+@keyframes lt129-clip{from{opacity:1;clip-path:inset(50% 50%)}to{opacity:1;clip-path:inset(0)}}
+@keyframes lt129-clipd{from{opacity:1;clip-path:inset(0 0 100% 0)}to{opacity:1;clip-path:inset(0)}}
+@keyframes lt129-clipr{from{opacity:1;clip-path:inset(0 100% 0 0)}to{opacity:1;clip-path:inset(0)}}
+@keyframes lt129-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+/* 움직임 줄이기: 등장 없이 끝 화면 */
+@media (prefers-reduced-motion:reduce){.lt129-s *,.lt129-s *::before,.lt129-s *::after{animation:none!important;opacity:1!important;stroke-dashoffset:0!important}}
+
+/* 재밌는 ① 괄호와 취소선 — 화면을 채우는 가는 괄호 한 쌍과 제목 뒤의 '(진짜로)', 본문은 줄일 일을 취소선으로 긋는다. 포인트(주황)는 '(진짜로)'와 취소선 */
+.lt129{--bg:#F2F0E9;--ink:#151515;--acc:#FF4F1F;--sub:color-mix(in srgb,var(--ink) 60%,var(--bg));--hair:color-mix(in srgb,var(--ink) 22%,var(--bg));
+  --ft:"Black Han Sans","Gothic A1",sans-serif;--fb:"Gothic A1","Malgun Gothic","Apple SD Gothic Neo",sans-serif;font-family:var(--fb)}
+.lt129 .pa{top:50%;font:300 calc(var(--u)*700)/1 var(--fb);margin-top:calc(var(--u)*-380);color:var(--ink)}
+.lt129 .pl{left:calc(var(--u)*96)}.lt129 .pr{right:calc(var(--u)*96)}
+@keyframes lt129-inl{from{opacity:0;transform:translateX(calc(var(--u)*-140))}to{opacity:1;transform:none}}
+@keyframes lt129-inr{from{opacity:0;transform:translateX(calc(var(--u)*140))}to{opacity:1;transform:none}}
+.lt129-s.run .pl.e-up{animation-name:lt129-inl}.lt129-s.run .pr.e-up{animation-name:lt129-inr}
+.lt129 .mid{left:0;right:0;top:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.lt129 .k{font-size:calc(var(--u)*28);font-weight:500;color:var(--sub);letter-spacing:.04em}
+.lt129 .tt{font:400 calc(var(--u)*168)/1.05 var(--ft);letter-spacing:-.01em;margin-top:calc(var(--u)*26)}
+.lt129 .jk{font-size:calc(var(--u)*58);font-weight:700;color:var(--acc);margin-top:calc(var(--u)*18);letter-spacing:.02em}
+.lt129 .ft{left:0;right:0;bottom:calc(var(--u)*62);text-align:center;font-size:calc(var(--u)*23);color:var(--sub)}
+/* 본문 */
+.lt129 .bt{left:calc(var(--u)*120);top:calc(var(--u)*88);font:400 calc(var(--u)*70) var(--ft)}
+.lt129 .lab{top:calc(var(--u)*228);font-size:calc(var(--u)*25);font-weight:700;color:var(--sub);letter-spacing:.04em}
+.lt129 .rows{left:calc(var(--u)*120);right:calc(var(--u)*120);top:calc(var(--u)*282);display:grid;grid-template-columns:calc(var(--u)*600) calc(var(--u)*120) 1fr;border-bottom:calc(var(--u)*1.5) solid var(--hair)}
+.lt129 .rows > *{display:flex;align-items:center;height:calc(var(--u)*104);border-top:calc(var(--u)*1.5) solid var(--hair)}
+.lt129 .rows .x{font-size:calc(var(--u)*44);font-weight:700;color:var(--sub)}
+.lt129 .rows .x s{text-decoration:none;position:relative}
+.lt129 .rows .x s::after{content:"";position:absolute;left:-.1em;right:-.1em;top:39%;height:calc(var(--u)*7);background:var(--acc);transform-origin:left;border-radius:calc(var(--u)*4)}
+.lt129-s.run .rows .x s::after{animation:lt129-dx .45s cubic-bezier(.45,0,.2,1) var(--sd,1s) both}
+.lt129 .rows .ar{font-size:calc(var(--u)*54);font-weight:300;justify-content:center}
+.lt129 .rows .o{font-size:calc(var(--u)*42);font-weight:800;letter-spacing:-.02em}
+.lt129 .sum{left:calc(var(--u)*120);bottom:calc(var(--u)*64);display:flex;align-items:baseline;gap:calc(var(--u)*22)}
+.lt129 .sum b{font:400 calc(var(--u)*46) var(--ft)}
+.lt129 .sum span{font-size:calc(var(--u)*24);color:var(--sub)}
+</style>
+</head>
+<body>
+<main class="pg">
+  <header class="pg-top">
+    <div class="pg-kicker">REFERENCE 129 · 표지 + 본문 · 선과 글자 · 단정한 › 재밌는 · 등장 1회 · 가상 예시</div>
+    <h1>괄호와 취소선</h1>
+    <p class="pg-lead">화면 높이만 한 가는 괄호 한 쌍 안에 제목을 넣고, 제목 뒤에 작게 &#x27;(진짜로)&#x27;를 붙여 웃음을 만든 캠페인 표지. 본문은 줄일 일을 주황 취소선으로 직접 긋고 화살표 옆에 대신할 방법을 적는다. 업무 줄이기 · 문화 바꾸기 캠페인에.</p>
+    <p><span class="lt-tag">단정한 › 재밌는</span><span class="lt-tag">바탕 + 글자색 + 포인트 1색</span><span class="lt-tag">그림 없음</span></p>
+  </header>
+  <section class="stage" aria-label="표지와 본문">
+    <p class="stage-hint">좁은 화면에서는 장표를 옆으로 밀어 보세요.</p>
+    <div class="stage-frame"><div class="lt129" id="lt129" data-slide>
+<div class="lt129-s" data-v="cover" aria-label="표지: 회의는 짧게 (진짜로) — 2027 학교 회의 문화 바꾸기">  <p class="a pa pl e-up">(</p><p class="a pa pr e-up">)</p>
+  <div class="a mid">
+    <p class="k e-up" style="--d:.35s">2027 학교 회의 문화 바꾸기</p>
+    <h1 class="tt e-up" style="--d:.45s">회의는 짧게</h1>
+    <p class="jk e-up" style="--d:1.05s">(진짜로)</p>
+  </div>
+  <p class="a ft e-fade" style="--d:1.2s">○○교육청 교원업무지원과 · 시범학교 12곳과 함께</p></div>
+<div class="lt129-s" data-v="body" aria-label="본문: 줄일 것은 긋고, 남길 것만 남겼습니다">  <h2 class="a bt e-up">줄일 것은 긋고, 남길 것만 남겼습니다</h2>
+  <p class="a lab e-fade" style="left:calc(var(--u)*120);--d:.2s">줄인 것</p><p class="a lab e-fade" style="left:calc(var(--u)*840);--d:.2s">대신 이렇게</p>
+  <div class="a rows">
+    <span class="x e-fade" style="--d:.3s"><s style="--sd:.9s">회의 자료 출력</s></span><span class="ar e-fade" style="--d:1.2s">→</span><span class="o e-up" style="--d:1.25s">화면으로 하루 전 공유</span>
+    <span class="x e-fade" style="--d:.4s"><s style="--sd:1.05s">전달만 하는 회의</s></span><span class="ar e-fade" style="--d:1.3s">→</span><span class="o e-up" style="--d:1.35s">메신저 공지로 대신</span>
+    <span class="x e-fade" style="--d:.5s"><s style="--sd:1.2s">끝나는 시간 없는 회의</s></span><span class="ar e-fade" style="--d:1.4s">→</span><span class="o e-up" style="--d:1.45s">30분 알람, 넘치면 다음에</span>
+    <span class="x e-fade" style="--d:.6s"><s style="--sd:1.35s">회의 뒤 결과 보고서</s></span><span class="ar e-fade" style="--d:1.5s">→</span><span class="o e-up" style="--d:1.55s">정한 것 세 줄만 남기기</span>
+  </div>
+  <p class="a sum e-fade" style="--d:1.7s"><b>평균 52분 → 28분</b><span>시범학교 12곳 한 학기 회의 시간(가상 예시)</span></p></div>
+</div></div>
+    <div class="pick" role="group" aria-label="보기"><span>보기</span><button class="btn" type="button" data-v="cover" aria-pressed="true">표지</button><button class="btn" type="button" data-v="body" aria-pressed="false">본문</button><span>괄호가 양옆에서 들어와 닫히고 마지막에 &#x27;(진짜로)&#x27;가 붙음(약 1.4초) · 본문은 줄일 것에 취소선이 차례로 그어짐</span><button class="btn btn-replay" type="button" id="replay">다시 보기</button></div>
+  </section>
+
+  <section>
+    <h2>설계 메모 <small>NOTES</small></h2>
+    <div class="cover-note"><div><b>글자가 곧 그림</b><p>괄호 · 화살표 · 취소선은 모두 글자 기호다. 그림 없이도 장난스러운 표정이 생기고, 어느 덱에 넣어도 가볍다.</p></div><div><b>가는 괄호, 굵은 제목</b><p>괄호는 가장 가는 굵기(300) 700 크기, 제목은 가장 굵은 검은한산스. 굵기 대비가 커서 괄호가 장식이 아니라 틀로 읽힌다.</p></div><div><b>혼잣말 한 줄</b><p>&#x27;(진짜로)&#x27;는 제목의 1/3 크기로 한 박자 늦게 붙는다. 웃음은 이 한 줄에서 — 같은 장난을 두 번 하지 않는다.</p></div><div><b>포인트 한 곳</b><p>주황은 표지의 &#x27;(진짜로)&#x27;, 본문의 취소선에만. 둘 다 &#x27;이번엔 다르다&#x27;는 같은 뜻이다.</p></div><div><b>취소선 = 결정</b><p>줄일 것은 지우지 않고 긋는다. 무엇을 버렸는지 보여야 바꾼 것이 믿긴다. 오른쪽 &#x27;대신 이렇게&#x27;는 굵은 글씨로.</p></div><div><b>등장</b><p>괄호가 양옆에서 미끄러져 들어와 닫히고, 제목, 마지막에 &#x27;(진짜로)&#x27;. 본문은 취소선이 위에서부터 한 줄씩 그어진다.</p></div></div>
+  </section>
+
+  <section class="panel">
+    <h2>다른 내용에 쓰기 <small>COPY VARIANTS</small></h2>
+    <p>&#x27;바꾼다 · 줄인다&#x27;를 가볍게 말하는 캠페인이면 그대로 쓴다. 제목 6자 안, 혼잣말은 괄호 안 3~4자. 본문은 3~5줄.</p>
+    <table class="slog"><thead><tr><th>쓰는 자리</th><th>표지 문구</th><th>본문 제목</th></tr></thead><tbody><tr><td>공문 줄이기</td><td>공문은 적게 / (정말로)</td><td>없앤 공문 대신 이렇게 알립니다</td></tr><tr><td>연수 시간 줄이기</td><td>연수는 알차게 / (짧게)</td><td>뺀 순서 대신 실습을 넣었습니다</td></tr><tr><td>보고서 간소화</td><td>보고는 한 장 / (넘기지 말기)</td><td>줄인 항목 대신 결론 세 줄만 씁니다</td></tr></tbody></table>
+  </section>
+
+  <section class="panel">
+    <h2>HTML로 가져다 쓰기 <small>COPY</small></h2>
+    <ol class="steps">
+      <li>아래 코드는 표지와 본문 두 장을 떼어 낸 완결 코드입니다. 빈 HTML 파일에 붙여 넣으면 같은 장표가 그려지고, 장표를 누르면 표지 ↔ 본문이 바뀝니다(글꼴은 구글 폰트에서 불러옵니다).</li>
+      <li>문구는 <code>&lt;div class="lt129-s" …&gt;</code> 안의 글자만 바꾸면 됩니다. 크기 · 위치는 CSS의 <code>calc(var(--u)*숫자)</code> — 가상 화면 1600 × 900 기준 숫자입니다.</li>
+      <li>색은 맨 위 <code>.lt129{--bg · --ink · --acc}</code> 세 개뿐입니다. 포인트 색 <code>--acc</code>는 한 장에 한 곳에만 씁니다.</li>
+      <li>등장은 장이 열릴 때 한 번(약 1.5초). 움직임 줄이기 설정이면 바로 끝 화면입니다. AI 채팅에는 링크 대신 이 코드를 붙여 넣고 "이 장표처럼"이라고 요청하세요.</li>
+    </ol>
+    <div class="code-bar" style="margin-top:14px"><button class="btn" type="button" id="copy">코드 복사</button><span class="msg" id="copy-msg" aria-live="polite"></span></div>
+    <pre class="code" id="code" tabindex="0"></pre>
+  </section>
+
+  <section class="panel">
+    <h2>PPT로 옮기기 <small>POWERPOINT</small></h2>
+    <ol class="steps"><li><b>괄호</b>: 텍스트 상자에 '(' 와 ')' 각각, 가는 고딕(Gothic A1 Light 또는 맑은 고딕 Semilight) 360pt, 슬라이드 높이에 맞춤.</li><li><b>혼잣말</b>: 제목 아래 26pt 굵게, 포인트 색. 애니메이션은 제목보다 0.6초 늦게.</li><li><b>취소선</b>: 글꼴 취소선은 너무 가늘다. 글자 위에 직선 4pt(포인트 색, 둥근 끝)을 얹고 [닦아내기 → 왼쪽부터] 0.4초.</li><li><b>등장</b>: 선은 [닦아내기](방향은 선이 그어지는 쪽) 0.7초, 글자는 [나타내기 → 떠오르기] 0.8초를 0.1초씩 늦춰 겁니다. 한 장에서 한 번만.</li></ol>
+  </section>
+
+  <section class="panel">
+    <h2>스펙 <small>SPEC</small></h2>
+    <div class="meta">
+      <div><b>색</b><span class="sw" style="background:#F2F0E9"></span>#F2F0E9 바탕(재생지) · <span class="sw" style="background:#151515"></span>#151515 글자(먹) · <span class="sw" style="background:#FF4F1F"></span>#FF4F1F 포인트(주황)</div>
+      <div><b>글꼴</b>검은고딕(Black Han Sans, 제목 · 요약 숫자) + Gothic A1 300(괄호) · 800 · 700 · 500(본문) · 대체 맑은 고딕. 이 페이지는 쓰인 글자만 내장</div>
+      <div><b>세부 분위기</b>단정한 › 재밌는 — 캠페인 · 연수 도입처럼 분위기를 띄우는 자리. 괄호 · 취소선 · 낱말 퍼즐 같은 글자 장난 하나</div>
+      <div><b>난이도</b>HTML 하(CSS만) · PPT 하(큰 괄호 글자 + 직선)</div>
+      <div><b>짝</b>같은 세부 분위기의 다른 한 쌍: <a href="130.html">#130 가로세로 낱말</a> · 묶음 전체는 컨셉 정하기의 '선과 글자 장표'</div>
+    </div>
+  </section>
+</main>
+<script id="lt129-js">
+(function(){
+  // 표지 ↔ 본문: lt129Show('body') · 장표를 누르면 바뀐다. 주소에 ?v=body 또는 #body 면 본문부터
+  var R = document.getElementById('lt129'), S = R.querySelectorAll('.lt129-s'), ready = false, cur = '';
+  function show(v){
+    cur = v; R.setAttribute('data-cur', v);
+    S.forEach(function(s){ var on = s.getAttribute('data-v') === v; s.classList.toggle('on', on); s.classList.remove('run');
+      if (on && ready){ void s.offsetWidth; s.classList.add('run'); } });
+    try { R.dispatchEvent(new CustomEvent('lt:show', { detail: v })); } catch (e) {}
+  }
+  window.lt129Show = show;
+  R.addEventListener('click', function(){ show(cur === 'cover' ? 'body' : 'cover'); });
+  var q = new URLSearchParams(location.search);
+  show(q.get('v') === 'body' || location.hash === '#body' ? 'body' : 'cover');
+  // 글꼴이 다 온 뒤에 한 번 등장(글꼴이 바뀌며 흔들리지 않게)
+  (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(function(){ ready = true; show(cur); });
+})();
+</script>
+<script>
+(function(){
+  var css = document.getElementById('lt129-css').textContent.replace(/^\n+|\s+$/g, '');
+  var js = document.getElementById('lt129-js').textContent.replace(/^\n+|\s+$/g, '');
+  var R = document.getElementById('lt129'), html = R.outerHTML.replace(/ class="lt129-s on( run)?"/g, ' class="lt129-s"').replace(/ data-cur="\w+"/, '');
+  var code = '<!-- 레퍼런스 #129 괄호와 취소선 — 표지 + 본문(누르면 바뀜) -->\n<meta charset="utf-8">\n' + "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Gothic+A1:wght@300;500;700;800&display=swap\">" + '\n<style>\n' + css + '\n</style>\n\n' + html + '\n\n<script>\n' + js + '\n</scr' + 'ipt>\n';
+  var pre = document.getElementById('code'); pre.textContent = code;
+  var msg = document.getElementById('copy-msg');
+  function sel(){ var r = document.createRange(); r.selectNodeContents(pre); var s = getSelection(); s.removeAllRanges(); s.addRange(r); msg.textContent = '복사가 막혀 전체 선택했습니다. Ctrl+C로 복사하세요.'; }
+  document.getElementById('copy').addEventListener('click', function(){ try { navigator.clipboard.writeText(code).then(function(){ msg.textContent = '복사했습니다.'; }, sel); } catch(e){ sel(); } });
+  var B = document.querySelectorAll('.pick .btn[data-v]');
+  function mark(v){ B.forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-v') === v); }); }
+  B.forEach(function(b){ b.addEventListener('click', function(){ window.lt129Show(b.getAttribute('data-v')); }); });
+  R.addEventListener('lt:show', function(e){ mark(e.detail); });
+  mark(R.getAttribute('data-cur'));
+  document.getElementById('replay').addEventListener('click', function(){ window.lt129Show(R.getAttribute('data-cur') || 'cover'); });
+  window.lt129Code = code;
+})();
+</script>
+</body></html>

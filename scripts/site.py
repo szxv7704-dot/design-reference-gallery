@@ -33,13 +33,16 @@ H.append('''<header>
   <p class="ai">AI가 읽을 때: 이 페이지는 글로 된 목록입니다. 장표마다 <b>가벼운 코드</b>(<code>light/번호.html</code>, 글꼴 · 그림을 박지 않아 평균 50KB)가 있고, <b>원본</b>(<code>refs/번호.html</code>)은 인터넷 없이 도는 완성본이라 큽니다.
   색 · 글꼴 · 설명까지 적은 글 목록은 <a href="catalog/refs.md">catalog/refs.md</a>(분위기별로 <code>catalog/A.md</code>~<code>H.md</code>, 공용 본문 <code>catalog/body.md</code>)입니다.</p>
   <nav class="moods">%s</nav>
-  <p class="jump">바로 가기: <a href="#body">본문 모음</a> · <a href="#icons">아이콘 세트</a> · <a href="#extra">와우 포인트 · 덱 키트</a> · <a href="#more">그 밖</a></p>
+  <p class="jump">바로 가기: <a href="#lt">선과 글자</a> · <a href="#body">본문 모음</a> · <a href="#icons">아이콘 세트</a> · <a href="#extra">와우 포인트 · 덱 키트</a> · <a href="#more">그 밖</a></p>
 </header>''' % (len(vis), ''.join('<a href="#m-%s"><img src="%s" alt="" loading="lazy" width="640" height="360"><b>%s %s</b><span>%s</span></a>' % (
     f, E(next((r['thumb'] + ver(r) for r in by('표지') if r.get('family') == f), 'kit/thumbs/%s-1.jpg' % f)), f, E(kit.NAMES[f]),
     '표지 %d개 = 덱 %d벌' % ((sum(1 for r in by('표지') if r.get('family') == f),) * 2)) for f in FAMS)))
 
 # ── 덱: 표지 하나 = 덱 한 벌. 표지 → (그 분위기의) 목차·간지·맺음 → 대표 본문(표지의 색 · 글꼴을 입힘) → 그 분위기 전용 본문
 COVER_TOK = J('data', 'covers.json')['covers']
+import linetype   # 선과 글자 장표(표지 + 본문 한 쌍): 표지별 덱의 색 · 글꼴은 data/linetype.json 에서
+COVER_TOK.update({str(m['no']): linetype.token(m) for m in linetype.PAIRS})
+LT = [r for r in vis if r.get('series') == '선과 글자']
 reps = sec_sort([r for r in shared if r['no'] in REPS])
 decks = {}
 def deck_of(c):
@@ -47,8 +50,9 @@ def deck_of(c):
     kits = [r for r in by('목차·간지') if f and r.get('family') == f]
     mine = [r for r in sec_sort(own(f)) if tri.get(str(r['no']), {}).get('judge') != '영감'] if f else []
     tok = 'c%d' % c['no'] if str(c['no']) in COVER_TOK else ''
-    d = [(c, '표지', '')] + [(r, '목차·간지·맺음', '') for r in kits] + [(r, '본문 · ' + SEC_NAME.get(r.get('section'), '그 밖'), tok) for r in reps] + [(r, '이 분위기 전용 본문', '') for r in mine]
-    return [{'no': r['no'], 'title': name(r), 'group': g, 'file': slide(r, t), 'orig': r['file'] + ver(r), 'code': light(r)} for r, g, t in d]
+    d = [(c, '표지', '')] + ([(c, '같은 쌍의 본문', '&v=body')] if c.get('pair_body') else []) + [(r, '목차·간지·맺음', '') for r in kits] + [(r, '본문 · ' + SEC_NAME.get(r.get('section'), '그 밖'), tok) for r in reps] + [(r, '이 분위기 전용 본문', '') for r in mine]
+    return [{'no': r['no'], 'title': name(r) + (' — 본문' if t == '&v=body' else ''), 'group': g, 'file': slide(r, t), 'orig': r['file'] + ver(r) + ('&v=body' if t == '&v=body' and ver(r) else '?v=body' if t == '&v=body' else ''),
+             'code': light(r) + ('?v=body' if t == '&v=body' else '')} for r, g, t in d]
 for c in by('표지'):
     decks[str(c['no'])] = {'name': name(c), 'family': c.get('family') or '', 'slides': deck_of(c)}
 missing_tok = [c['no'] for c in by('표지') if str(c['no']) not in COVER_TOK]
@@ -66,6 +70,20 @@ for f in FAMS:
     if extra: H.append('<h3>같은 분위기의 발표 틀 · 인쇄물 <small>%d개 — 넘기는 덱은 아님</small></h3>%s' % (len(extra), grid(extra)))
     H.append('</section>')
 
+# 선과 글자 장표: 그림 없이 선과 글자만으로 정돈한 표지 + 본문 한 쌍. 단정한 분위기의 세부 분위기(정중한 · 신뢰감 · 약간 귀여운 · 재밌는)로 묶는다
+def lt_card(r):
+    return ('<article class="c"><a class="th" href="deck.html?cover=%d"><img src="%s%s" alt="" loading="lazy" width="640" height="360"></a>'
+            '<a class="th" href="%s%s%s" data-ql data-code="%s?v=body"><img src="%s%s" alt="" loading="lazy" width="640" height="360"></a>'
+            '<h4>%s <small>#%d</small></h4><p class="tg">단정한 › %s · 표지 + 본문 · %s</p><p>%s</p><p class="lk"><a class="dk" href="deck.html?cover=%d">이 표지로 덱 보기</a> · <a href="%s%s" data-ql data-code="%s">원본</a> · <a href="%s">가벼운 코드</a></p></article>') % (
+        r['no'], E(r['thumb']), ver(r), E(r['file']), ver(r), '&v=body' if ver(r) else '?v=body', light(r), E(r['body_thumb']), ver(r),
+        E(name(r)), r['no'], E(r['subtone']), E(MO.get(r.get('motion'), '') or '정지'), E(one(r)), r['no'], E(r['file']), ver(r), light(r), light(r))
+if LT:
+    H.append('<section id="lt"><h2>선과 글자 <small>%d쌍 — 그림 · 사진 없이 선과 글자만으로 정돈한 표지 + 본문. 단정한 분위기를 넷으로 나눴다(바탕 + 글자색 + 포인트 1색)</small></h2>' % len(LT))
+    for k, v in linetype.SUBS.items():
+        rs = [r for r in LT if r.get('subtone') == v['name']]
+        if rs: H.append('<h3>%s <small>%s</small></h3><div class="g">%s</div>' % (E(v['name']), E(v['desc']), ''.join(lt_card(r) for r in rs)))
+    H.append('</section>')
+
 H.append('<section id="body"><h2>본문 모음 <small>공용 %d개 — 색 · 글꼴을 변수로 받아 여러 분위기에 갈아 끼우는 장표. 모양별로 묶었고, 맨 앞이 덱에 넣은 대표</small></h2>' % len(shared))
 for sh in SHAPES:
     rs = sorted([r for r in shared if shape(r) == sh], key=lambda r: (r['no'] not in REPS, -r['no']))
@@ -75,7 +93,7 @@ rest = [r for r in shared if shape(r) not in SHAPES]
 if rest: H.append('<h3>그 밖의 모양 <small>%d개</small></h3>%s' % (len(rest), grid(rest)))
 H.append('</section>')
 
-rest_cover = [r for r in by('표지') if not r.get('family')]
+rest_cover = [r for r in by('표지') if not r.get('family') and r.get('series') != '선과 글자']
 rest_frame = [r for r in by('발표 틀') if not r.get('family')]
 rest_print = [r for r in by('인쇄·홍보물') if not r.get('family')]
 rest_body = [r for r in by('본문') if r not in shared and not any(fits(r, f) for f in FAMS) or r.get('deck_ok') is False]
@@ -198,7 +216,7 @@ open(os.path.join(ROOT, 'data', 'decks.json'), 'w', encoding='utf-8').write(json
 def entry(r):
     L = ['### #%d %s' % (r['no'], name(r)),
          '- 쓰임: %s%s%s%s' % (r['role'], ' · 모양 ' + shape(r) if r['role'] == '본문' and shape(r) else '', ' · 자리 ' + SEC_NAME[r['section']] if r.get('section') else '', ' · ' + r['motion'] if r.get('motion') else ''),
-         '- 분위기: %s' % (('%s %s' % (r['family'], kit.NAMES[r['family']])) if r.get('family') else (' · '.join(r.get('families') or []) + ' 에 갈아 끼움' if r.get('families') else '정해지지 않음'))]
+         '- 분위기: %s' % (('%s %s' % (r['family'], kit.NAMES[r['family']])) if r.get('family') else ('단정한 › ' + r['subtone']) if r.get('subtone') else (' · '.join(r.get('families') or []) + ' 에 갈아 끼움' if r.get('families') else '정해지지 않음'))]
     if r.get('takeaway'): L.append('- 가져갈 장치: %s' % r['takeaway'])
     cut = lambda t, n: t if len(t) <= n else t[:n].rstrip() + '…'
     if r.get('summary'): L.append('- 설명: %s' % cut(r['summary'], 220))
@@ -230,7 +248,12 @@ for sh in SHAPES:
     rs = sorted([r for r in shared if shape(r) == sh], key=lambda r: (r['no'] not in REPS, -r['no']))
     if rs: B_ += ['## %s (%d)' % (sh, len(rs)), ''] + [entry(r) + ('\n- 덱 대표' if r['no'] in REPS else '') + '\n' for r in rs]
 sizes['body'] = write('catalog/body.md', B_)
-taken = {r['no'] for r in shared} | {r['no'] for f in FAMS for r in own(f)} | {r['no'] for r in vis if r.get('family') and r['role'] in ('표지', '목차·간지', '발표 틀', '인쇄·홍보물')}
+sizes['linetype'] = write('catalog/linetype.md', ['# 선과 글자 — 장표 목록', '', HEAD, '',
+    '그림 · 사진 없이 선과 글자만으로 정돈한 표지 + 본문 한 쌍입니다(한 회차 = 두 장, 본문은 `?v=body`). 색은 바탕 + 글자색 + 포인트 1색, 포인트는 한 장에 한 곳.', ''] +
+    sum([['## 단정한 › %s' % v['name'], '', v['desc'] + '.', ''] + [entry(r) + '\n- 본문: %s%s?v=body · 표지로 엮은 덱: %sdeck.html?cover=%d\n' % (BASE, light(r), BASE, r['no']) for r in LT if r.get('subtone') == v['name']] for v in linetype.SUBS.values()], []))
+i = C.index('| 계열 | 겉모습 | 표지 | 목차·간지·맺음 | 전용 본문 | 자세한 목록 |')
+C[i:i] = ['따로 묶은 것 — 선과 글자(그림 없이 선과 글자만, 단정한 › 정중한 · 신뢰감 · 약간 귀여운 · 재밌는, 표지 + 본문 %d쌍): %scatalog/linetype.md' % (len(LT), BASE), '']
+taken = {r['no'] for r in LT} | {r['no'] for r in shared} | {r['no'] for f in FAMS for r in own(f)} | {r['no'] for r in vis if r.get('family') and r['role'] in ('표지', '목차·간지', '발표 틀', '인쇄·홍보물')}
 sizes['etc'] = write('catalog/etc.md', ['# 그 밖 — 분위기에 묶이지 않은 장표', '', HEAD, ''] + [entry(r) + '\n' for r in vis if r['no'] not in taken])
 I_ = ['# 아이콘 세트 — 이름 목록', '', HEAD, '', '본문 묶음 머리에 붙이는 아이콘 %d개입니다. 24 × 24, 선 1.75, 둥근 끝, `currentColor`. SVG 는 %sicons/icons.json 의 `svg`(path 묶음)를 아래 틀에 넣습니다.' % (len(icons), BASE), '',
       '```html', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">…svg…</svg>', '```', '',

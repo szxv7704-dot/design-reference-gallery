@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>레퍼런스 #123 모시는 글 겹괘선</title>
+<style>
+/* 글꼴: 갤러리 저장소의 SIL OFL 글꼴을 주소로 불러온다 */
+@font-face{font-family:"Nanum Myeongjo";font-weight:400;font-display:swap;src:url("../fonts/NanumMyeongjo-400.woff2") format("woff2")}
+@font-face{font-family:"Nanum Myeongjo";font-weight:700;font-display:swap;src:url("../fonts/NanumMyeongjo-700.woff2") format("woff2")}
+@font-face{font-family:"Nanum Myeongjo";font-weight:800;font-display:swap;src:url("../fonts/NanumMyeongjo-800.woff2") format("woff2")}
+@font-face{font-family:"Gothic A1";font-weight:400;font-display:swap;src:url("../fonts/GothicA1-400.woff2") format("woff2")}
+@font-face{font-family:"Gothic A1";font-weight:500;font-display:swap;src:url("../fonts/GothicA1-500.woff2") format("woff2")}
+
+/* 페이지 틀: 장표가 맨 위 주인공, 아래로 설명 칸이 차례로. 왼쪽 정렬 한 줄 기준 */
+:root{
+  --pg-bg:#EEF1F5; --pg-panel:#FFFFFF; --pg-ink:#17213A; --pg-sub:#596379; --pg-line:#D3D9E2;
+  --pg-accent:#2D4D85; --pg-code-bg:#141B2B; --pg-code-ink:#DCE3EF;
+  --pg-l1:#1B2E57; --pg-l2:#2D4D85; --pg-l3:#5474AB;
+  --pg-font:"IBM Plex Sans KR","Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --pg-head:"Gothic A1","Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --pg-mono:"IBM Plex Mono","SFMono-Regular",Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --pg-bg:#111827; --pg-panel:#1A2336; --pg-ink:#E6EBF3; --pg-sub:#A4AEC2; --pg-line:#2E3A52;
+  --pg-accent:#9DB6E6; --pg-code-bg:#0B111D; --pg-code-ink:#DCE3EF;
+  --pg-l1:#C9D6F0; --pg-l2:#9DB6E6; --pg-l3:#7C98CC; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --pg-bg:#111827; --pg-panel:#1A2336; --pg-ink:#E6EBF3; --pg-sub:#A4AEC2; --pg-line:#2E3A52;
+  --pg-accent:#9DB6E6; --pg-code-bg:#0B111D; --pg-code-ink:#DCE3EF;
+  --pg-l1:#C9D6F0; --pg-l2:#9DB6E6; --pg-l3:#7C98CC; color-scheme:dark}
+body{background:var(--pg-bg);color:var(--pg-ink);font-family:var(--pg-font);font-size:15px;line-height:1.65}
+.pg{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 64px;display:grid;gap:40px}
+.pg > *{min-width:0}
+.pg-top{display:grid;gap:6px}
+.pg-kicker{font-family:var(--pg-mono);font-size:12px;letter-spacing:.14em;color:var(--pg-sub)}
+.pg-top h1{font-family:var(--pg-head);font-weight:800;font-size:clamp(24px,3.4vw,34px);line-height:1.25;margin:0;text-wrap:balance}
+.pg-lead{margin:0;color:var(--pg-sub);max-width:68ch}
+.pg > section > h2{font-family:var(--pg-head);font-weight:800;font-size:20px;margin:0 0 14px;display:flex;gap:10px;align-items:baseline}
+.pg > section > h2 small{font-family:var(--pg-mono);font-size:12px;font-weight:500;color:var(--pg-sub);letter-spacing:.08em}
+.pg h3:not([data-slide] h3){font-size:15px;margin:18px 0 6px;font-weight:700}
+.pg p:not([data-slide] p){margin:0 0 10px;max-width:72ch}
+.pg a{color:var(--pg-accent)}
+.stage{display:grid;gap:12px}
+.stage-frame{border:1px solid var(--pg-line);background:var(--pg-panel);padding:10px;border-radius:6px;overflow-x:auto}
+.stage-hint{display:none;font-size:12px;color:var(--pg-sub);margin:0}
+.pick{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pick span{font-size:13px;color:var(--pg-sub);margin-right:4px}
+.btn{font:inherit;font-size:13px;padding:6px 12px;border:1px solid var(--pg-line);background:var(--pg-panel);color:var(--pg-ink);border-radius:4px;cursor:pointer}
+.btn[aria-pressed="true"]{border-color:var(--pg-accent);box-shadow:inset 0 0 0 1px var(--pg-accent);font-weight:700}
+.btn:focus-visible{outline:2px solid var(--pg-accent);outline-offset:2px}
+.pick .btn-replay{margin-left:auto}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.two > *{min-width:0}
+.panel{background:var(--pg-panel);border:1px solid var(--pg-line);border-radius:6px;padding:20px}
+.raw{font-size:15px;line-height:2.1}
+.raw mark{background:none;color:inherit;padding-bottom:1px}
+.raw mark::after{content:attr(data-n);font-family:var(--pg-mono);font-size:11px;font-weight:600;vertical-align:super;margin-left:2px}
+.raw .o{border-bottom:2px dotted var(--pg-l3)}.raw .o::after{color:var(--pg-l3)}
+.raw .g{border-bottom:2px solid var(--pg-l3)}.raw .g::after{color:var(--pg-l3)}
+.raw .f{border-bottom:2px dashed var(--pg-l2)}.raw .f::after{color:var(--pg-l2)}
+.raw .k{border-bottom:4px double var(--pg-l1)}.raw .k::after{color:var(--pg-l1)}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--pg-sub);margin:10px 0 0}
+.key i{font-style:normal;display:inline-block;width:26px;height:9px;vertical-align:1px;margin-right:6px}
+.key .ko{border-bottom:2px dotted var(--pg-l3)}.key .kg{border-bottom:2px solid var(--pg-l3)}.key .kf{border-bottom:2px dashed var(--pg-l2)}.key .kk{border-bottom:4px double var(--pg-l1)}
+.grp{display:grid;gap:12px;margin:0;padding:0;list-style:none}
+.grp li{display:grid;grid-template-columns:62px 1fr;gap:10px;align-items:start}
+.grp .n{font-family:var(--pg-mono);font-weight:600;font-size:12px;height:26px;padding:0 4px;display:grid;place-items:center;border-radius:4px;border:1.5px solid var(--pg-l3);color:var(--pg-l2)}
+.grp .n1{background:var(--pg-l1);border-color:var(--pg-l1);color:var(--pg-panel)}
+.grp .n2{border-color:var(--pg-l2);border-width:2px}
+.grp b{display:block}
+.grp em{font-style:normal;color:var(--pg-sub);font-size:14px}
+.grp-h{font-family:var(--pg-mono);font-size:12px;letter-spacing:.1em;color:var(--pg-sub);margin:0 0 8px}
+.rels{margin:16px 0 0;padding:14px 0 0;border-top:1px solid var(--pg-line);display:grid;gap:6px;font-size:14px}
+.rels div{display:grid;grid-template-columns:120px 1fr;gap:10px}
+.rels .k{font-family:var(--pg-mono);font-size:12px;color:var(--pg-sub);padding-top:2px}
+.code{background:var(--pg-code-bg);color:var(--pg-code-ink);font-family:var(--pg-mono);font-size:12.5px;line-height:1.55;max-height:520px;overflow:auto;padding:18px;border-radius:6px;margin:0;white-space:pre}
+.code-bar{display:flex;gap:10px;align-items:center;margin-bottom:8px}
+.code-bar .msg{font-size:13px;color:var(--pg-sub)}
+.pg code{font-family:var(--pg-mono);font-size:.9em}
+ol.steps,ul.plain{margin:0;padding-left:20px;display:grid;gap:4px;max-width:78ch}
+.tbl-wrap{overflow-x:auto}
+table.spec{border-collapse:collapse;width:100%;font-size:13px;min-width:640px}
+.spec th,.spec td{border-bottom:1px solid var(--pg-line);padding:7px 8px;text-align:left;vertical-align:middle}
+.spec th{font-weight:700;color:var(--pg-sub);font-size:12px}
+.spec td code{font-family:var(--pg-mono);font-size:12px}
+.sw{display:inline-block;width:12px;height:12px;border-radius:2px;border:1px solid var(--pg-line);vertical-align:-1px;margin-right:6px}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:16px}
+.meta div{border-top:1px solid var(--pg-line);padding-top:8px;font-size:14px}
+.meta b{display:block;font-size:12px;color:var(--pg-sub);font-weight:600}
+@media (max-width:760px){
+  .two{grid-template-columns:1fr}.pick .btn-replay{margin-left:0}.rels div{grid-template-columns:1fr;gap:0}
+  .stage-frame [data-slide]{min-width:880px}.stage-hint{display:block}
+}
+
+.cover-note{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.cover-note > div{background:var(--pg-panel);border:1px solid var(--pg-line);border-radius:6px;padding:16px 18px}
+.cover-note b{display:block;font-family:var(--pg-head);font-size:15px;margin-bottom:6px}
+.cover-note p{margin:0;font-size:14px;color:var(--pg-sub)}
+.dl{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.dl a{font-size:13px;padding:7px 12px;border:1px solid var(--pg-line);border-radius:4px;text-decoration:none;background:var(--pg-panel)}
+table.slog{border-collapse:collapse;width:100%;font-size:14px;margin-top:6px}
+.slog th,.slog td{border-bottom:1px solid var(--pg-line);padding:8px;text-align:left;vertical-align:top}
+.slog th{font-size:12px;color:var(--pg-sub);font-weight:600}
+@media (max-width:760px){.cover-note{grid-template-columns:1fr}.stage-frame [data-slide]{min-width:880px}}
+.lt-tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 10px;border-radius:999px;border:1px solid var(--pg-line);margin-right:6px;background:var(--pg-panel)}
+.pick .btn[data-v]{min-width:64px}
+.stage-frame [data-slide]{display:block}
+</style>
+<style id="lt123-css">
+.lt123{position:relative;width:100%;max-width:100%;aspect-ratio:16/9;container-type:inline-size;overflow:hidden;background:var(--bg);color:var(--ink);word-break:keep-all;line-height:1.35;-webkit-font-smoothing:antialiased;cursor:pointer}
+.lt123 *{box-sizing:border-box;margin:0;padding:0}
+.lt123-s{position:absolute;inset:0;--u:calc(100cqw / 1600);display:none}
+.lt123-s.on{display:block}
+.lt123 .a{position:absolute}
+.lt123 i,.lt123 em{font-style:normal}
+.lt123 .e-dx{transform-origin:left center}.lt123 .e-dxc{transform-origin:center}.lt123 .e-dy{transform-origin:center top}.lt123 .e-dyb,.lt123 .e-grow{transform-origin:center bottom}
+.lt123-s .e-up,.lt123-s .e-fade,.lt123-s .e-dx,.lt123-s .e-dxc,.lt123-s .e-dy,.lt123-s .e-dyb,.lt123-s .e-clip,.lt123-s .e-clipd,.lt123-s .e-clipr,.lt123-s .e-grow{opacity:0}
+.lt123-s .e-draw{stroke-dasharray:1;stroke-dashoffset:1}
+.lt123-s.run .e-up{animation:lt123-up .8s cubic-bezier(.2,.7,.2,1) var(--d,0s) both}
+.lt123-s.run .e-fade{animation:lt123-fade .8s ease var(--d,0s) both}
+.lt123-s.run .e-dx,.lt123-s.run .e-dxc{animation:lt123-dx .7s cubic-bezier(.45,0,.2,1) var(--d,0s) both}
+.lt123-s.run .e-dy,.lt123-s.run .e-dyb{animation:lt123-dy .8s cubic-bezier(.45,0,.2,1) var(--d,0s) both}
+.lt123-s.run .e-grow{animation:lt123-grow .9s cubic-bezier(.2,.7,.2,1) var(--d,0s) both}
+.lt123-s.run .e-clip{animation:lt123-clip 1.1s cubic-bezier(.45,0,.2,1) var(--d,0s) both}
+.lt123-s.run .e-clipd{animation:lt123-clipd .9s cubic-bezier(.45,0,.2,1) var(--d,0s) both}
+.lt123-s.run .e-clipr{animation:lt123-clipr .8s cubic-bezier(.45,0,.2,1) var(--d,0s) both}
+.lt123-s.run .e-draw{animation:lt123-draw .9s cubic-bezier(.45,0,.2,1) var(--d,0s) both}
+@keyframes lt123-up{from{opacity:0;transform:translateY(calc(var(--u)*18))}to{opacity:1;transform:none}}
+@keyframes lt123-fade{from{opacity:0}to{opacity:1}}
+@keyframes lt123-dx{from{opacity:1;transform:scaleX(0)}to{opacity:1;transform:none}}
+@keyframes lt123-dy{from{opacity:1;transform:scaleY(0)}to{opacity:1;transform:none}}
+@keyframes lt123-grow{from{opacity:0;transform:scale(.72)}to{opacity:1;transform:none}}
+@keyframes lt123-clip{from{opacity:1;clip-path:inset(50% 50%)}to{opacity:1;clip-path:inset(0)}}
+@keyframes lt123-clipd{from{opacity:1;clip-path:inset(0 0 100% 0)}to{opacity:1;clip-path:inset(0)}}
+@keyframes lt123-clipr{from{opacity:1;clip-path:inset(0 100% 0 0)}to{opacity:1;clip-path:inset(0)}}
+@keyframes lt123-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+/* 움직임 줄이기: 등장 없이 끝 화면 */
+@media (prefers-reduced-motion:reduce){.lt123-s *,.lt123-s *::before,.lt123-s *::after{animation:none!important;opacity:1!important;stroke-dashoffset:0!important}}
+
+/* 정중한 ① 모시는 글 — 겹괘선 액자 + 가운데 맞춤 명조 + 점선 이음줄. 포인트(자주)는 '모시는 글' 머리와 본 순서 한 줄 */
+.lt123{--bg:#F7F4EE;--ink:#1E2433;--acc:#8C2F39;--sub:color-mix(in srgb,var(--ink) 66%,var(--bg));
+  --ft:"Nanum Myeongjo","Noto Serif KR","AppleMyungjo","Batang",serif;--fb:"Gothic A1","Malgun Gothic","Apple SD Gothic Neo",sans-serif;font-family:var(--ft)}
+.lt123 .fr{inset:calc(var(--u)*44);border:calc(var(--u)*1.5) solid var(--ink)}
+.lt123 .fr2{inset:calc(var(--u)*56);border:calc(var(--u)*.75) solid var(--ink)}
+.lt123 .col{inset:calc(var(--u)*56);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.lt123 .org{font:500 calc(var(--u)*22) var(--fb);letter-spacing:.32em;color:var(--sub)}
+.lt123 .kick{display:flex;align-items:center;gap:calc(var(--u)*22);font-size:calc(var(--u)*28);font-weight:700;color:var(--acc);letter-spacing:.2em;margin-top:calc(var(--u)*44)}
+.lt123 .kick.plain{color:var(--sub)}.lt123 .kick.plain i{background:var(--sub)}
+.lt123 .kick i{display:block;width:calc(var(--u)*64);height:calc(var(--u)*1.5);background:var(--acc)}
+.lt123 .ttl{font-size:calc(var(--u)*100);font-weight:800;letter-spacing:-.02em;line-height:1.15;margin-top:calc(var(--u)*30)}
+.lt123 .ttl2{font-size:calc(var(--u)*38);font-weight:700;margin-top:calc(var(--u)*10)}
+.lt123 .rule{width:calc(var(--u)*120);height:calc(var(--u)*1.5);background:var(--ink);margin-top:calc(var(--u)*34)}
+.lt123 .inv{font-size:calc(var(--u)*28);line-height:1.6;margin-top:calc(var(--u)*30)}
+.lt123 .info{display:grid;gap:calc(var(--u)*8);margin-top:calc(var(--u)*30);font-size:calc(var(--u)*27)}
+.lt123 .info div{display:flex;gap:calc(var(--u)*26);justify-content:center}
+.lt123 .info dt{font:500 calc(var(--u)*23) var(--fb);color:var(--sub);letter-spacing:.3em;padding-top:calc(var(--u)*4)}
+.lt123 .sign{font-size:calc(var(--u)*32);font-weight:800;letter-spacing:.12em;margin-top:calc(var(--u)*40)}
+/* 본문: 식순 */
+.lt123 .bcol{inset:calc(var(--u)*56);display:flex;flex-direction:column;align-items:center;padding-top:calc(var(--u)*74)}
+.lt123 .bttl{font-size:calc(var(--u)*54);font-weight:800;letter-spacing:-.02em;margin-top:calc(var(--u)*22)}
+.lt123 .prog{width:calc(var(--u)*1080);margin-top:calc(var(--u)*70);display:grid;gap:calc(var(--u)*50)}
+.lt123 .row{display:flex;align-items:baseline;font-size:calc(var(--u)*38)}
+.lt123 .row .t{font:500 calc(var(--u)*27) var(--fb);color:var(--sub);width:calc(var(--u)*118);flex:none;text-align:left;font-variant-numeric:tabular-nums}
+.lt123 .row b{font-weight:700}
+.lt123 .row .ld{flex:1;margin:0 calc(var(--u)*22);border-bottom:calc(var(--u)*2.5) dotted color-mix(in srgb,var(--ink) 45%,var(--bg));transform-origin:left}
+.lt123 .row .w{font:500 calc(var(--u)*25) var(--fb);color:var(--sub)}
+.lt123 .row.hot b{color:var(--acc);font-weight:800}
+.lt123 .row.hot .ld{border-bottom-color:var(--acc)}
+.lt123 .row.hot .w{color:var(--acc)}
+.lt123 .note{position:absolute;left:0;right:0;bottom:calc(var(--u)*62);text-align:center;font:400 calc(var(--u)*23) var(--fb);color:var(--sub)}
+</style>
+</head>
+<body>
+<main class="pg">
+  <header class="pg-top">
+    <div class="pg-kicker">REFERENCE 123 · 표지 + 본문 · 선과 글자 · 단정한 › 정중한 · 등장 1회 · 가상 예시</div>
+    <h1>모시는 글 겹괘선</h1>
+    <p class="pg-lead">겹괘선 액자 안에 모든 글을 가운데로 모은 초대장식 표지와, 같은 액자 안에서 시각 · 순서 · 담당을 점선 이음줄로 잇는 식순 본문. 위원회 · 협의회 · 보고회처럼 예를 갖춰 모시는 자리의 첫 두 장에.</p>
+    <p><span class="lt-tag">단정한 › 정중한</span><span class="lt-tag">바탕 + 글자색 + 포인트 1색</span><span class="lt-tag">그림 없음</span></p>
+  </header>
+  <section class="stage" aria-label="표지와 본문">
+    <p class="stage-hint">좁은 화면에서는 장표를 옆으로 밀어 보세요.</p>
+    <div class="stage-frame"><div class="lt123" id="lt123" data-slide>
+<div class="lt123-s" data-v="cover" aria-label="표지: 2027년 제1차 유아교육 발전 협의회 모시는 글">  <div class="a fr e-clip"></div><div class="a fr2 e-clip" style="--d:.15s"></div>
+  <div class="a col">
+    <p class="org e-up" style="--d:.35s">○○교육청 · 2027</p>
+    <p class="kick e-up" style="--d:.45s"><i></i>모시는 글<i></i></p>
+    <h1 class="ttl e-up" style="--d:.55s">유아교육 발전 협의회</h1>
+    <p class="ttl2 e-up" style="--d:.65s">2027년 제1차 정기회의</p>
+    <div class="rule e-dxc" style="--d:.8s"></div>
+    <p class="inv e-up" style="--d:.9s">한 해의 유아교육 계획을 함께 살피고자 합니다.<br>귀한 걸음으로 자리를 빛내 주시기 바랍니다.</p>
+    <dl class="info e-up" style="--d:1s"><div><dt>일시</dt><dd>2027. 3. 18.(목) 14:00</dd></div><div><dt>장소</dt><dd>○○교육청 2층 대회의실</dd></div></dl>
+    <p class="sign e-up" style="--d:1.1s">○○교육청 교육감</p>
+  </div></div>
+<div class="lt123-s" data-v="body" aria-label="본문: 협의회 식순 네 순서">  <div class="a fr"></div><div class="a fr2"></div>
+  <div class="a bcol">
+    <p class="kick plain e-up" style="margin-top:0"><i></i>식순<i></i></p>
+    <h2 class="bttl e-up" style="--d:.1s">협의회는 네 순서로 90분간 진행합니다</h2>
+    <div class="prog">
+      <p class="row e-up" style="--d:.3s"><span class="t">14:00</span><b>개회 · 국민의례</b><i class="ld e-dx" style="--d:.7s"></i><span class="w">사회 유아교육과장</span></p>
+      <p class="row e-up" style="--d:.4s"><span class="t">14:10</span><b>2026 추진 실적 보고</b><i class="ld e-dx" style="--d:.8s"></i><span class="w">유보통합추진단</span></p>
+      <p class="row hot e-up" style="--d:.5s"><span class="t">14:30</span><b>2027 시행계획(안) 심의</b><i class="ld e-dx" style="--d:.9s"></i><span class="w">위원 전원</span></p>
+      <p class="row e-up" style="--d:.6s"><span class="t">15:20</span><b>폐회 · 기념 촬영</b><i class="ld e-dx" style="--d:1s"></i><span class="w">다 함께</span></p>
+    </div>
+  </div>
+  <p class="note e-fade" style="--d:1.1s">※ 회의 자료는 3. 11.(목)까지 위원께 따로 보내 드립니다.</p></div>
+</div></div>
+    <div class="pick" role="group" aria-label="보기"><span>보기</span><button class="btn" type="button" data-v="cover" aria-pressed="true">표지</button><button class="btn" type="button" data-v="body" aria-pressed="false">본문</button><span>액자가 가운데에서 바깥으로 열리고 글이 차례로 떠오름(약 1.6초) · 본문은 이음줄이 왼쪽부터 그어짐</span><button class="btn btn-replay" type="button" id="replay">다시 보기</button></div>
+  </section>
+
+  <section>
+    <h2>설계 메모 <small>NOTES</small></h2>
+    <div class="cover-note"><div><b>선 두 겹</b><p>바깥 1.5 · 안 0.75 굵기의 겹괘선 하나가 장식의 전부. 표지와 본문이 같은 액자를 써서 두 장이 한 벌로 읽힌다.</p></div><div><b>가운데 축 하나</b><p>모든 글이 한가운데 세로축에 선다. 좌우 대칭이 &#x27;격식&#x27;을 만든다 — 왼쪽 정렬로 바꾸면 보고서처럼 보인다.</p></div><div><b>명조 위계</b><p>제목 100 → 회차 38 → 인사 · 일시 27~28 → 기관 22. 큰 글자는 하나뿐이고 나머지는 행간과 자간으로 구분한다.</p></div><div><b>포인트 한 곳</b><p>자주색은 표지의 &#x27;모시는 글&#x27; 머리, 본문의 본 순서(시행계획 심의) 한 줄에만. 눈이 가야 할 곳이 한 군데다.</p></div><div><b>점선 이음줄</b><p>식순은 표 대신 시각 · 순서 · 담당을 점선으로 잇는다. 줄마다 길이가 달라도 담당이 오른쪽 끝에 가지런히 선다.</p></div><div><b>등장</b><p>액자가 가운데에서 바깥으로 열리며 시작해, 글이 0.1초 간격으로 떠오른다. 다 서면 정지 장표와 같다.</p></div></div>
+  </section>
+
+  <section class="panel">
+    <h2>다른 내용에 쓰기 <small>COPY VARIANTS</small></h2>
+    <p>격식 있는 모임의 첫 장이면 액자와 배치를 그대로 두고 문구만 바꾼다. 제목은 12자 안(한 줄), 본문 순서는 3~5줄.</p>
+    <table class="slog"><thead><tr><th>쓰는 자리</th><th>표지 문구</th><th>본문 제목</th></tr></thead><tbody><tr><td>유아교육위원회 심의</td><td>유아교육위원회 / 2027년 제1차 회의</td><td>위원회는 세 안건을 차례로 심의합니다</td></tr><tr><td>성과 보고회</td><td>유보통합 성과 보고회 / 2026년을 돌아보며</td><td>보고회는 네 순서로 80분간 진행합니다</td></tr><tr><td>연수 개강식</td><td>교원 직무연수 개강식 / 유아 놀이 중심 교육과정</td><td>첫날은 개강식과 두 강의로 이어집니다</td></tr></tbody></table>
+  </section>
+
+  <section class="panel">
+    <h2>HTML로 가져다 쓰기 <small>COPY</small></h2>
+    <ol class="steps">
+      <li>아래 코드는 표지와 본문 두 장을 떼어 낸 완결 코드입니다. 빈 HTML 파일에 붙여 넣으면 같은 장표가 그려지고, 장표를 누르면 표지 ↔ 본문이 바뀝니다(글꼴은 구글 폰트에서 불러옵니다).</li>
+      <li>문구는 <code>&lt;div class="lt123-s" …&gt;</code> 안의 글자만 바꾸면 됩니다. 크기 · 위치는 CSS의 <code>calc(var(--u)*숫자)</code> — 가상 화면 1600 × 900 기준 숫자입니다.</li>
+      <li>색은 맨 위 <code>.lt123{--bg · --ink · --acc}</code> 세 개뿐입니다. 포인트 색 <code>--acc</code>는 한 장에 한 곳에만 씁니다.</li>
+      <li>등장은 장이 열릴 때 한 번(약 1.5초). 움직임 줄이기 설정이면 바로 끝 화면입니다. AI 채팅에는 링크 대신 이 코드를 붙여 넣고 "이 장표처럼"이라고 요청하세요.</li>
+    </ol>
+    <div class="code-bar" style="margin-top:14px"><button class="btn" type="button" id="copy">코드 복사</button><span class="msg" id="copy-msg" aria-live="polite"></span></div>
+    <pre class="code" id="code" tabindex="0"></pre>
+  </section>
+
+  <section class="panel">
+    <h2>PPT로 옮기기 <small>POWERPOINT</small></h2>
+    <ol class="steps"><li><b>액자</b>: 사각형 두 개(채우기 없음). 바깥은 가장자리에서 0.75cm · 선 1.5pt, 안쪽은 0.95cm · 선 0.75pt, 색은 글자색.</li><li><b>글</b>: 텍스트 상자 하나에 가운데 맞춤. 나눔명조 ExtraBold 54pt(제목) · Bold 20pt(회차) · 보통 15pt(인사 · 일시). 기관 줄은 고딕 12pt, 자간 넓게(+4pt).</li><li><b>식순</b>: 줄마다 [시각 탭 · 순서 · 점선 채움 오른쪽 탭 · 담당]. 단락 → 탭 → 오른쪽 탭 위치에 '채움 문자: 점선'을 고르면 이음줄이 저절로 생긴다.</li><li><b>등장</b>: 선은 [닦아내기](방향은 선이 그어지는 쪽) 0.7초, 글자는 [나타내기 → 떠오르기] 0.8초를 0.1초씩 늦춰 겁니다. 한 장에서 한 번만.</li></ol>
+  </section>
+
+  <section class="panel">
+    <h2>스펙 <small>SPEC</small></h2>
+    <div class="meta">
+      <div><b>색</b><span class="sw" style="background:#F7F4EE"></span>#F7F4EE 바탕(미색) · <span class="sw" style="background:#1E2433"></span>#1E2433 글자(먹남색) · <span class="sw" style="background:#8C2F39"></span>#8C2F39 포인트(자주)</div>
+      <div><b>글꼴</b>나눔명조 800 · 700 · 400(제목 · 순서 · 인사) + Gothic A1 500(기관 · 시각 · 담당) · 대체 바탕 · 맑은 고딕. 이 페이지는 쓰인 글자만 내장</div>
+      <div><b>세부 분위기</b>단정한 › 정중한 — 초대 · 인사 · 의례처럼 예를 갖추는 자리. 가운데 맞춤, 명조, 넉넉한 여백, 가는 괘선</div>
+      <div><b>난이도</b>HTML 하(CSS만) · PPT 하(사각형 둘 + 탭 채움)</div>
+      <div><b>짝</b>같은 세부 분위기의 다른 한 쌍: <a href="124.html">#124 세로로 쓴 인사</a> · 묶음 전체는 컨셉 정하기의 '선과 글자 장표'</div>
+    </div>
+  </section>
+</main>
+<script id="lt123-js">
+(function(){
+  // 표지 ↔ 본문: lt123Show('body') · 장표를 누르면 바뀐다. 주소에 ?v=body 또는 #body 면 본문부터
+  var R = document.getElementById('lt123'), S = R.querySelectorAll('.lt123-s'), ready = false, cur = '';
+  function show(v){
+    cur = v; R.setAttribute('data-cur', v);
+    S.forEach(function(s){ var on = s.getAttribute('data-v') === v; s.classList.toggle('on', on); s.classList.remove('run');
+      if (on && ready){ void s.offsetWidth; s.classList.add('run'); } });
+    try { R.dispatchEvent(new CustomEvent('lt:show', { detail: v })); } catch (e) {}
+  }
+  window.lt123Show = show;
+  R.addEventListener('click', function(){ show(cur === 'cover' ? 'body' : 'cover'); });
+  var q = new URLSearchParams(location.search);
+  show(q.get('v') === 'body' || location.hash === '#body' ? 'body' : 'cover');
+  // 글꼴이 다 온 뒤에 한 번 등장(글꼴이 바뀌며 흔들리지 않게)
+  (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(function(){ ready = true; show(cur); });
+})();
+</script>
+<script>
+(function(){
+  var css = document.getElementById('lt123-css').textContent.replace(/^\n+|\s+$/g, '');
+  var js = document.getElementById('lt123-js').textContent.replace(/^\n+|\s+$/g, '');
+  var R = document.getElementById('lt123'), html = R.outerHTML.replace(/ class="lt123-s on( run)?"/g, ' class="lt123-s"').replace(/ data-cur="\w+"/, '');
+  var code = '<!-- 레퍼런스 #123 모시는 글 겹괘선 — 표지 + 본문(누르면 바뀜) -->\n<meta charset="utf-8">\n' + "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&family=Gothic+A1:wght@400;500&display=swap\">" + '\n<style>\n' + css + '\n</style>\n\n' + html + '\n\n<script>\n' + js + '\n</scr' + 'ipt>\n';
+  var pre = document.getElementById('code'); pre.textContent = code;
+  var msg = document.getElementById('copy-msg');
+  function sel(){ var r = document.createRange(); r.selectNodeContents(pre); var s = getSelection(); s.removeAllRanges(); s.addRange(r); msg.textContent = '복사가 막혀 전체 선택했습니다. Ctrl+C로 복사하세요.'; }
+  document.getElementById('copy').addEventListener('click', function(){ try { navigator.clipboard.writeText(code).then(function(){ msg.textContent = '복사했습니다.'; }, sel); } catch(e){ sel(); } });
+  var B = document.querySelectorAll('.pick .btn[data-v]');
+  function mark(v){ B.forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-v') === v); }); }
+  B.forEach(function(b){ b.addEventListener('click', function(){ window.lt123Show(b.getAttribute('data-v')); }); });
+  R.addEventListener('lt:show', function(e){ mark(e.detail); });
+  mark(R.getAttribute('data-cur'));
+  document.getElementById('replay').addEventListener('click', function(){ window.lt123Show(R.getAttribute('data-cur') || 'cover'); });
+  window.lt123Code = code;
+})();
+</script>
+<script src="slide.js"></script>
+</body></html>
