@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>레퍼런스 #132 떼어 가는 쪽지</title>
+<style>
+/*@@FONTS@@*/
+/* 페이지 틀: 장표가 맨 위 주인공, 아래로 설명 칸이 차례로. 왼쪽 정렬 한 줄 기준 */
+:root{
+  --pg-bg:#EEF1F5; --pg-panel:#FFFFFF; --pg-ink:#17213A; --pg-sub:#596379; --pg-line:#D3D9E2;
+  --pg-accent:#2D4D85; --pg-code-bg:#141B2B; --pg-code-ink:#DCE3EF;
+  --pg-l1:#1B2E57; --pg-l2:#2D4D85; --pg-l3:#5474AB;
+  --pg-font:"IBM Plex Sans KR","Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --pg-head:"Gothic A1","Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --pg-mono:"IBM Plex Mono","SFMono-Regular",Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --pg-bg:#111827; --pg-panel:#1A2336; --pg-ink:#E6EBF3; --pg-sub:#A4AEC2; --pg-line:#2E3A52;
+  --pg-accent:#9DB6E6; --pg-code-bg:#0B111D; --pg-code-ink:#DCE3EF;
+  --pg-l1:#C9D6F0; --pg-l2:#9DB6E6; --pg-l3:#7C98CC; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --pg-bg:#111827; --pg-panel:#1A2336; --pg-ink:#E6EBF3; --pg-sub:#A4AEC2; --pg-line:#2E3A52;
+  --pg-accent:#9DB6E6; --pg-code-bg:#0B111D; --pg-code-ink:#DCE3EF;
+  --pg-l1:#C9D6F0; --pg-l2:#9DB6E6; --pg-l3:#7C98CC; color-scheme:dark}
+body{background:var(--pg-bg);color:var(--pg-ink);font-family:var(--pg-font);font-size:15px;line-height:1.65}
+.pg{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 64px;display:grid;gap:40px}
+.pg > *{min-width:0}
+.pg-top{display:grid;gap:6px}
+.pg-kicker{font-family:var(--pg-mono);font-size:12px;letter-spacing:.14em;color:var(--pg-sub)}
+.pg h1{font-family:var(--pg-head);font-weight:800;font-size:clamp(24px,3.4vw,34px);line-height:1.25;margin:0;text-wrap:balance}
+.pg-lead{margin:0;color:var(--pg-sub);max-width:68ch}
+.pg h2{font-family:var(--pg-head);font-weight:800;font-size:20px;margin:0 0 14px;display:flex;gap:10px;align-items:baseline}
+.pg h2 small{font-family:var(--pg-mono);font-size:12px;font-weight:500;color:var(--pg-sub);letter-spacing:.08em}
+.pg h3{font-size:15px;margin:18px 0 6px;font-weight:700}
+.pg p{margin:0 0 10px;max-width:72ch}
+.pg a{color:var(--pg-accent)}
+.stage{display:grid;gap:12px}
+.stage-frame{border:1px solid var(--pg-line);background:var(--pg-panel);padding:10px;border-radius:6px;overflow-x:auto}
+.stage-hint{display:none;font-size:12px;color:var(--pg-sub);margin:0}
+.pick{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pick span{font-size:13px;color:var(--pg-sub);margin-right:4px}
+.btn{font:inherit;font-size:13px;padding:6px 12px;border:1px solid var(--pg-line);background:var(--pg-panel);color:var(--pg-ink);border-radius:4px;cursor:pointer}
+.btn[aria-pressed="true"]{border-color:var(--pg-accent);box-shadow:inset 0 0 0 1px var(--pg-accent);font-weight:700}
+.btn:focus-visible{outline:2px solid var(--pg-accent);outline-offset:2px}
+.pick .btn-replay{margin-left:auto}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.two > *{min-width:0}
+.panel{background:var(--pg-panel);border:1px solid var(--pg-line);border-radius:6px;padding:20px}
+.raw{font-size:15px;line-height:2.1}
+.raw mark{background:none;color:inherit;padding-bottom:1px}
+.raw mark::after{content:attr(data-n);font-family:var(--pg-mono);font-size:11px;font-weight:600;vertical-align:super;margin-left:2px}
+.raw .o{border-bottom:2px dotted var(--pg-l3)}.raw .o::after{color:var(--pg-l3)}
+.raw .g{border-bottom:2px solid var(--pg-l3)}.raw .g::after{color:var(--pg-l3)}
+.raw .f{border-bottom:2px dashed var(--pg-l2)}.raw .f::after{color:var(--pg-l2)}
+.raw .k{border-bottom:4px double var(--pg-l1)}.raw .k::after{color:var(--pg-l1)}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--pg-sub);margin:10px 0 0}
+.key i{font-style:normal;display:inline-block;width:26px;height:9px;vertical-align:1px;margin-right:6px}
+.key .ko{border-bottom:2px dotted var(--pg-l3)}.key .kg{border-bottom:2px solid var(--pg-l3)}.key .kf{border-bottom:2px dashed var(--pg-l2)}.key .kk{border-bottom:4px double var(--pg-l1)}
+.grp{display:grid;gap:12px;margin:0;padding:0;list-style:none}
+.grp li{display:grid;grid-template-columns:62px 1fr;gap:10px;align-items:start}
+.grp .n{font-family:var(--pg-mono);font-weight:600;font-size:12px;height:26px;padding:0 4px;display:grid;place-items:center;border-radius:4px;border:1.5px solid var(--pg-l3);color:var(--pg-l2)}
+.grp .n1{background:var(--pg-l1);border-color:var(--pg-l1);color:var(--pg-panel)}
+.grp .n2{border-color:var(--pg-l2);border-width:2px}
+.grp b{display:block}
+.grp em{font-style:normal;color:var(--pg-sub);font-size:14px}
+.grp-h{font-family:var(--pg-mono);font-size:12px;letter-spacing:.1em;color:var(--pg-sub);margin:0 0 8px}
+.rels{margin:16px 0 0;padding:14px 0 0;border-top:1px solid var(--pg-line);display:grid;gap:6px;font-size:14px}
+.rels div{display:grid;grid-template-columns:120px 1fr;gap:10px}
+.rels .k{font-family:var(--pg-mono);font-size:12px;color:var(--pg-sub);padding-top:2px}
+.code{background:var(--pg-code-bg);color:var(--pg-code-ink);font-family:var(--pg-mono);font-size:12.5px;line-height:1.55;max-height:520px;overflow:auto;padding:18px;border-radius:6px;margin:0;white-space:pre}
+.code-bar{display:flex;gap:10px;align-items:center;margin-bottom:8px}
+.code-bar .msg{font-size:13px;color:var(--pg-sub)}
+.pg code{font-family:var(--pg-mono);font-size:.9em}
+ol.steps,ul.plain{margin:0;padding-left:20px;display:grid;gap:4px;max-width:78ch}
+.tbl-wrap{overflow-x:auto}
+table.spec{border-collapse:collapse;width:100%;font-size:13px;min-width:640px}
+.spec th,.spec td{border-bottom:1px solid var(--pg-line);padding:7px 8px;text-align:left;vertical-align:middle}
+.spec th{font-weight:700;color:var(--pg-sub);font-size:12px}
+.spec td code{font-family:var(--pg-mono);font-size:12px}
+.sw{display:inline-block;width:12px;height:12px;border-radius:2px;border:1px solid var(--pg-line);vertical-align:-1px;margin-right:6px}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:16px}
+.meta div{border-top:1px solid var(--pg-line);padding-top:8px;font-size:14px}
+.meta b{display:block;font-size:12px;color:var(--pg-sub);font-weight:600}
+@media (max-width:760px){
+  .two{grid-template-columns:1fr}.pick .btn-replay{margin-left:0}.rels div{grid-template-columns:1fr;gap:0}
+  .stage-frame [data-slide]{min-width:880px}.stage-hint{display:block}
+}
+
+.cover-note{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.cover-note > div{background:var(--pg-panel);border:1px solid var(--pg-line);border-radius:6px;padding:16px 18px}
+.cover-note b{display:block;font-family:var(--pg-head);font-size:15px;margin-bottom:6px}
+.cover-note p{margin:0;font-size:14px;color:var(--pg-sub)}
+table.keys{border-collapse:collapse;font-size:14px;margin-top:6px}
+.keys td{border-bottom:1px solid var(--pg-line);padding:7px 14px 7px 0;vertical-align:top}
+/* 인쇄 · 홍보물 공용 무대: 16:9 상자 안에 실제 판형 비율의 시안을 세운다 */
+.box{position:relative;width:100%;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;gap:2.2%;overflow:hidden;border-radius:4px;
+  background:#E4E1DB;container-type:size}
+.box > .art{flex:none;box-shadow:0 .6cqh 2.4cqh rgba(20,20,30,.18)}
+.box > .art.port{height:90%;width:auto}
+.box > .art.land{width:94%;height:auto}
+.box > .art[hidden]{display:none}
+/* 흑백 복사: 학교 복사기는 대부분 흑백. 색이 빠져도 순서가 읽히는지 본다 */
+.box.gray > .art{filter:grayscale(1) contrast(1.18) brightness(1.02)}
+/* 붙인 모습: 벽(복도) · 게시판 장면. 시안을 줄여 핀 · 테이프로 붙인다 */
+.box .scene{position:absolute;inset:0;display:none;pointer-events:none}
+.box.wall .scene{display:block}
+.box.wall{background:#D9D3C8}
+.scene .w-wall{position:absolute;inset:0 0 24% 0;background:linear-gradient(180deg,#E3DED4,#D6CFC2)}
+.scene .w-rail{position:absolute;left:0;right:0;bottom:24%;height:1.6cqh;background:#9C8565;box-shadow:0 .4cqh .6cqh rgba(0,0,0,.18)}
+.scene .w-low{position:absolute;inset:auto 0 6% 0;height:18%;background:repeating-linear-gradient(90deg,#B79E7C 0 11.6cqw,#AD9371 11.6cqw 11.8cqw)}
+.scene .w-floor{position:absolute;inset:auto 0 0 0;height:6%;background:#8E8F93}
+.scene .w-board{position:absolute;left:50%;top:5%;width:62cqw;height:68%;transform:translateX(-50%);border:1.1cqh solid #B9BDC4;border-radius:.4cqh;
+  background:radial-gradient(circle at 30% 40%,rgba(90,55,20,.28) 0 .18cqh,transparent .3cqh) 0 0/1.3cqh 1.1cqh,radial-gradient(circle at 70% 60%,rgba(255,240,210,.3) 0 .16cqh,transparent .28cqh) 0 0/1.7cqh 1.5cqh,#C49561;
+  box-shadow:inset 0 0 2cqh rgba(80,45,10,.35),0 .8cqh 1.6cqh rgba(0,0,0,.2)}
+.box.wall > .art{position:relative;z-index:1;box-shadow:.4cqh 1cqh 1.8cqh rgba(30,20,10,.32)}
+.box.wall > .art.port{height:56%;transform:translateY(-14%) rotate(-.5deg)}
+.box.wall > .art.land{width:70%;transform:translateY(-60%)}
+.box.wall > .art.port:nth-of-type(2n){transform:translateY(-14%) rotate(.6deg)}
+.pin{position:absolute;z-index:2;width:2.2cqh;height:2.2cqh;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff8 0 18%,transparent 30%),var(--pin,#D23B2A);box-shadow:.3cqh .5cqh .5cqh rgba(0,0,0,.35);display:none;pointer-events:none}
+.box.wall .pin{display:block}
+/* 바꿔 끼울 자리: 스크립트가 data-slot 요소 위에 점선 상자를 덮는다 */
+.slots{position:absolute;inset:0;z-index:3;pointer-events:none}
+.slots div{position:absolute;outline:2px dashed #E4007F;outline-offset:2px;background:rgba(228,0,127,.07)}
+.slots span{position:absolute;left:-2px;top:-20px;font:600 11px/1 var(--pg-mono);background:#E4007F;color:#fff;padding:3px 5px;white-space:nowrap;border-radius:2px}
+.pick .sep{width:1px;height:22px;background:var(--pg-line);margin:0 4px}
+.pick .count{font-family:var(--pg-mono);font-size:13px;color:var(--pg-sub)}
+.prompt{background:var(--pg-bg);border:1px dashed var(--pg-line);border-radius:6px;padding:14px 16px;font-family:var(--pg-mono);font-size:12.5px;line-height:1.6;white-space:pre-wrap;margin:8px 0 14px}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.rules > div{border-top:2px solid var(--pg-accent);padding-top:8px;font-size:14px}
+.rules b{display:block;font-family:var(--pg-head);margin-bottom:4px}
+.rules p{margin:0;color:var(--pg-sub)}
+@media (max-width:760px){.cover-note{grid-template-columns:1fr}.stage-frame .box{min-width:880px}}
+@media (prefers-reduced-motion:reduce){.box *,.box *::before,.box *::after{animation:none!important;transition-duration:.01s!important;transition-delay:0s!important}}
+/* 인쇄: 시안만, 고른 판형의 실제 크기 한 쪽(크기는 스크립트가 @page 로). 다크 모드여도 밝게 */
+@media print{
+  :root,:root:not([data-theme="light"]),:root[data-theme="dark"]{--pg-bg:#fff;--pg-panel:#fff;color-scheme:light}
+  html,body{background:#fff;margin:0}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .pg{display:block;max-width:none;padding:0}
+  .pg > :not(.stage),.stage > :not(.stage-frame){display:none!important}
+  .stage-frame{border:0;padding:0;overflow:visible;background:none}
+  .box{display:block;aspect-ratio:auto;background:none!important;overflow:visible;container-type:normal;border-radius:0}
+  .box .scene,.box .pin,.box .slots{display:none!important}
+  .box > .art{width:100vw!important;height:auto!important;transform:none!important;filter:none!important;box-shadow:none!important;break-after:page;break-inside:avoid}
+  .box > .art:last-of-type{break-after:auto}
+}
+</style>
+<style id="ps132-css">
+/* 참여자 모집 '떼어 가는 쪽지' — 접두어 ps132 / A4 세로(210×297). 위 2/3는 무엇 · 누가 · 언제 · 어떻게, 아래 1/4은 떼어 가는 쪽지 8장
+   단위는 cqw(시안 폭의 1/100). 쪽지를 누르면 한 장씩 떨어져 나간다 */
+.ps132{
+  --ps132-ink:#1B1D22; --ps132-paper:#FFFFFF; --ps132-blue:#2253D3; --ps132-hi:#FFE24A; --ps132-sub:#5E636E; --ps132-line:#C9CDD5;
+  --ps132-head:"Gothic A1","Noto Sans KR","Malgun Gothic",sans-serif; --ps132-body:"Pretendard","Noto Sans KR","Malgun Gothic",sans-serif; --ps132-num:"Archivo","Arial Black",sans-serif;
+  position:relative;aspect-ratio:210/297;container-type:inline-size;overflow:hidden;background:var(--ps132-paper);color:var(--ps132-ink);font:500 2cqw/1.45 var(--ps132-body);word-break:keep-all
+}
+.ps132 *{box-sizing:border-box;margin:0;padding:0}
+.ps132 > *{position:absolute}
+.ps132-tag{left:7cqw;top:7cqw;display:flex;gap:1.6cqw;align-items:center;font-weight:700;font-size:2.3cqw}
+.ps132-tag b{background:var(--ps132-blue);color:#fff;padding:.9cqw 2cqw;border-radius:5cqw;letter-spacing:.06em}
+.ps132-tag span{color:var(--ps132-sub)}
+.ps132-no{right:7cqw;top:7.6cqw;font:800 2cqw/1 var(--ps132-num);letter-spacing:.08em;color:var(--ps132-sub)}
+.ps132-ttl{left:7cqw;right:7cqw;top:16cqw;font:900 9.6cqw/1.2 var(--ps132-head);letter-spacing:-.045em;word-break:keep-all}
+.ps132-ttl mark{color:inherit;background:linear-gradient(transparent 56%,var(--ps132-hi) 56% 89%,var(--ps132-blue) 89% 94%,transparent 94%);padding:0 .6cqw;margin:0 -.6cqw}
+.ps132-lead{left:7cqw;right:16cqw;top:42.5cqw;font-size:3cqw;line-height:1.55;color:var(--ps132-sub);word-break:keep-all}
+.ps132-lead b{color:var(--ps132-ink)}
+.ps132-cells{left:7cqw;right:7cqw;top:56cqw;display:grid;grid-template-columns:repeat(3,1fr);border-top:.5cqw solid var(--ps132-ink)}
+.ps132-cell{padding:3cqw 2.6cqw 0 0;display:grid;gap:1.2cqw;align-content:start}
+.ps132-cell + .ps132-cell{padding-left:2.6cqw;border-left:.18cqw solid var(--ps132-line)}
+.ps132-cell i{font:800 5.4cqw/1 var(--ps132-num);font-style:normal;color:var(--ps132-blue)}
+.ps132-cell b{font-weight:800;font-size:3.3cqw;line-height:1.2}
+.ps132-cell span{font-size:2.65cqw;line-height:1.5;word-break:keep-all}
+.ps132-cell small{font-size:2.1cqw;color:var(--ps132-sub);line-height:1.45}
+.ps132-perk{left:7cqw;right:7cqw;top:88cqw;display:flex;flex-wrap:wrap;gap:1.4cqw 2.6cqw;font-weight:700;font-size:2.4cqw;padding:2.2cqw 2.8cqw;background:#F2F4F8;border-radius:1.2cqw}
+.ps132-perk span::before{content:"✓";color:var(--ps132-blue);margin-right:1cqw;font-weight:900}
+.ps132-ask{left:7cqw;right:7cqw;top:98.2cqw;display:flex;justify-content:space-between;font-size:2.1cqw;color:var(--ps132-sub)}
+.ps132-ask b{color:var(--ps132-ink)}
+/* 떼어 가는 쪽지: 점선 자르는 선 + 8장. 쪽지마다 작은 QR · 세로글 */
+.ps132-cut{left:0;right:0;top:104.2cqw;border-top:.3cqw dashed var(--ps132-ink);height:0}
+.ps132-cut span{position:absolute;left:5cqw;top:-1.9cqw;background:var(--ps132-paper);padding:0 1.4cqw;font-size:2cqw;color:var(--ps132-sub);white-space:nowrap}
+.ps132-tabs{left:0;right:0;top:106.2cqw;bottom:0;display:grid;grid-template-columns:repeat(8,1fr)}
+.ps132-tab{position:relative;cursor:pointer;border:0;background:none;font:inherit;color:inherit;text-align:center;outline-offset:-.6cqw}
+.ps132-tab + .ps132-tab::before{content:"";position:absolute;left:0;top:0;bottom:0;border-left:.22cqw dashed var(--ps132-line)}
+.ps132-tab .in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;gap:1.4cqw;padding-top:2cqw;background:var(--ps132-paper);
+  transition:transform .7s cubic-bezier(.5,0,.75,0),opacity .7s ease-in}
+.ps132-tab svg{width:7.6cqw;height:7.6cqw;display:block}
+.ps132-tab .v{writing-mode:vertical-rl;font-weight:800;font-size:2.35cqw;letter-spacing:.04em;line-height:1.1}
+.ps132-tab .v em{font-style:normal;font-weight:600;font-size:1.75cqw;color:var(--ps132-blue);margin-top:1.2cqw}
+.ps132-tab .stub{position:absolute;left:0;right:0;top:0;height:2.4cqw;background:var(--ps132-paper);opacity:0;
+  clip-path:polygon(0 0,100% 0,100% 55%,88% 100%,76% 50%,63% 95%,50% 45%,38% 100%,25% 55%,12% 95%,0 50%)}
+.ps132-tab.torn .in{transform:translateY(40cqw) rotate(var(--ps132-r,8deg));opacity:0}
+.ps132-tab.torn .stub{opacity:1}
+.ps132-tab.torn{cursor:default;background:#E9EBEF}
+@media (prefers-reduced-motion:reduce){.ps132 *{transition-duration:.01s!important}}
+</style>
+</head><body>
+<main class="pg">
+  <header class="pg-top">
+    <div class="pg-kicker">REFERENCE 132 · 인쇄 · 홍보물 · 참여자 모집 · A4 게시판용 · 가상 예시</div>
+    <h1>떼어 가는 쪽지</h1>
+    <p class="pg-lead">무엇을 모집하든 쓸 수 있는 모집 공고의 기본 틀. 위에는 <b>무엇을 · 누구를 · 언제 · 어떻게</b>를 세 칸으로, 아래에는 동네 게시판의 '떼어 가는 쪽지' 여덟 장을 단다. 쪽지 한 장에 신청 QR과 마감 · 연락처가 다 들어 있어, 지나가던 사람이 한 장 떼어 가면 그걸로 신청까지 간다.</p>
+  </header>
+
+  <section class="stage" aria-label="장표">
+    <p class="stage-hint">좁은 화면에서는 장표를 옆으로 밀어 보세요.</p>
+    <div class="stage-frame"><div class="box" id="box">
+      <div class="scene" aria-hidden="true"><div class="w-wall"></div><div class="w-rail"></div><div class="w-low"></div><div class="w-floor"></div><div class="w-board"></div></div>
+      <div class="ps132 art port" id="ps132" role="group" aria-label="모집 공고: 도서관을 함께 지킬 학부모를 찾습니다. 아래 쪽지를 누르면 한 장씩 떼어진다">
+        <div class="ps132-tag" data-slot="모집 꼬리표 · 마감"><b>모집</b><span>3월 15일(금)까지</span></div>
+        <div class="ps132-no" data-slot="공고 번호">NO. 2027-03</div>
+        <div class="ps132-ttl" data-slot="제목(두 줄 · 형광펜 한 낱말)">도서관을 함께 지킬<br><mark>학부모</mark>를 찾습니다</div>
+        <div class="ps132-lead" data-slot="한 줄 부탁">아이들이 책을 빌리고 돌려주는 시간, <b>일주일에 두 시간</b>만 함께해 주세요.</div>
+        <div class="ps132-cells" data-slot="세 칸: 누구 · 언제 · 어떻게">
+          <div class="ps132-cell"><i>01</i><b>누구나</b><span>본교 학부모 누구나</span><small>처음이어도 괜찮아요. 첫날 30분 안내가 있어요.</small></div>
+          <div class="ps132-cell"><i>02</i><b>언제</b><span>매주 화 · 목 중 하루<br>15:00 – 17:00</span><small>4월부터 7월까지, 사정에 맞춰 바꿀 수 있어요.</small></div>
+          <div class="ps132-cell"><i>03</i><b>어떻게</b><span>쪽지 QR로 신청<br>또는 행정실 방문</span><small>3월 15일(금)까지 받아요.</small></div>
+        </div>
+        <div class="ps132-perk" data-slot="혜택 · 보탬"><span>활동 확인서 발급</span><span>책 정리 요령 안내</span><span>간단한 다과</span></div>
+        <div class="ps132-ask" data-slot="문의"><span>문의 <b>○○초등학교 행정실</b> 000-000-0000 (내선 123)</span><span>○○초 도서관</span></div>
+        <div class="ps132-cut" aria-hidden="true"><span>✂ 필요한 분은 한 장씩 떼어 가세요</span></div>
+        <div class="ps132-tabs" data-slot="떼어 가는 쪽지 8장"><button class="ps132-tab" type="button" style="--ps132-r:7deg" aria-label="쪽지 1 떼어 가기"><span class="in"><svg data-qr="40" aria-hidden="true"></svg><span class="v">도서관 봉사 신청<em>~3.15 · 내선 123</em></span></span><span class="stub" aria-hidden="true"></span></button><button class="ps132-tab" type="button" style="--ps132-r:-9deg" aria-label="쪽지 2 떼어 가기"><span class="in"><svg data-qr="41" aria-hidden="true"></svg><span class="v">도서관 봉사 신청<em>~3.15 · 내선 123</em></span></span><span class="stub" aria-hidden="true"></span></button><button class="ps132-tab" type="button" style="--ps132-r:5deg" aria-label="쪽지 3 떼어 가기"><span class="in"><svg data-qr="42" aria-hidden="true"></svg><span class="v">도서관 봉사 신청<em>~3.15 · 내선 123</em></span></span><span class="stub" aria-hidden="true"></span></button><button class="ps132-tab" type="button" style="--ps132-r:-6deg" aria-label="쪽지 4 떼어 가기"><span class="in"><svg data-qr="43" aria-hidden="true"></svg><span class="v">도서관 봉사 신청<em>~3.15 · 내선 123</em></span></span><span class="stub" aria-hidden="true"></span></button><button class="ps132-tab" type="button" style="--ps132-r:10deg" aria-label="쪽지 5 떼어 가기"><span class="in"><svg data-qr="44" aria-hidden="true"></svg><span class="v">도서관 봉사 신청<em>~3.15 · 내선 123</em></span></span><span class="stub" aria-hidden="true"></span></button><button class="ps132-tab" type="button" style="--ps132-r:-4deg" aria-label="쪽지 6 떼어 가기"><span class="in"><svg data-qr="45" aria-hidden="true"></svg><span class="v">도서관 봉사 신청<em>~3.15 · 내선 123</em></span></span><span class="stub" aria-hidden="true"></span></button><button class="ps132-tab" type="button" style="--ps132-r:8deg" aria-label="쪽지 7 떼어 가기"><span class="in"><svg data-qr="46" aria-hidden="true"></svg><span class="v">도서관 봉사 신청<em>~3.15 · 내선 123</em></span></span><span class="stub" aria-hidden="true"></span></button><button class="ps132-tab" type="button" style="--ps132-r:-11deg" aria-label="쪽지 8 떼어 가기"><span class="in"><svg data-qr="47" aria-hidden="true"></svg><span class="v">도서관 봉사 신청<em>~3.15 · 내선 123</em></span></span><span class="stub" aria-hidden="true"></span></button></div>
+      </div>
+      <div class="slots"></div>
+    </div></div>
+    <div class="pick"><span>쪽지를 눌러 떼어 보세요</span><span class="count" id="left">남은 쪽지 8 / 8</span><button class="btn" type="button" id="reset">다시 붙이기</button>
+      <i class="sep"></i><span>보기</span>
+      <button class="btn" type="button" data-view="gray" aria-pressed="false">흑백 복사</button>
+      <button class="btn" type="button" data-view="slots-on" aria-pressed="false">바꿔 끼울 자리</button>
+      <button class="btn" type="button" data-view="wall" aria-pressed="false">붙인 모습</button>
+    </div>
+  </section>
+
+  <section>
+    <h2>왜 잘 되나 <small>NOTES</small></h2>
+    <div class="cover-note">
+      <div><b>제목은 부탁하는 말로</b><p>'○○ 모집 공고'보다 '○○를 찾습니다'가 사람에게 말을 건다. 찾는 대상 한 낱말(학부모)에만 노란 형광펜을 긋는다. 형광펜 아래 끝에는 가는 파란 줄을 겹쳤다.</p></div>
+      <div><b>세 칸 = 세 가지 질문</b><p>보는 사람의 질문은 '나도 되나? · 언제 하나? · 어떻게 신청하나?' 세 가지. 큰 파란 번호 아래 굵은 한 낱말, 그 아래 답, 맨 아래 걱정을 덜어 주는 작은 말.</p></div>
+      <div><b>떼어 가는 쪽지</b><p>게시판 앞에서 휴대전화를 꺼내지 않아도 된다. 한 장 떼어 가면 QR · 마감 · 내선이 손에 남는다. 쪽지가 줄어드는 것 자체가 '다른 사람도 신청했다'는 신호가 된다.</p></div>
+      <div><b>흑백 복사에 강하게</b><p>색은 파랑(번호 · 꼬리표)과 노랑(형광펜) 두 가지뿐. 흑백으로 복사하면 노랑은 거의 흰색이 되어 사라진다. 그래서 형광펜 밑에 파란 줄을 겹쳐 두었고, 번호는 진한 회색으로 남아 순서가 그대로 읽힌다.</p></div>
+      <div><b>A4 한 장 규칙</b><p>위 1/3 제목 · 가운데 1/3 세 칸 · 아래 1/4 쪽지. 쪽지 칸은 판 폭을 8로 나눠 26 mm씩, 가위 없이 손으로 찢기 좋은 너비다.</p></div>
+      <div><b>어떤 모집에도</b><p>자원봉사 · 동아리 · 연수 참가자 · 설문 참여 · 기간제 채용 공고까지. 제목 두 줄 · 세 칸 · 쪽지 글만 바꾼다. '바꿔 끼울 자리'를 켜면 점선으로 보인다.</p></div>
+    </div>
+  </section>
+
+  <section class="panel print-spec">
+    <h2>인쇄 사양 <small>PRINT</small></h2>
+    <table class="keys"><tbody>
+      <tr><td>바로 인쇄</td><td>이 페이지를 인쇄하면 A4 세로 한 쪽, 시안만 실제 크기로 나온다(떼어 낸 쪽지는 다시 붙여서). 학교 프린터 · 복사기에 그대로.</td></tr>
+      <tr><td>쪽지 자르기</td><td>인쇄 뒤 쪽지 사이 점선(세로 7줄)만 가위로 자르고 위 가로 점선은 남긴다. 그래야 한 장씩 손으로 떼어 간다. 종이는 80g 일반 복사지가 잘 찢긴다.</td></tr>
+      <tr><td>QR</td><td>쪽지 QR은 한 변 16 mm — 손에 들고 20 cm 안팎에서 찍는 크기. 장표 속 QR은 <b>모양만 흉내 낸 예시</b>라 찍히지 않는다. 실제 신청서 주소로 만든 QR 하나를 여덟 칸에 똑같이 넣는다.</td></tr>
+      <tr><td>여백</td><td>일반 프린터는 가장자리 3~5 mm를 못 찍는다. 글자는 모두 안쪽 14 mm(판 폭의 7%) 안에 두었다.</td></tr>
+      <tr><td>색</td><td>먹 #1B1D22 · 파랑 #2253D3 · 형광 노랑 #FFE24A · 회색 칸 #F2F4F8 · 흰 종이</td></tr>
+    </tbody></table>
+  </section>
+
+  <section class="panel">
+    <h2>AI 그림 곁들이기 <small>AI IMAGE</small></h2>
+    <p>모집 공고는 그림이 없어도 된다. 다만 '붙인 모습'을 진짜 사진으로 보여 주고 싶으면 그림 AI(ChatGPT 등)에 <b>글자 없는 빈 종이가 붙은 게시판</b>을 부탁하고, 그 위에 이 시안을 얹는다. 그림 속 작은 한글은 자주 깨지니 글자는 넣지 않는다.</p>
+    <div class="prompt">A cork bulletin board in a Korean elementary school hallway, front-on straight view, one blank white A4 paper pinned in the center with four colored pushpins, the bottom quarter of the paper cut into eight vertical tear-off strips with two strips already torn away, soft daylight, no text anywhere, no letters, no logos, 4:3</div>
+  </section>
+
+  <section class="panel">
+    <h2>PPT · 한글로 옮기기 <small>PPT</small></h2>
+    <ol class="steps">
+      <li>쪽 크기 A4 세로(21 × 29.7 cm), 여백 1.5 cm.</li>
+      <li>위: 파란 둥근 꼬리표 '모집' + 마감일, 오른쪽 끝에 공고 번호. 그 아래 굵은 고딕 44 pt 두 줄 제목, 찾는 대상 낱말에만 노란 형광펜(글자 아래 절반에 칠한 노란 사각형 + 그 밑변에 가는 파란 선 — 흑백 복사에서 노랑이 사라져도 강조가 남는다).</li>
+      <li>한 줄 부탁(14 pt 회색, 핵심 시간만 진하게).</li>
+      <li>굵은 가로선 하나 뒤에 3단 표(테두리 없음, 단 사이 가는 세로선): 파란 큰 번호 01 · 02 · 03 → 굵은 낱말 → 답 → 작은 회색 말.</li>
+      <li>옅은 회색 둥근 상자에 혜택 세 가지(✓), 그 아래 문의 한 줄.</li>
+      <li>세로 위치 22 cm에 가로 점선 + '✂ 필요한 분은 한 장씩 떼어 가세요'. 그 아래를 8칸(2.6 cm씩)으로 나눠 칸마다 QR + 세로쓰기 글.</li>
+    </ol>
+  </section>
+  <section class="panel">
+    <h2>HTML로 가져다 쓰기 <small>COPY</small></h2>
+    <ol class="steps">
+      <li>아래 코드는 시안만 떼어 낸 완결 코드입니다(쪽지 떼기 · 예시 QR 스크립트 포함).</li>
+      <li>제목은 두 줄, 한 줄에 아홉 자 안팎. 세 칸은 굵은 낱말 하나 + 답 두 줄 + 작은 말 두 줄까지가 알맞습니다. 쪽지 글은 여덟 칸 모두 같게 둡니다.</li>
+      <li>AI 채팅에는 링크 대신 이 코드를 붙여 넣으세요.</li>
+    </ol>
+    <div class="code-bar" style="margin-top:14px"><button class="btn" type="button" id="copy">코드 복사</button><span class="msg" id="copy-msg" aria-live="polite"></span></div>
+    <pre class="code" id="code" tabindex="0"></pre>
+  </section>
+
+  <section class="panel">
+    <h2>스펙 <small>SPEC</small></h2>
+    <div class="meta">
+      <div><b>색</b><span class="sw" style="background:#1B1D22"></span>#1B1D22 먹 · <span class="sw" style="background:#2253D3"></span>#2253D3 파랑 · <span class="sw" style="background:#FFE24A"></span>#FFE24A 형광 노랑 · <span class="sw" style="background:#F2F4F8"></span>#F2F4F8 회색 칸</div>
+      <div><b>글꼴</b>Gothic A1 900(제목) · Pretendard 800 · 700 · 500(본문) · Archivo 800(번호)</div>
+      <div><b>판형</b>A4 세로 210 × 297 mm · 아래 1/4 떼어 가는 쪽지 8장(26 × 75 mm)</div>
+      <div><b>난이도</b>인쇄 하(가위질 7번) · HTML 하</div>
+      <div><b>원본</b>그림 없이 글자 · 선 · 색 두 가지. 학교 · 사업 · 연락처는 가상, QR은 찍히지 않는 예시 무늬</div>
+      <div><b>트렌드</b>동네 게시판 '떼어 가는 쪽지(tear-off flyer)'를 공공 모집 공고에 빌려 쓰기</div>
+    </div>
+  </section>
+</main>
+<script id="ps132-js">
+(function(){
+  /* 예시 QR: 모양만 흉내 낸 무늬(찍히지 않음). 실제 QR 그림으로 바꿔 쓴다 */
+  [].forEach.call(document.querySelectorAll('.ps132 svg[data-qr]'), function(svg){
+    var n = 25, s = +svg.getAttribute('data-qr') || 7, d = '';
+    function rnd(){ s = (s * 1103515245 + 12345) % 2147483648; return s / 2147483648; }
+    function fin(i, j){
+      var c = [[0, 0], [0, n - 7], [n - 7, 0]];
+      for (var k = 0; k < 3; k++){ var y = i - c[k][0], x = j - c[k][1];
+        if (y >= -1 && y <= 7 && x >= -1 && x <= 7){ if (y < 0 || y > 6 || x < 0 || x > 6) return 0;
+          return (y === 0 || y === 6 || x === 0 || x === 6 || (y > 1 && y < 5 && x > 1 && x < 5)) ? 1 : 0; } }
+      return -1;
+    }
+    for (var i = 0; i < n; i++) for (var j = 0; j < n; j++){ var f = fin(i, j); if (f === 1 || (f === -1 && rnd() < .48)) d += 'M' + j + ' ' + i + 'h1v1h-1z'; }
+    svg.setAttribute('viewBox', '0 0 ' + n + ' ' + n); svg.setAttribute('shape-rendering', 'crispEdges');
+    svg.innerHTML = '<path fill="currentColor" d="' + d + '"/>';
+  });
+  /* 쪽지 떼기: 누르면 한 장 떨어져 나가고 찢긴 자국만 남는다 */
+  [].forEach.call(document.querySelectorAll('.ps132-tab'), function(t){
+    t.addEventListener('click', function(){ if (t.classList.contains('torn')) return; t.classList.add('torn'); t.setAttribute('aria-disabled', 'true'); t.dispatchEvent(new CustomEvent('ps132-tear', { bubbles: true })); });
+  });
+})();
+</script>
+<script>
+/* 페이지 공용: 보기 단추(흑백 복사 · 바꿔 끼울 자리 · 붙인 모습), 핀, 인쇄 판형 */
+(function(){
+  var box = document.getElementById('box'), lay = box.querySelector('.slots');
+  function arts(){ return [].slice.call(box.querySelectorAll(':scope > .art:not([hidden])')); }
+  function pins(){
+    [].forEach.call(box.querySelectorAll('.pin'), function(p){ p.remove(); });
+    if (!box.classList.contains('wall')) return;
+    var b = box.getBoundingClientRect();
+    arts().forEach(function(a, i){
+      var r = a.getBoundingClientRect(), land = a.classList.contains('land');
+      var xs = land ? [0.03, 0.97] : [0.12, 0.88];
+      xs.forEach(function(x){
+        var p = document.createElement('i'); p.className = 'pin';
+        p.style.left = (r.left - b.left + r.width * x) / b.width * 100 + '%';
+        p.style.top = (r.top - b.top) / b.height * 100 - 0.6 + '%';
+        p.style.marginLeft = '-1.1cqh';
+        p.style.setProperty('--pin', ['#D23B2A', '#2D63C8', '#E3A21A'][(i + (x > .5 ? 1 : 0)) % 3]);
+        box.appendChild(p);
+      });
+    });
+  }
+  function slots(){
+    lay.innerHTML = '';
+    if (!box.classList.contains('slots-on')) return;
+    var b = box.getBoundingClientRect();
+    arts().forEach(function(a){
+      [].forEach.call(a.querySelectorAll('[data-slot]'), function(el){
+        var r = el.getBoundingClientRect(); if (!r.width || getComputedStyle(el).display === 'none') return;
+        var d = document.createElement('div');
+        d.style.cssText = 'left:' + (r.left - b.left) + 'px;top:' + (r.top - b.top) + 'px;width:' + r.width + 'px;height:' + r.height + 'px';
+        var s = document.createElement('span'); s.textContent = el.getAttribute('data-slot'); d.appendChild(s); lay.appendChild(d);
+      });
+    });
+  }
+  function redraw(){ pins(); slots(); }
+  window.pgRedraw = redraw;
+  [].forEach.call(document.querySelectorAll('[data-view]'), function(btn){
+    btn.addEventListener('click', function(){
+      var on = btn.getAttribute('aria-pressed') !== 'true', c = btn.getAttribute('data-view');
+      btn.setAttribute('aria-pressed', on); box.classList.toggle(c, on);
+      requestAnimationFrame(function(){ requestAnimationFrame(redraw); });
+    });
+  });
+  addEventListener('resize', redraw);
+  if (document.fonts) document.fonts.ready.then(redraw);
+  /* 인쇄: 지금 고른 판형을 실제 크기 한 쪽으로(PDF로 저장하면 인쇄소에 넘길 시안) */
+  window.pgPage = function(w, h){
+    var st = document.getElementById('pg-page') || document.head.appendChild(Object.assign(document.createElement('style'), { id: 'pg-page' }));
+    st.textContent = '@media print{@page{size:' + w + 'mm ' + h + 'mm;margin:0}}';
+  };
+})();
+(function(){
+  var art = document.getElementById('ps132'), left = document.getElementById('left');
+  function count(){ var n = art.querySelectorAll('.ps132-tab:not(.torn)').length; left.textContent = '남은 쪽지 ' + n + ' / 8'; }
+  art.addEventListener('ps132-tear', count);
+  document.getElementById('reset').addEventListener('click', function(){
+    [].forEach.call(art.querySelectorAll('.ps132-tab'), function(t){ t.classList.remove('torn'); t.removeAttribute('aria-disabled'); }); count();
+  });
+  addEventListener('beforeprint', function(){ [].forEach.call(art.querySelectorAll('.ps132-tab.torn'), function(t){ t.classList.add('was'); t.classList.remove('torn'); }); });
+  addEventListener('afterprint', function(){ [].forEach.call(art.querySelectorAll('.ps132-tab.was'), function(t){ t.classList.remove('was'); t.classList.add('torn'); }); });
+  window.pgPage(210, 297);
+  var css = document.getElementById('ps132-css').textContent.replace(/^\n+|\s+$/g, '');
+  var js = document.getElementById('ps132-js').textContent.replace(/^\n+|\s+$/g, '');
+  var FONT = '<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">\n<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@900&family=Archivo:wght@800&display=swap">';
+  var c = art.cloneNode(true); c.className = 'ps132'; c.style.cssText = 'width:min(100%,600px)';
+  [].forEach.call(c.querySelectorAll('svg'), function(s){ s.innerHTML = ''; });
+  [].forEach.call(c.querySelectorAll('.torn'), function(s){ s.classList.remove('torn'); });
+  var code = '<meta charset="utf-8">\n' + FONT + '\n<style>\n' + css + '\n</style>\n\n' + c.outerHTML.replace(/ data-slot="[^"]*"/g, '') + '\n\n<script>\n' + js + '\n</scr' + 'ipt>\n';
+  var pre = document.getElementById('code'); pre.textContent = code;
+  var msg = document.getElementById('copy-msg');
+  function sel(){ var r = document.createRange(); r.selectNodeContents(pre); var s = getSelection(); s.removeAllRanges(); s.addRange(r); msg.textContent = '복사가 막혀 전체 선택했습니다. Ctrl+C로 복사하세요.'; }
+  document.getElementById('copy').addEventListener('click', function(){ try { navigator.clipboard.writeText(code).then(function(){ msg.textContent = '복사했습니다.'; }, sel); } catch(e){ sel(); } });
+})();
+</script>
+</body></html>

@@ -152,3 +152,33 @@
 - 글꼴: Nanum Pen Script(분필 글씨) + Gowun Batang(설명 · 자막) + EB Garamond Italic(영문 줄) / 표지의 ‘한’ ‘글’은 획 경로
 - 코드: https://szxv7704-dot.github.io/design-reference-gallery/light/122.html · 원본: https://szxv7704-dot.github.io/design-reference-gallery/refs/122.html
 
+### #131 날짜가 주인공
+- 쓰임: 인쇄·홍보물 · 인터랙션
+- 분위기: 정해지지 않음
+- 가져갈 장치: 보는 사람이 먼저 묻는 '언제'를 가장 크게 / 판형이 바뀌면 키우기 전에 뺄 것부터(현수막엔 QR 없음) / X배너 아래 1/5은 받침대에 가린다
+- 설명: 가장 큰 글자를 행사 이름이 아니라 날짜(05 · 17)로 둔 행사 안내 포스터. 같은 요소를 판형 단추로 X배너(아래 1/5 비움) · 현수막(QR · 문의 빼고 한 줄) · SNS 정사각(날짜와 이름만)으로 다시 놓는다. 흑백 복사 · 바꿔 끼울 자리(점선) · 붙인 모습(복도 벽) 보기와, 지금 판형을 실제 크기로 인쇄 · PDF 저장하는 인쇄 설정을 함께 넣었다.
+- 겉모습: 크림 바탕 + 남색 한 색, 주홍은 '월' 숫자에만, 하늘색 원 하나 + 굵은 영문 숫자(Archivo 900) 두 줄 쌓기 + 굵은 한글 제목 + 고정폭 꼬리표
+- 색: #16233F #EE5236 #A8CAE9 #F6F2EA
+- 글꼴: Archivo 900 · Pretendard 800 · 700 · 500 · IBM Plex Mono 500
+- 코드: https://szxv7704-dot.github.io/design-reference-gallery/light/131.html · 원본: https://szxv7704-dot.github.io/design-reference-gallery/refs/131.html
+
+### #132 떼어 가는 쪽지
+- 쓰임: 인쇄·홍보물 · 인터랙션
+- 분위기: 정해지지 않음
+- 가져갈 장치: 모집은 '공고'보다 '찾습니다'로 말을 건다 / 세 칸 = 보는 사람의 세 가지 질문 / 손에 남는 쪽지가 신청까지 데려간다 / 형광펜은 흑백 복사에서 사라지니 밑줄을 겹친다
+- 설명: '○○를 찾습니다' 두 줄 제목(찾는 대상 한 낱말에만 형광펜 + 파란 밑줄), 큰 파란 번호 세 칸(나도 되나 · 언제 · 어떻게), 혜택 한 줄, 그리고 아래 1/4에 QR · 마감 · 내선이 든 쪽지 8장. 쪽지를 누르면 한 장씩 떨어져 나가고 찢긴 자국이 남는다. 흑백 복사에서 노랑이 사라지는 것을 밑줄로 보완했다.
+- 겉모습: 흰 종이 + 먹 · 파랑 · 형광 노랑, 굵은 고딕 제목(Gothic A1 900) + 큰 영문 번호, 점선 자르는 선 아래 세로쓰기 쪽지
+- 색: #1B1D22 #2253D3 #FFE24A #F2F4F8
+- 글꼴: Gothic A1 900 · Pretendard 800 · 700 · 500 · Archivo 800
+- 코드: https://szxv7704-dot.github.io/design-reference-gallery/light/132.html · 원본: https://szxv7704-dot.github.io/design-reference-gallery/refs/132.html
+
+### #133 함께 지켜요 표지
+- 쓰임: 인쇄·홍보물 · 인터랙션
+- 분위기: 정해지지 않음
+- 가져갈 장치: '의식을 높이자'가 아니라 할 수 있는 동작 하나를 쓴다 / 실천은 세 가지까지, 이유 한 줄씩 / 격자는 하나로 두고 색만 바꿔 시리즈를 늘린다 / 흑백에서는 색 대신 번호가 구분한다
+- 설명: 위 색 띠(시리즈 이름 · 01/03) → 굵은 테두리 안 선 그림 하나 → 행동 한 문장 두 줄(핵심 낱말만 분야 색) → 번호 원 실천 세 가지. 석 장이 같은 격자를 쓰고 색 하나(--ps133-c)만 바꿔 분야를 나눈다. '셋 나란히'와 복도 벽 붙인 모습, 흑백 복사(색 대신 번호 · 분야 이름으로 구분) 보기를 함께 넣었고, 인쇄하면 A3 석 장이 나온다.
+- 겉모습: 흰 종이 + 분야 색 하나(주황 · 남색 · 초록), 굵은 테두리 둥근 표지 안 선 그림, 굵은 한글(Pretendard 800) + 좁은 숫자(Saira Condensed)
+- 색: #D9570F #23409A #17824F #14161A
+- 글꼴: Pretendard 800 · 700 · 500 · Saira Condensed 800
+- 코드: https://szxv7704-dot.github.io/design-reference-gallery/light/133.html · 원본: https://szxv7704-dot.github.io/design-reference-gallery/refs/133.html
+
