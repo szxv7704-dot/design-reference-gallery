@@ -20,6 +20,7 @@
 | `refs.html` · `deck.html` · `catalog/` · `light/` · `data/covers.json` | 참고 장표 모음(기존 장표 118개 · 아이콘) · 표지별 미리보기 · 참고 목록 · 가벼운 코드. `scripts/site.py` · `scripts/light.py`가 만든다. 참고 장표를 나누는 기준(분위기 전용 본문 · 공용 본문 · 덱 대표)은 `scripts/refsel.py` 하나에 두고 `site.py` · `gallery.py`(본문 지정하기)가 같이 쓴다 |
 | `refs/NN.html` · `thumbs/NN.jpg` · `data/rounds.json` | 참고 장표 원본 · 썸네일 · 목록 |
 | `src/linetype/{번호}.html` · `data/linetype.json` · `scripts/linetype.py` | **선과 글자 장표**(#123~#130): 그림 없이 선과 글자만으로 정돈한 표지 + 본문 한 쌍 = 한 회차, 단정한 분위기의 세부 분위기(정중한 · 신뢰감 · 약간 귀여운 · 재밌는) × 두 쌍. 장표 CSS · 표지 · 본문은 손으로 쓰고(`.@P` 접두어 · `24u` = 가상 1600 × 900 단위), 설명 · 색 · 글꼴은 json. `linetype.py`가 `src/{번호}/page.html`을 만든다. 본문만 보기는 `?v=body`, 본문 썸네일 `thumbs/{번호}-body.jpg`. 컨셉 정하기 · 본문 지정하기 · 참고 장표 모음에 따로 묶인다 |
+| `src/moodcover/{번호}.html` · `data/moodcover.json` · `scripts/moodcover.py` | **분위기 표지**(#134~#141): 주제가 아니라 분위기(공식적 · 세련된 · 다정한 · 힘찬 · 감동 · 기대감 · 참여형 · 체계적)로 고르는 발표 첫 장. 표지 한 장 = 한 회차(본문 짝 없음), 뒤 본문은 표지별 덱(`deck.html?cover=번호`)에서 공용 본문에 이 표지의 색 · 글꼴을 입힌다. 표지 CSS · section 은 손으로 쓰고(`.@P` 접두어 · `24u` 단위, 등장은 `class="a"` + `--an`), 설명 · 색 · 글꼴은 json. 컨셉 정하기 · 참고 장표 모음에 따로 묶인다 |
 | `docs/worklog.md` | 작업 기록: 스타일 현황 · 한 검증 · 다음 시작점 |
 
 다시 만드는 순서:
@@ -42,6 +43,12 @@ python3 scripts/build.py 번호 && python3 scripts/light.py 번호
 node scripts/thumb.js refs/번호.html thumbs/번호.jpg && node scripts/thumb.js "refs/번호.html?v=body" thumbs/번호-body.jpg
 python3 scripts/linetype.py --rounds && python3 scripts/triage.py && python3 scripts/site.py && python3 scripts/gallery.py
 node scripts/check.js refs 번호
+```
+
+분위기 표지(#134~#141)를 고쳤을 때(브라우저 · fontTools 가 있는 PC에서 한 번에):
+
+```
+python3 scripts/moodcover.py --all     # 원본 → refs · light · 썸네일 → rounds.json → triage · site · gallery → check
 ```
 
 ## 레퍼런스 장표의 옛 분류 (rounds.json 필드)

@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>레퍼런스 #138 영화 포스터</title>
+<style>
+/*@@FONTS@@*/
+/* 페이지 틀: 장표가 맨 위 주인공, 아래로 설명 칸이 차례로. 왼쪽 정렬 한 줄 기준 */
+:root{
+  --pg-bg:#EEF1F5; --pg-panel:#FFFFFF; --pg-ink:#17213A; --pg-sub:#596379; --pg-line:#D3D9E2;
+  --pg-accent:#2D4D85; --pg-code-bg:#141B2B; --pg-code-ink:#DCE3EF;
+  --pg-l1:#1B2E57; --pg-l2:#2D4D85; --pg-l3:#5474AB;
+  --pg-font:"IBM Plex Sans KR","Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --pg-head:"Gothic A1","Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --pg-mono:"IBM Plex Mono","SFMono-Regular",Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --pg-bg:#111827; --pg-panel:#1A2336; --pg-ink:#E6EBF3; --pg-sub:#A4AEC2; --pg-line:#2E3A52;
+  --pg-accent:#9DB6E6; --pg-code-bg:#0B111D; --pg-code-ink:#DCE3EF;
+  --pg-l1:#C9D6F0; --pg-l2:#9DB6E6; --pg-l3:#7C98CC; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --pg-bg:#111827; --pg-panel:#1A2336; --pg-ink:#E6EBF3; --pg-sub:#A4AEC2; --pg-line:#2E3A52;
+  --pg-accent:#9DB6E6; --pg-code-bg:#0B111D; --pg-code-ink:#DCE3EF;
+  --pg-l1:#C9D6F0; --pg-l2:#9DB6E6; --pg-l3:#7C98CC; color-scheme:dark}
+body{background:var(--pg-bg);color:var(--pg-ink);font-family:var(--pg-font);font-size:15px;line-height:1.65}
+.pg{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 64px;display:grid;gap:40px}
+.pg > *{min-width:0}
+.pg-top{display:grid;gap:6px}
+.pg-kicker{font-family:var(--pg-mono);font-size:12px;letter-spacing:.14em;color:var(--pg-sub)}
+.pg-top h1{font-family:var(--pg-head);font-weight:800;font-size:clamp(24px,3.4vw,34px);line-height:1.25;margin:0;text-wrap:balance}
+.pg-lead{margin:0;color:var(--pg-sub);max-width:68ch}
+.pg > section > h2{font-family:var(--pg-head);font-weight:800;font-size:20px;margin:0 0 14px;display:flex;gap:10px;align-items:baseline}
+.pg > section > h2 small{font-family:var(--pg-mono);font-size:12px;font-weight:500;color:var(--pg-sub);letter-spacing:.08em}
+.pg h3:not([data-slide] h3){font-size:15px;margin:18px 0 6px;font-weight:700}
+.pg p:not([data-slide] p){margin:0 0 10px;max-width:72ch}
+.pg a{color:var(--pg-accent)}
+.stage{display:grid;gap:12px}
+.stage-frame{border:1px solid var(--pg-line);background:var(--pg-panel);padding:10px;border-radius:6px;overflow-x:auto}
+.stage-hint{display:none;font-size:12px;color:var(--pg-sub);margin:0}
+.pick{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pick span{font-size:13px;color:var(--pg-sub);margin-right:4px}
+.btn{font:inherit;font-size:13px;padding:6px 12px;border:1px solid var(--pg-line);background:var(--pg-panel);color:var(--pg-ink);border-radius:4px;cursor:pointer}
+.btn[aria-pressed="true"]{border-color:var(--pg-accent);box-shadow:inset 0 0 0 1px var(--pg-accent);font-weight:700}
+.btn:focus-visible{outline:2px solid var(--pg-accent);outline-offset:2px}
+.pick .btn-replay{margin-left:auto}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.two > *{min-width:0}
+.panel{background:var(--pg-panel);border:1px solid var(--pg-line);border-radius:6px;padding:20px}
+.raw{font-size:15px;line-height:2.1}
+.raw mark{background:none;color:inherit;padding-bottom:1px}
+.raw mark::after{content:attr(data-n);font-family:var(--pg-mono);font-size:11px;font-weight:600;vertical-align:super;margin-left:2px}
+.raw .o{border-bottom:2px dotted var(--pg-l3)}.raw .o::after{color:var(--pg-l3)}
+.raw .g{border-bottom:2px solid var(--pg-l3)}.raw .g::after{color:var(--pg-l3)}
+.raw .f{border-bottom:2px dashed var(--pg-l2)}.raw .f::after{color:var(--pg-l2)}
+.raw .k{border-bottom:4px double var(--pg-l1)}.raw .k::after{color:var(--pg-l1)}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--pg-sub);margin:10px 0 0}
+.key i{font-style:normal;display:inline-block;width:26px;height:9px;vertical-align:1px;margin-right:6px}
+.key .ko{border-bottom:2px dotted var(--pg-l3)}.key .kg{border-bottom:2px solid var(--pg-l3)}.key .kf{border-bottom:2px dashed var(--pg-l2)}.key .kk{border-bottom:4px double var(--pg-l1)}
+.grp{display:grid;gap:12px;margin:0;padding:0;list-style:none}
+.grp li{display:grid;grid-template-columns:62px 1fr;gap:10px;align-items:start}
+.grp .n{font-family:var(--pg-mono);font-weight:600;font-size:12px;height:26px;padding:0 4px;display:grid;place-items:center;border-radius:4px;border:1.5px solid var(--pg-l3);color:var(--pg-l2)}
+.grp .n1{background:var(--pg-l1);border-color:var(--pg-l1);color:var(--pg-panel)}
+.grp .n2{border-color:var(--pg-l2);border-width:2px}
+.grp b{display:block}
+.grp em{font-style:normal;color:var(--pg-sub);font-size:14px}
+.grp-h{font-family:var(--pg-mono);font-size:12px;letter-spacing:.1em;color:var(--pg-sub);margin:0 0 8px}
+.rels{margin:16px 0 0;padding:14px 0 0;border-top:1px solid var(--pg-line);display:grid;gap:6px;font-size:14px}
+.rels div{display:grid;grid-template-columns:120px 1fr;gap:10px}
+.rels .k{font-family:var(--pg-mono);font-size:12px;color:var(--pg-sub);padding-top:2px}
+.code{background:var(--pg-code-bg);color:var(--pg-code-ink);font-family:var(--pg-mono);font-size:12.5px;line-height:1.55;max-height:520px;overflow:auto;padding:18px;border-radius:6px;margin:0;white-space:pre}
+.code-bar{display:flex;gap:10px;align-items:center;margin-bottom:8px}
+.code-bar .msg{font-size:13px;color:var(--pg-sub)}
+.pg code{font-family:var(--pg-mono);font-size:.9em}
+ol.steps,ul.plain{margin:0;padding-left:20px;display:grid;gap:4px;max-width:78ch}
+.tbl-wrap{overflow-x:auto}
+table.spec{border-collapse:collapse;width:100%;font-size:13px;min-width:640px}
+.spec th,.spec td{border-bottom:1px solid var(--pg-line);padding:7px 8px;text-align:left;vertical-align:middle}
+.spec th{font-weight:700;color:var(--pg-sub);font-size:12px}
+.spec td code{font-family:var(--pg-mono);font-size:12px}
+.sw{display:inline-block;width:12px;height:12px;border-radius:2px;border:1px solid var(--pg-line);vertical-align:-1px;margin-right:6px}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:16px}
+.meta div{border-top:1px solid var(--pg-line);padding-top:8px;font-size:14px}
+.meta b{display:block;font-size:12px;color:var(--pg-sub);font-weight:600}
+@media (max-width:760px){
+  .two{grid-template-columns:1fr}.pick .btn-replay{margin-left:0}.rels div{grid-template-columns:1fr;gap:0}
+  .stage-frame [data-slide]{min-width:880px}.stage-hint{display:block}
+}
+
+.cover-note{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.cover-note > div{background:var(--pg-panel);border:1px solid var(--pg-line);border-radius:6px;padding:16px 18px}
+.cover-note b{display:block;font-family:var(--pg-head);font-size:15px;margin-bottom:6px}
+.cover-note p{margin:0;font-size:14px;color:var(--pg-sub)}
+.dl{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.dl a{font-size:13px;padding:7px 12px;border:1px solid var(--pg-line);border-radius:4px;text-decoration:none;background:var(--pg-panel)}
+table.slog{border-collapse:collapse;width:100%;font-size:14px;margin-top:6px}
+.slog th,.slog td{border-bottom:1px solid var(--pg-line);padding:8px;text-align:left;vertical-align:top}
+.slog th{font-size:12px;color:var(--pg-sub);font-weight:600}
+@media (max-width:760px){.cover-note{grid-template-columns:1fr}.stage-frame [data-slide]{min-width:880px}}
+.mc-tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 10px;border-radius:999px;border:1px solid var(--pg-line);margin-right:6px;background:var(--pg-panel)}
+.stage-frame [data-slide]{display:block}
+</style>
+<style id="mc138-css">
+.mc138{position:relative;width:100%;max-width:100%;aspect-ratio:16/9;container-type:inline-size;overflow:hidden;word-break:keep-all;line-height:1.35;-webkit-font-smoothing:antialiased;cursor:pointer}
+.mc138 *{box-sizing:border-box}
+.mc138-s{position:absolute;inset:0;--u:calc(100cqw / 1600)}
+.mc138-s *{position:absolute;margin:0}
+.mc138-s br,.mc138-s b,.mc138-s em,.mc138-s span.in{position:static}
+.mc138-s i,.mc138-s em{font-style:normal}
+.mc138-s.run .a{animation:var(--an) var(--du,.7s) var(--ez,cubic-bezier(.2,.7,.2,1)) var(--d,0s) both}
+@keyframes mc138-fade{from{opacity:0}}
+/* 움직임 줄이기: 등장 없이 끝 화면 */
+@media (prefers-reduced-motion:reduce){.mc138-s *{animation:none!important}}
+
+.mc138{background:linear-gradient(180deg,#0A1418 0%,#12313A 42%,#7A5A45 66%,#D9894A 76%,#EDBE76 80%,#EDBE76 80.5%);color:#F5EFE6;font-family:"Gowun Batang",serif}
+.mc138 svg{left:0;top:0;width:calc(var(--u)*1600);height:calc(var(--u)*900)}
+.mc138 .lb1,.mc138 .lb2{left:0;right:0;height:calc(var(--u)*84);background:#000}
+.mc138 .lb1{top:0}.mc138 .lb2{bottom:0}
+.mc138 .tag{left:0;right:0;top:calc(var(--u)*140);text-align:center;font:700 calc(var(--u)*30) "Gowun Batang";opacity:.85}
+.mc138 .t{left:0;right:0;top:calc(var(--u)*220);text-align:center;font:800 calc(var(--u)*150)/1.1 "Nanum Myeongjo",serif;letter-spacing:.1em;text-shadow:0 0 calc(var(--u)*40) rgba(237,190,118,.35);--an:mc138-track;--du:2.2s;--d:.6s;--ez:cubic-bezier(.2,.6,.2,1)}
+@keyframes mc138-track{from{opacity:0;letter-spacing:.5em;filter:blur(calc(var(--u)*6))}}
+.mc138 .sub{left:0;right:0;top:calc(var(--u)*420);text-align:center;font:700 calc(var(--u)*34) "Gowun Batang";color:#EDBE76}
+.mc138 .bill{left:calc(var(--u)*220);right:calc(var(--u)*220);bottom:calc(var(--u)*100);text-align:center;font:400 calc(var(--u)*20)/1.6 "Noto Sans KR",sans-serif;color:#B9B2A6;letter-spacing:.02em}
+.mc138 .bill b{color:#F5EFE6;font-weight:700}
+.mc138 .rel{right:calc(var(--u)*120);bottom:calc(var(--u)*180);font:700 calc(var(--u)*30) "Gowun Batang";color:#EDBE76}
+.mc138 .dark{inset:0;background:#000;--an:mc138-open;--du:2.4s}
+@keyframes mc138-open{from{opacity:1}to{opacity:0}}
+.mc138 .dark{opacity:0}
+</style>
+</head>
+<body>
+<main class="pg">
+  <header class="pg-top">
+    <div class="pg-kicker">REFERENCE 138 · 표지 · 분위기 표지 · 감성적인 › 감동 · 등장 1회 · 가상 예시</div>
+    <h1>영화 포스터</h1>
+    <p class="pg-lead">위아래 검은 띠, 해 질 녘 지평선 위의 두 사람, 아래 크레디트. 성과를 &#x27;한 편의 이야기&#x27;로 여는 표지. 여러 해 성과 보고 · 사업 홍보 · 기념 발표에.</p>
+    <p><span class="mc-tag">감성적인 › 감동</span><span class="mc-tag">바탕 + 글자색 + 포인트 1색</span><span class="mc-tag">어떤 주제에도</span></p>
+  </header>
+  <section class="stage" aria-label="표지">
+    <p class="stage-hint">좁은 화면에서는 장표를 옆으로 밀어 보세요.</p>
+    <div class="stage-frame"><div class="mc138" id="mc138" data-slide>
+<div class="mc138-s" data-v="cover" aria-label="표지: 함께, 자라다 — 2027 유보통합 성과 보고회">    <svg viewBox="0 0 1600 900" aria-hidden="true">
+      <path d="M0 760 C 260 690 480 700 700 730 S 1180 690 1600 720 L1600 900 L0 900Z" fill="#0C0B0A"/>
+      <g fill="#0C0B0A">
+        <circle cx="1046" cy="604" r="17"/><rect x="1030" y="622" width="34" height="86" rx="14"/><rect x="1032" y="690" width="12" height="44" rx="5"/><rect x="1050" y="690" width="12" height="44" rx="5"/>
+        <circle cx="1100" cy="644" r="12"/><rect x="1088" y="657" width="25" height="56" rx="10"/><rect x="1090" y="700" width="9" height="32" rx="4"/><rect x="1102" y="700" width="9" height="32" rx="4"/>
+        <path d="M1062 650 L1090 668" stroke="#0C0B0A" stroke-width="7" stroke-linecap="round"/>
+      </g>
+    </svg>
+    <i class="lb1"></i><i class="lb2"></i>
+    <p class="tag">지난 4년, 아이들 곁을 지킨 사람들의 이야기</p>
+    <h3 class="t a">함께, 자라다</h3>
+    <p class="sub">2027 유보통합 성과 보고회</p>
+    <p class="rel">3월 4일 대개봉</p>
+    <p class="bill"><b>기획</b> ○○교육청 유아교육과 &nbsp; <b>함께한 곳</b> 유치원 · 어린이집 · 시군청 · 학부모회<br><b>촬영지</b> 도내 14개 시군 &nbsp; <b>상영 시간</b> 20분 &nbsp; <b>관람 등급</b> 전체 관람가</p>
+    <i class="dark a"></i></div>
+</div></div>
+    <div class="pick" role="group" aria-label="보기"><span>등장: 암전이 걷히고 제목 자간이 좁혀지며 모임(약 2.8초)</span><button class="btn btn-replay" type="button" id="replay">다시 보기</button></div>
+  </section>
+
+  <section>
+    <h2>설계 메모 <small>NOTES</small></h2>
+    <div class="cover-note"><div><b>크레디트가 장르를 만든다</b><p>작은 글씨 크레디트 블록과 &#x27;대개봉&#x27; 한 줄이 있어야 영화 포스터로 읽힌다. 크레디트에는 실제 협력 기관을 넣는다.</p></div><div><b>실루엣은 둘</b><p>어른과 아이 둘이면 &#x27;함께&#x27;가 읽힌다. 사람 수를 늘리면 군중이 되어 이야기가 흐려진다.</p></div><div><b>제목은 짧게</b><p>자간을 넓게 벌리므로 여섯 자 안팎. 긴 사업명은 아래 금빛 줄로.</p></div></div>
+  </section>
+
+  <section class="panel">
+    <h2>다른 내용에 쓰기 <small>COPY VARIANTS</small></h2>
+    <p>제목 · 위 문구 · 크레디트만 바꿉니다.</p>
+    <table class="slog"><thead><tr><th>쓰는 자리</th><th>제목</th><th>작은 줄</th></tr></thead><tbody><tr><td>사업 홍보</td><td>늦은 오후의 약속</td><td>거점형 돌봄 3년의 기록</td></tr><tr><td>퇴임 · 기념</td><td>서른 해의 교실</td><td>○○○ 선생님 정년 기념</td></tr><tr><td>우수 사례</td><td>작은 학교의 봄</td><td>2026 우수 사례 발표</td></tr></tbody></table>
+  </section>
+
+  <section class="panel">
+    <h2>HTML로 가져다 쓰기 <small>COPY</small></h2>
+    <ol class="steps">
+      <li>아래 코드는 표지 한 장을 떼어 낸 완결 코드입니다. 빈 HTML 파일에 붙여 넣으면 같은 표지가 그려지고, 표지를 누르면 등장이 다시 재생됩니다(글꼴은 구글 폰트에서 불러옵니다).</li>
+      <li>문구는 <code>&lt;div class="mc138-s" …&gt;</code> 안의 글자만 바꾸면 됩니다. 크기 · 위치는 CSS의 <code>calc(var(--u)*숫자)</code> — 가상 화면 1600 × 900 기준 숫자입니다.</li>
+      <li>이 표지 뒤 본문은 <a href="../deck.html?cover=138">표지별 덱</a>처럼 공용 본문에 이 표지의 색 · 글꼴을 입혀 이어 갑니다.</li>
+      <li>등장은 장이 열릴 때 한 번. 움직임 줄이기 설정이면 바로 끝 화면입니다. AI 채팅에는 링크 대신 이 코드를 붙여 넣고 "이 표지처럼"이라고 요청하세요.</li>
+    </ol>
+    <div class="code-bar" style="margin-top:14px"><button class="btn" type="button" id="copy">코드 복사</button><span class="msg" id="copy-msg" aria-live="polite"></span></div>
+    <pre class="code" id="code" tabindex="0"></pre>
+  </section>
+
+  <section class="panel">
+    <h2>PPT로 옮기기 <small>POWERPOINT</small></h2>
+    <ol class="steps"><li><b>바탕</b>: 그라데이션 채우기(위 짙은 청록 → 아래 노을), 위아래 검은 사각형 띠</li><li><b>등장</b>: 검은 사각형 [밝기 변화 → 사라지기] 2초, 제목 [나타내기 → 확대/축소] 2초</li></ol>
+  </section>
+
+  <section class="panel">
+    <h2>스펙 <small>SPEC</small></h2>
+    <div class="meta">
+      <div><b>색</b><span class="sw" style="background:#12313A"></span>#12313A 바탕(저녁 하늘) · <span class="sw" style="background:#F5EFE6"></span>#F5EFE6 글자 · <span class="sw" style="background:#EDBE76"></span>#EDBE76 노을(포인트)</div>
+      <div><b>글꼴</b>Nanum Myeongjo 800(제목) + Gowun Batang 700 + Noto Sans KR 400 · 700(크레디트). 이 페이지는 쓰인 글자만 내장</div>
+      <div><b>분위기</b>감성적인 › 감동 — 설명회 · 성과 이야기처럼 마음을 움직여야 하는 자리</div>
+      <div><b>난이도</b>중</div>
+      <div><b>같은 분위기</b><a href="136.html">#136 수채 번짐</a> · 묶음 전체는 컨셉 정하기의 '분위기 표지'</div>
+    </div>
+  </section>
+</main>
+<script id="mc138-js">
+(function(){
+  // 표지 한 장: 글꼴이 다 온 뒤 한 번 등장, 누르면 다시 등장(mc138Play())
+  var R = document.getElementById('mc138'), S = R.querySelector('.mc138-s');
+  function play(){ S.classList.remove('run'); void S.offsetWidth; S.classList.add('run'); }
+  window.mc138Play = play;
+  R.addEventListener('click', play);
+  (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(play);
+})();
+</script>
+<script>
+(function(){
+  var css = document.getElementById('mc138-css').textContent.replace(/^\n+|\s+$/g, '');
+  var js = document.getElementById('mc138-js').textContent.replace(/^\n+|\s+$/g, '');
+  var R = document.getElementById('mc138'), html = R.outerHTML.replace(/ class="mc138-s run"/g, ' class="mc138-s"');
+  var code = '<!-- 레퍼런스 #138 영화 포스터 — 표지(누르면 다시 등장) -->\n<meta charset="utf-8">\n' + "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@800&family=Gowun+Batang:wght@700&family=Noto+Sans+KR:wght@400;700&display=swap\">" + '\n<style>\n' + css + '\n</style>\n\n' + html + '\n\n<script>\n' + js + '\n</scr' + 'ipt>\n';
+  var pre = document.getElementById('code'); pre.textContent = code;
+  var msg = document.getElementById('copy-msg');
+  function sel(){ var r = document.createRange(); r.selectNodeContents(pre); var s = getSelection(); s.removeAllRanges(); s.addRange(r); msg.textContent = '복사가 막혀 전체 선택했습니다. Ctrl+C로 복사하세요.'; }
+  document.getElementById('copy').addEventListener('click', function(){ try { navigator.clipboard.writeText(code).then(function(){ msg.textContent = '복사했습니다.'; }, sel); } catch(e){ sel(); } });
+  document.getElementById('replay').addEventListener('click', function(){ window.mc138Play(); });
+  window.mc138Code = code;
+})();
+</script>
+</body></html>

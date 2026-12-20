@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>레퍼런스 #137 스티커 브루탈</title>
+<style>
+/*@@FONTS@@*/
+/* 페이지 틀: 장표가 맨 위 주인공, 아래로 설명 칸이 차례로. 왼쪽 정렬 한 줄 기준 */
+:root{
+  --pg-bg:#EEF1F5; --pg-panel:#FFFFFF; --pg-ink:#17213A; --pg-sub:#596379; --pg-line:#D3D9E2;
+  --pg-accent:#2D4D85; --pg-code-bg:#141B2B; --pg-code-ink:#DCE3EF;
+  --pg-l1:#1B2E57; --pg-l2:#2D4D85; --pg-l3:#5474AB;
+  --pg-font:"IBM Plex Sans KR","Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --pg-head:"Gothic A1","Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --pg-mono:"IBM Plex Mono","SFMono-Regular",Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --pg-bg:#111827; --pg-panel:#1A2336; --pg-ink:#E6EBF3; --pg-sub:#A4AEC2; --pg-line:#2E3A52;
+  --pg-accent:#9DB6E6; --pg-code-bg:#0B111D; --pg-code-ink:#DCE3EF;
+  --pg-l1:#C9D6F0; --pg-l2:#9DB6E6; --pg-l3:#7C98CC; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --pg-bg:#111827; --pg-panel:#1A2336; --pg-ink:#E6EBF3; --pg-sub:#A4AEC2; --pg-line:#2E3A52;
+  --pg-accent:#9DB6E6; --pg-code-bg:#0B111D; --pg-code-ink:#DCE3EF;
+  --pg-l1:#C9D6F0; --pg-l2:#9DB6E6; --pg-l3:#7C98CC; color-scheme:dark}
+body{background:var(--pg-bg);color:var(--pg-ink);font-family:var(--pg-font);font-size:15px;line-height:1.65}
+.pg{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 64px;display:grid;gap:40px}
+.pg > *{min-width:0}
+.pg-top{display:grid;gap:6px}
+.pg-kicker{font-family:var(--pg-mono);font-size:12px;letter-spacing:.14em;color:var(--pg-sub)}
+.pg-top h1{font-family:var(--pg-head);font-weight:800;font-size:clamp(24px,3.4vw,34px);line-height:1.25;margin:0;text-wrap:balance}
+.pg-lead{margin:0;color:var(--pg-sub);max-width:68ch}
+.pg > section > h2{font-family:var(--pg-head);font-weight:800;font-size:20px;margin:0 0 14px;display:flex;gap:10px;align-items:baseline}
+.pg > section > h2 small{font-family:var(--pg-mono);font-size:12px;font-weight:500;color:var(--pg-sub);letter-spacing:.08em}
+.pg h3:not([data-slide] h3){font-size:15px;margin:18px 0 6px;font-weight:700}
+.pg p:not([data-slide] p){margin:0 0 10px;max-width:72ch}
+.pg a{color:var(--pg-accent)}
+.stage{display:grid;gap:12px}
+.stage-frame{border:1px solid var(--pg-line);background:var(--pg-panel);padding:10px;border-radius:6px;overflow-x:auto}
+.stage-hint{display:none;font-size:12px;color:var(--pg-sub);margin:0}
+.pick{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pick span{font-size:13px;color:var(--pg-sub);margin-right:4px}
+.btn{font:inherit;font-size:13px;padding:6px 12px;border:1px solid var(--pg-line);background:var(--pg-panel);color:var(--pg-ink);border-radius:4px;cursor:pointer}
+.btn[aria-pressed="true"]{border-color:var(--pg-accent);box-shadow:inset 0 0 0 1px var(--pg-accent);font-weight:700}
+.btn:focus-visible{outline:2px solid var(--pg-accent);outline-offset:2px}
+.pick .btn-replay{margin-left:auto}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.two > *{min-width:0}
+.panel{background:var(--pg-panel);border:1px solid var(--pg-line);border-radius:6px;padding:20px}
+.raw{font-size:15px;line-height:2.1}
+.raw mark{background:none;color:inherit;padding-bottom:1px}
+.raw mark::after{content:attr(data-n);font-family:var(--pg-mono);font-size:11px;font-weight:600;vertical-align:super;margin-left:2px}
+.raw .o{border-bottom:2px dotted var(--pg-l3)}.raw .o::after{color:var(--pg-l3)}
+.raw .g{border-bottom:2px solid var(--pg-l3)}.raw .g::after{color:var(--pg-l3)}
+.raw .f{border-bottom:2px dashed var(--pg-l2)}.raw .f::after{color:var(--pg-l2)}
+.raw .k{border-bottom:4px double var(--pg-l1)}.raw .k::after{color:var(--pg-l1)}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--pg-sub);margin:10px 0 0}
+.key i{font-style:normal;display:inline-block;width:26px;height:9px;vertical-align:1px;margin-right:6px}
+.key .ko{border-bottom:2px dotted var(--pg-l3)}.key .kg{border-bottom:2px solid var(--pg-l3)}.key .kf{border-bottom:2px dashed var(--pg-l2)}.key .kk{border-bottom:4px double var(--pg-l1)}
+.grp{display:grid;gap:12px;margin:0;padding:0;list-style:none}
+.grp li{display:grid;grid-template-columns:62px 1fr;gap:10px;align-items:start}
+.grp .n{font-family:var(--pg-mono);font-weight:600;font-size:12px;height:26px;padding:0 4px;display:grid;place-items:center;border-radius:4px;border:1.5px solid var(--pg-l3);color:var(--pg-l2)}
+.grp .n1{background:var(--pg-l1);border-color:var(--pg-l1);color:var(--pg-panel)}
+.grp .n2{border-color:var(--pg-l2);border-width:2px}
+.grp b{display:block}
+.grp em{font-style:normal;color:var(--pg-sub);font-size:14px}
+.grp-h{font-family:var(--pg-mono);font-size:12px;letter-spacing:.1em;color:var(--pg-sub);margin:0 0 8px}
+.rels{margin:16px 0 0;padding:14px 0 0;border-top:1px solid var(--pg-line);display:grid;gap:6px;font-size:14px}
+.rels div{display:grid;grid-template-columns:120px 1fr;gap:10px}
+.rels .k{font-family:var(--pg-mono);font-size:12px;color:var(--pg-sub);padding-top:2px}
+.code{background:var(--pg-code-bg);color:var(--pg-code-ink);font-family:var(--pg-mono);font-size:12.5px;line-height:1.55;max-height:520px;overflow:auto;padding:18px;border-radius:6px;margin:0;white-space:pre}
+.code-bar{display:flex;gap:10px;align-items:center;margin-bottom:8px}
+.code-bar .msg{font-size:13px;color:var(--pg-sub)}
+.pg code{font-family:var(--pg-mono);font-size:.9em}
+ol.steps,ul.plain{margin:0;padding-left:20px;display:grid;gap:4px;max-width:78ch}
+.tbl-wrap{overflow-x:auto}
+table.spec{border-collapse:collapse;width:100%;font-size:13px;min-width:640px}
+.spec th,.spec td{border-bottom:1px solid var(--pg-line);padding:7px 8px;text-align:left;vertical-align:middle}
+.spec th{font-weight:700;color:var(--pg-sub);font-size:12px}
+.spec td code{font-family:var(--pg-mono);font-size:12px}
+.sw{display:inline-block;width:12px;height:12px;border-radius:2px;border:1px solid var(--pg-line);vertical-align:-1px;margin-right:6px}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:16px}
+.meta div{border-top:1px solid var(--pg-line);padding-top:8px;font-size:14px}
+.meta b{display:block;font-size:12px;color:var(--pg-sub);font-weight:600}
+@media (max-width:760px){
+  .two{grid-template-columns:1fr}.pick .btn-replay{margin-left:0}.rels div{grid-template-columns:1fr;gap:0}
+  .stage-frame [data-slide]{min-width:880px}.stage-hint{display:block}
+}
+
+.cover-note{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.cover-note > div{background:var(--pg-panel);border:1px solid var(--pg-line);border-radius:6px;padding:16px 18px}
+.cover-note b{display:block;font-family:var(--pg-head);font-size:15px;margin-bottom:6px}
+.cover-note p{margin:0;font-size:14px;color:var(--pg-sub)}
+.dl{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.dl a{font-size:13px;padding:7px 12px;border:1px solid var(--pg-line);border-radius:4px;text-decoration:none;background:var(--pg-panel)}
+table.slog{border-collapse:collapse;width:100%;font-size:14px;margin-top:6px}
+.slog th,.slog td{border-bottom:1px solid var(--pg-line);padding:8px;text-align:left;vertical-align:top}
+.slog th{font-size:12px;color:var(--pg-sub);font-weight:600}
+@media (max-width:760px){.cover-note{grid-template-columns:1fr}.stage-frame [data-slide]{min-width:880px}}
+.mc-tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 10px;border-radius:999px;border:1px solid var(--pg-line);margin-right:6px;background:var(--pg-panel)}
+.stage-frame [data-slide]{display:block}
+</style>
+<style id="mc137-css">
+.mc137{position:relative;width:100%;max-width:100%;aspect-ratio:16/9;container-type:inline-size;overflow:hidden;word-break:keep-all;line-height:1.35;-webkit-font-smoothing:antialiased;cursor:pointer}
+.mc137 *{box-sizing:border-box}
+.mc137-s{position:absolute;inset:0;--u:calc(100cqw / 1600)}
+.mc137-s *{position:absolute;margin:0}
+.mc137-s br,.mc137-s b,.mc137-s em,.mc137-s span.in{position:static}
+.mc137-s i,.mc137-s em{font-style:normal}
+.mc137-s.run .a{animation:var(--an) var(--du,.7s) var(--ez,cubic-bezier(.2,.7,.2,1)) var(--d,0s) both}
+@keyframes mc137-fade{from{opacity:0}}
+/* 움직임 줄이기: 등장 없이 끝 화면 */
+@media (prefers-reduced-motion:reduce){.mc137-s *{animation:none!important}}
+
+.mc137{background:#FFE14D;color:#111;font-family:"Gothic A1",sans-serif}
+.mc137 .k{left:calc(var(--u)*120);top:calc(var(--u)*96);background:#fff;border:calc(var(--u)*5) solid #111;box-shadow:calc(var(--u)*8) calc(var(--u)*8) 0 #111;border-radius:calc(var(--u)*999);padding:calc(var(--u)*10) calc(var(--u)*30);font:800 calc(var(--u)*30) "Gothic A1"}
+.mc137 .box{left:calc(var(--u)*120);top:calc(var(--u)*226);width:calc(var(--u)*1010);background:#fff;border:calc(var(--u)*7) solid #111;box-shadow:calc(var(--u)*18) calc(var(--u)*18) 0 #111;padding:calc(var(--u)*40) calc(var(--u)*54) calc(var(--u)*50);transform:rotate(-2deg)}
+.mc137 .t{position:static;font:400 calc(var(--u)*132)/1.08 "Black Han Sans",sans-serif;letter-spacing:-.01em}
+.mc137 .d{left:calc(var(--u)*1200);top:calc(var(--u)*110);width:calc(var(--u)*270);height:calc(var(--u)*270);border-radius:50%;background:#FF4D8D;border:calc(var(--u)*7) solid #111;box-shadow:calc(var(--u)*12) calc(var(--u)*12) 0 #111;text-align:center;font:400 calc(var(--u)*96)/calc(var(--u)*256) "Black Han Sans";transform:rotate(12deg)}
+.mc137 .s2{left:calc(var(--u)*1050);top:calc(var(--u)*620);background:#fff;border:calc(var(--u)*6) solid #111;box-shadow:calc(var(--u)*12) calc(var(--u)*12) 0 #111;padding:calc(var(--u)*20) calc(var(--u)*36);font:800 calc(var(--u)*44) "Gothic A1";transform:rotate(6deg)}
+.mc137 .f{left:calc(var(--u)*126);bottom:calc(var(--u)*84);font:800 calc(var(--u)*32) "Gothic A1"}
+.mc137 .slap{--an:mc137-slap;--du:.45s;--ez:cubic-bezier(.3,1.5,.5,1)}
+@keyframes mc137-slap{from{opacity:0;transform:scale(1.5) rotate(var(--r,0deg));box-shadow:0 0 0 #111}}
+</style>
+</head>
+<body>
+<main class="pg">
+  <header class="pg-top">
+    <div class="pg-kicker">REFERENCE 137 · 표지 · 분위기 표지 · 경쾌한 › 힘찬 · 등장 1회 · 가상 예시</div>
+    <h1>스티커 브루탈</h1>
+    <p class="pg-lead">굵은 검정 테두리, 그대로 찍힌 그림자, 비스듬히 붙은 스티커. 한마디를 세게 던지는 표지. 캠페인 선포 · 업무 혁신 과제 · 문제 제기 · 연수 오프닝에.</p>
+    <p><span class="mc-tag">경쾌한 › 힘찬</span><span class="mc-tag">바탕 + 글자색 + 포인트 1색</span><span class="mc-tag">어떤 주제에도</span></p>
+  </header>
+  <section class="stage" aria-label="표지">
+    <p class="stage-hint">좁은 화면에서는 장표를 옆으로 밀어 보세요.</p>
+    <div class="stage-frame"><div class="mc137" id="mc137" data-slide>
+<div class="mc137-s" data-v="cover" aria-label="표지: 불필요한 업무, 이제 그만! — 30일 줄이기 챌린지">    <p class="k slap a" style="--d:.05s">○○교육청 업무 혁신</p>
+    <div class="box slap a" style="--d:.25s;--r:-8deg"><h3 class="t">불필요한 업무,<br>이제 그만!</h3></div>
+    <p class="d slap a" style="--d:.6s;--r:30deg">D-30</p>
+    <p class="s2 slap a" style="--d:.85s;--r:-10deg">30일 줄이기 챌린지</p>
+    <p class="f">2027. 3. 4. 시작 · 전 직원 함께</p></div>
+</div></div>
+    <div class="pick" role="group" aria-label="보기"><span>등장: 스티커 넷이 크게 날아와 차례로 붙음(약 1.3초)</span><button class="btn btn-replay" type="button" id="replay">다시 보기</button></div>
+  </section>
+
+  <section>
+    <h2>설계 메모 <small>NOTES</small></h2>
+    <div class="cover-note"><div><b>그림자는 흐리지 않는다</b><p>그림자를 흐리게 하면 평범한 카드가 된다. 검정 그대로, 오른쪽 아래로 어긋나게.</p></div><div><b>기울기는 저마다 다르게</b><p>제목 -2°, 원 12°, 띠 6°. 같은 각도면 정돈돼 보여 힘이 빠진다.</p></div><div><b>외치는 말은 한 줄</b><p>제목은 느낌표로 끝나는 짧은 두 줄. 설명은 스티커와 아래 한 줄로.</p></div></div>
+  </section>
+
+  <section class="panel">
+    <h2>다른 내용에 쓰기 <small>COPY VARIANTS</small></h2>
+    <p>제목 상자 · 원 스티커 · 띠 스티커 문구를 바꿉니다.</p>
+    <table class="slog"><thead><tr><th>쓰는 자리</th><th>제목</th><th>작은 줄</th></tr></thead><tbody><tr><td>안전 캠페인</td><td>뛰지 말고, 걸어요!</td><td>D-7 · 안전 주간</td></tr><tr><td>문제 제기</td><td>이 서식, 꼭 필요할까?</td><td>서식 줄이기 제안</td></tr><tr><td>연수 오프닝</td><td>오늘은 직접 만들어 봅니다</td><td>90분 · 실습 연수</td></tr></tbody></table>
+  </section>
+
+  <section class="panel">
+    <h2>HTML로 가져다 쓰기 <small>COPY</small></h2>
+    <ol class="steps">
+      <li>아래 코드는 표지 한 장을 떼어 낸 완결 코드입니다. 빈 HTML 파일에 붙여 넣으면 같은 표지가 그려지고, 표지를 누르면 등장이 다시 재생됩니다(글꼴은 구글 폰트에서 불러옵니다).</li>
+      <li>문구는 <code>&lt;div class="mc137-s" …&gt;</code> 안의 글자만 바꾸면 됩니다. 크기 · 위치는 CSS의 <code>calc(var(--u)*숫자)</code> — 가상 화면 1600 × 900 기준 숫자입니다.</li>
+      <li>이 표지 뒤 본문은 <a href="../deck.html?cover=137">표지별 덱</a>처럼 공용 본문에 이 표지의 색 · 글꼴을 입혀 이어 갑니다.</li>
+      <li>등장은 장이 열릴 때 한 번. 움직임 줄이기 설정이면 바로 끝 화면입니다. AI 채팅에는 링크 대신 이 코드를 붙여 넣고 "이 표지처럼"이라고 요청하세요.</li>
+    </ol>
+    <div class="code-bar" style="margin-top:14px"><button class="btn" type="button" id="copy">코드 복사</button><span class="msg" id="copy-msg" aria-live="polite"></span></div>
+    <pre class="code" id="code" tabindex="0"></pre>
+  </section>
+
+  <section class="panel">
+    <h2>PPT로 옮기기 <small>POWERPOINT</small></h2>
+    <ol class="steps"><li><b>상자</b>: 흰 사각형 + 테두리 6pt 검정 + 그림자(바깥쪽, 흐리게 0, 간격 14pt, 검정 100%)</li><li><b>등장</b>: 스티커마다 [확대/축소] + [회전] 0.45초, 바운드 끝</li></ol>
+  </section>
+
+  <section class="panel">
+    <h2>스펙 <small>SPEC</small></h2>
+    <div class="meta">
+      <div><b>색</b><span class="sw" style="background:#FFE14D"></span>#FFE14D 바탕 · <span class="sw" style="background:#111111"></span>#111111 글자 · <span class="sw" style="background:#FF4D8D"></span>#FF4D8D 분홍(포인트)</div>
+      <div><b>글꼴</b>Black Han Sans(제목 · 스티커) + Gothic A1 800. 이 페이지는 쓰인 글자만 내장</div>
+      <div><b>분위기</b>경쾌한 › 힘찬 — 캠페인 · 연수 · 협의회처럼 분위기를 띄우고 참여를 끌어내는 자리</div>
+      <div><b>난이도</b>하</div>
+      <div><b>같은 분위기</b><a href="135.html">#135 잡지 표지</a> · <a href="140.html">#140 포스트잇 벽</a> · 묶음 전체는 컨셉 정하기의 '분위기 표지'</div>
+    </div>
+  </section>
+</main>
+<script id="mc137-js">
+(function(){
+  // 표지 한 장: 글꼴이 다 온 뒤 한 번 등장, 누르면 다시 등장(mc137Play())
+  var R = document.getElementById('mc137'), S = R.querySelector('.mc137-s');
+  function play(){ S.classList.remove('run'); void S.offsetWidth; S.classList.add('run'); }
+  window.mc137Play = play;
+  R.addEventListener('click', play);
+  (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(play);
+})();
+</script>
+<script>
+(function(){
+  var css = document.getElementById('mc137-css').textContent.replace(/^\n+|\s+$/g, '');
+  var js = document.getElementById('mc137-js').textContent.replace(/^\n+|\s+$/g, '');
+  var R = document.getElementById('mc137'), html = R.outerHTML.replace(/ class="mc137-s run"/g, ' class="mc137-s"');
+  var code = '<!-- 레퍼런스 #137 스티커 브루탈 — 표지(누르면 다시 등장) -->\n<meta charset="utf-8">\n' + "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Gothic+A1:wght@800&display=swap\">" + '\n<style>\n' + css + '\n</style>\n\n' + html + '\n\n<script>\n' + js + '\n</scr' + 'ipt>\n';
+  var pre = document.getElementById('code'); pre.textContent = code;
+  var msg = document.getElementById('copy-msg');
+  function sel(){ var r = document.createRange(); r.selectNodeContents(pre); var s = getSelection(); s.removeAllRanges(); s.addRange(r); msg.textContent = '복사가 막혀 전체 선택했습니다. Ctrl+C로 복사하세요.'; }
+  document.getElementById('copy').addEventListener('click', function(){ try { navigator.clipboard.writeText(code).then(function(){ msg.textContent = '복사했습니다.'; }, sel); } catch(e){ sel(); } });
+  document.getElementById('replay').addEventListener('click', function(){ window.mc137Play(); });
+  window.mc137Code = code;
+})();
+</script>
+</body></html>

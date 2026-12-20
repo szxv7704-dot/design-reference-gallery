@@ -85,6 +85,8 @@ def slide_js():
     # 선과 글자 장표(scripts/linetype.py)의 표지도 같은 다섯 값으로(covers.json 에 넣으면 covers.py 가 10장 덱을 만들려 해서 따로 둔다)
     sys.path.insert(0, os.path.join(ROOT, 'scripts')); import linetype
     covs.update({str(m['no']): linetype.token(m) for m in linetype.PAIRS})
+    import moodcover   # 분위기 표지(scripts/moodcover.py)도 같은 다섯 값으로
+    covs.update({str(m['no']): moodcover.token(m) for m in moodcover.COVERS})
     for no, c in covs.items():
         fb = '"Apple SD Gothic Neo","Malgun Gothic",sans-serif'
         vars_ = {'--ds-bg': c['bg'], '--ds-surface': mix(c['bg'], '#FFFFFF', .7), '--ds-ink': c['ink'], '--ds-sub': mix(c['ink'], c['bg'], .42), '--ds-line': mix(c['ink'], c['bg'], .84),

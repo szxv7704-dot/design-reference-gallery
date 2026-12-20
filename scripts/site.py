@@ -33,7 +33,7 @@ H.append('''<header>
   <p class="ai">AI가 읽을 때: 이 페이지는 글로 된 목록입니다. 장표마다 <b>가벼운 코드</b>(<code>light/번호.html</code>, 글꼴 · 그림을 박지 않아 평균 50KB)가 있고, <b>원본</b>(<code>refs/번호.html</code>)은 인터넷 없이 도는 완성본이라 큽니다.
   색 · 글꼴 · 설명까지 적은 글 목록은 <a href="catalog/refs.md">catalog/refs.md</a>(분위기별로 <code>catalog/A.md</code>~<code>H.md</code>, 공용 본문 <code>catalog/body.md</code>)입니다.</p>
   <nav class="moods">%s</nav>
-  <p class="jump">바로 가기: <a href="#lt">선과 글자</a> · <a href="#body">본문 모음</a> · <a href="#icons">아이콘 세트</a> · <a href="#extra">와우 포인트 · 덱 키트</a> · <a href="#more">그 밖</a></p>
+  <p class="jump">바로 가기: <a href="#lt">선과 글자</a> · <a href="#mc">분위기 표지</a> · <a href="#body">본문 모음</a> · <a href="#icons">아이콘 세트</a> · <a href="#extra">와우 포인트 · 덱 키트</a> · <a href="#more">그 밖</a></p>
 </header>''' % (len(vis), ''.join('<a href="#m-%s"><img src="%s" alt="" loading="lazy" width="640" height="360"><b>%s %s</b><span>%s</span></a>' % (
     f, E(next((r['thumb'] + ver(r) for r in by('표지') if r.get('family') == f), 'kit/thumbs/%s-1.jpg' % f)), f, E(kit.NAMES[f]),
     '표지 %d개 = 덱 %d벌' % ((sum(1 for r in by('표지') if r.get('family') == f),) * 2)) for f in FAMS)))
@@ -43,6 +43,9 @@ COVER_TOK = J('data', 'covers.json')['covers']
 import linetype   # 선과 글자 장표(표지 + 본문 한 쌍): 표지별 덱의 색 · 글꼴은 data/linetype.json 에서
 COVER_TOK.update({str(m['no']): linetype.token(m) for m in linetype.PAIRS})
 LT = [r for r in vis if r.get('series') == '선과 글자']
+import moodcover   # 분위기 표지(표지 한 장): 표지별 덱의 색 · 글꼴은 data/moodcover.json 에서
+COVER_TOK.update({str(m['no']): moodcover.token(m) for m in moodcover.COVERS})
+MC = [r for r in vis if r.get('series') == moodcover.SERIES]
 reps = sec_sort([r for r in shared if r['no'] in REPS])
 decks = {}
 def deck_of(c):
@@ -84,6 +87,18 @@ if LT:
         if rs: H.append('<h3>%s <small>%s</small></h3><div class="g">%s</div>' % (E(v['name']), E(v['desc']), ''.join(lt_card(r) for r in rs)))
     H.append('</section>')
 
+# 분위기 표지: 주제가 아니라 분위기로 고르는 발표 첫 장(표지 한 장, 본문 짝 없음). 갤러리 분위기(단정한 · 경쾌한 · 감성적인 · 몰입감 있는)로 묶는다
+def mc_card(r):
+    return ('<article class="c"><a class="th" href="deck.html?cover=%d"><img src="%s%s" alt="" loading="lazy" width="640" height="360"></a>'
+            '<h4>%s <small>#%d</small></h4><p class="tg">%s › %s · 표지 · %s</p><p>%s</p><p class="lk"><a class="dk" href="deck.html?cover=%d">이 표지로 덱 보기</a> · <a href="%s%s" data-ql data-code="%s">원본</a> · <a href="%s">가벼운 코드</a></p></article>') % (
+        r['no'], E(r['thumb']), ver(r), E(name(r)), r['no'], E(r['mood']), E(r['subtone']), E(MO.get(r.get('motion'), '') or '정지'), E(one(r)), r['no'], E(r['file']), ver(r), light(r), light(r))
+if MC:
+    H.append('<section id="mc"><h2>분위기 표지 <small>%d개 — 주제가 아니라 분위기로 고르는 발표 첫 장. 어떤 업무 주제에도 쓰고, 본문은 공용 본문에 이 표지의 색 · 글꼴을 입힌다</small></h2>' % len(MC))
+    for k, v in moodcover.MOODS.items():
+        rs = [r for r in MC if r.get('mood') == k]
+        if rs: H.append('<h3>%s <small>%s</small></h3><div class="g">%s</div>' % (E(k), E(v), ''.join(mc_card(r) for r in rs)))
+    H.append('</section>')
+
 H.append('<section id="body"><h2>본문 모음 <small>공용 %d개 — 색 · 글꼴을 변수로 받아 여러 분위기에 갈아 끼우는 장표. 모양별로 묶었고, 맨 앞이 덱에 넣은 대표</small></h2>' % len(shared))
 for sh in SHAPES:
     rs = sorted([r for r in shared if shape(r) == sh], key=lambda r: (r['no'] not in REPS, -r['no']))
@@ -93,7 +108,7 @@ rest = [r for r in shared if shape(r) not in SHAPES]
 if rest: H.append('<h3>그 밖의 모양 <small>%d개</small></h3>%s' % (len(rest), grid(rest)))
 H.append('</section>')
 
-rest_cover = [r for r in by('표지') if not r.get('family') and r.get('series') != '선과 글자']
+rest_cover = [r for r in by('표지') if not r.get('family') and r.get('series') not in ('선과 글자', moodcover.SERIES)]
 rest_frame = [r for r in by('발표 틀') if not r.get('family')]
 rest_print = [r for r in by('인쇄·홍보물') if not r.get('family')]
 rest_body = [r for r in by('본문') if r not in shared and not any(fits(r, f) for f in FAMS) or r.get('deck_ok') is False]
@@ -251,9 +266,13 @@ sizes['body'] = write('catalog/body.md', B_)
 sizes['linetype'] = write('catalog/linetype.md', ['# 선과 글자 — 장표 목록', '', HEAD, '',
     '그림 · 사진 없이 선과 글자만으로 정돈한 표지 + 본문 한 쌍입니다(한 회차 = 두 장, 본문은 `?v=body`). 색은 바탕 + 글자색 + 포인트 1색, 포인트는 한 장에 한 곳.', ''] +
     sum([['## 단정한 › %s' % v['name'], '', v['desc'] + '.', ''] + [entry(r) + '\n- 본문: %s%s?v=body · 표지로 엮은 덱: %sdeck.html?cover=%d\n' % (BASE, light(r), BASE, r['no']) for r in LT if r.get('subtone') == v['name']] for v in linetype.SUBS.values()], []))
+sizes['moodcover'] = write('catalog/moodcover.md', ['# 분위기 표지 — 표지 목록', '', HEAD, '',
+    '주제가 아니라 분위기로 고르는 발표 첫 장입니다(표지 한 장, 본문 짝 없음). 어떤 업무 주제에도 쓰고, 뒤 본문은 공용 본문에 이 표지의 색 · 글꼴을 입힙니다(`deck.html?cover=번호`).', ''] +
+    sum([['## %s' % k, '', v + '.', ''] + [entry(r) + '\n- 표지로 엮은 덱: %sdeck.html?cover=%d\n' % (BASE, r['no']) for r in MC if r.get('mood') == k] for k, v in moodcover.MOODS.items()], []))
 i = C.index('| 계열 | 겉모습 | 표지 | 목차·간지·맺음 | 전용 본문 | 자세한 목록 |')
-C[i:i] = ['따로 묶은 것 — 선과 글자(그림 없이 선과 글자만, 단정한 › 정중한 · 신뢰감 · 약간 귀여운 · 재밌는, 표지 + 본문 %d쌍): %scatalog/linetype.md' % (len(LT), BASE), '']
-taken = {r['no'] for r in LT} | {r['no'] for r in shared} | {r['no'] for f in FAMS for r in own(f)} | {r['no'] for r in vis if r.get('family') and r['role'] in ('표지', '목차·간지', '발표 틀', '인쇄·홍보물')}
+C[i:i] = ['따로 묶은 것 — 선과 글자(그림 없이 선과 글자만, 단정한 › 정중한 · 신뢰감 · 약간 귀여운 · 재밌는, 표지 + 본문 %d쌍): %scatalog/linetype.md' % (len(LT), BASE), '',
+          '따로 묶은 것 — 분위기 표지(주제가 아니라 분위기로 고르는 첫 장: %s, 표지 %d개): %scatalog/moodcover.md' % (' · '.join('%s(%s)' % (r['subtone'], r['mood']) for r in MC), len(MC), BASE), '']
+taken = {r['no'] for r in LT} | {r['no'] for r in MC} | {r['no'] for r in shared} | {r['no'] for f in FAMS for r in own(f)} | {r['no'] for r in vis if r.get('family') and r['role'] in ('표지', '목차·간지', '발표 틀', '인쇄·홍보물')}
 sizes['etc'] = write('catalog/etc.md', ['# 그 밖 — 분위기에 묶이지 않은 장표', '', HEAD, ''] + [entry(r) + '\n' for r in vis if r['no'] not in taken])
 I_ = ['# 아이콘 세트 — 이름 목록', '', HEAD, '', '본문 묶음 머리에 붙이는 아이콘 %d개입니다. 24 × 24, 선 1.75, 둥근 끝, `currentColor`. SVG 는 %sicons/icons.json 의 `svg`(path 묶음)를 아래 틀에 넣습니다.' % (len(icons), BASE), '',
       '```html', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">…svg…</svg>', '```', '',

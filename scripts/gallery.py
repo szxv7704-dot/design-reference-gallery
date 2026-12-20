@@ -256,7 +256,7 @@ def req_apply(s):
 %s''' % (s['name'], s['id'], BASE, s['id'], BASE, s['id'], BASE, s['id'], ' / '.join(s['keep']), ' / '.join(s['change']), ' / '.join(s['avoid']), RULES)
 
 # ── 표지 레퍼런스(이어지는 본문이 없는 디자인) ──
-covers = sorted([r for r in vis if r['role'] == '표지'], key=lambda r: r['no'])
+covers = sorted([r for r in vis if r['role'] == '표지' and r.get('series') != '분위기 표지'], key=lambda r: r['no'])   # 분위기 표지는 아래 따로 묶는다
 CDECK = {m['no']: m for m in J('data', 'cover_decks.json')}   # scripts/covers.py 가 만든 표지별 10장 덱
 def cover_card(r, up=''):
     f = r.get('family'); no = r['no']; d = CDECK.get(no)
@@ -308,12 +308,34 @@ if LT:
              '<div class="minis ltg" id="ltg">%s</div>' % (len(LT), ' · '.join(LT_SUB), len(LT),
                  ''.join('<button type="button" data-s="%s" aria-pressed="false">%s %d</button>' % (E(n), E(n), sum(1 for r in LT if r['subtone'] == n)) for n in LT_SUB),
                  ''.join(lt_card(r) for n in LT_SUB for r in LT if r['subtone'] == n)))
+# 분위기 표지(scripts/moodcover.py): 주제가 아니라 분위기로 고르는 발표 첫 장. 표지 한 장, 본문은 공용 본문에 이 표지의 색 · 글꼴을 입힌 덱으로
+import moodcover
+MC = [r for r in vis if r.get('series') == moodcover.SERIES]
+MC_MOOD = [k for k in moodcover.MOODS if any(r.get('mood') == k for r in MC)]
+def mc_card(r, up=''):
+    return ('<article class="mc mcc" data-sub="%s"><a href="%s%s%s" target="_blank" rel="noopener"><img src="%s%s%s" alt="%s 표지" loading="lazy" width="640" height="360"></a>'
+            '<b>%s <small>#%d</small></b><p class="tg">%s › %s</p><p>%s</p>'
+            '<p class="lk"><a href="%s%s%s" target="_blank" rel="noopener">표지</a> · <a href="%sdeck.html?cover=%d" target="_blank" rel="noopener">덱으로 넘겨 보기</a> · <a href="%s%s" target="_blank" rel="noopener">가벼운 코드</a></p></article>') % (
+        E(r['mood']), up, E(r['file']), ver(r), up, E(r['thumb']), ver(r), E(name(r)),
+        E(name(r)), r['no'], E(r['mood']), E(r['subtone']), E(r.get('takeaway') or ''), up, E(r['file']), ver(r), up, r['no'], up, E(RS.light(r)))
+if MC:
+    H.append('<h2 id="moodcover">분위기 표지 <small>%d개 — 주제가 아니라 분위기로 고르는 발표 첫 장</small></h2>'
+             '<p class="note">어떤 업무 주제에도 쓰도록 분위기로 나눈 표지입니다. 표지 한 장이고, 뒤 본문은 <b>덱으로 넘겨 보기</b>처럼 공용 본문에 이 표지의 색 · 글꼴을 입혀 이어 갑니다. AI에게는 <b>가벼운 코드</b> 주소를 주고 "이 표지처럼"이라고 요청하세요.</p>'
+             '<div class="chips ltf" id="mcf" role="group" aria-label="분위기"><button type="button" data-s="" aria-pressed="true">전체 %d</button>%s</div>'
+             '<div class="minis ltg" id="mcg">%s</div>' % (len(MC), len(MC),
+                 ''.join('<button type="button" data-s="%s" aria-pressed="false">%s %d</button>' % (E(k), E(k), sum(1 for r in MC if r['mood'] == k)) for k in MC_MOOD),
+                 ''.join(mc_card(r) for k in MC_MOOD for r in MC if r['mood'] == k)))
 LT_JS = r'''
 // 선과 글자: 세부 분위기로 거르기
 const ltf = document.getElementById('ltf');
 if (ltf) ltf.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return;
   ltf.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
   document.querySelectorAll('#ltg .ltc').forEach(c => { c.hidden = !!b.dataset.s && c.dataset.sub !== b.dataset.s; }); });
+// 분위기 표지: 분위기로 거르기
+const mcf = document.getElementById('mcf');
+if (mcf) mcf.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return;
+  mcf.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  document.querySelectorAll('#mcg .mcc').forEach(c => { c.hidden = !!b.dataset.s && c.dataset.sub !== b.dataset.s; }); });
 '''
 H.append('<pre class="req" id="reqPick" hidden>%s</pre>' % E(REQ_PICK))
 H.append('<div class="tray" id="tray" hidden><span id="trayN"></span><button type="button" id="trayGo">비교하기</button><button type="button" id="trayX" aria-label="비교 비우기">비우기</button></div>'
@@ -337,7 +359,7 @@ if DECKS:
     H.append('<h2 id="decks">한 벌로 만든 덱 <small>%d벌 — 표지 연출부터 본문까지 통째로 만든 발표 덱. 스타일 세트와 달리 적용 안내 · 구성 모음은 없고, 페이지에서 코드를 복사해 씁니다</small></h2><div class="minis">%s</div>' % (
         len(DECKS), ''.join('<article class="mc"><a href="%s%s" target="_blank" rel="noopener"><img src="%s%s" alt="%s" loading="lazy" width="640" height="360"></a><b>%s <small>#%d</small></b><p>%s</p><p class="lk"><a href="%s%s" target="_blank" rel="noopener">넘겨 보기 · 코드 복사</a></p></article>' % (
             E(r['file']), ver(r), E(r['thumb']), ver(r), E(name(r)), E(name(r)), r['no'], E((r.get('takeaway') or r.get('topic') or '')[:70]), E(r['file']), ver(r)) for r in DECKS)))
-sizes = {'concept': page('concept.html', '컨셉 정하기 — 발표 디자인 라이브러리', '표지부터 마무리까지 한 벌인 덱: 스타일 세트 %d · 표지에서 넓힌 덱 %d · 선과 글자 장표 %d쌍.' % (len(STYLES), len(CDECK), len(LT)), 'present.html', '\n'.join(H), INDEX_JS + LT_JS)}
+sizes = {'concept': page('concept.html', '컨셉 정하기 — 발표 디자인 라이브러리', '표지부터 마무리까지 한 벌인 덱: 스타일 세트 %d · 표지에서 넓힌 덱 %d · 선과 글자 장표 %d쌍%s.' % (len(STYLES), len(CDECK), len(LT), (' · 분위기 표지 %d' % len(MC)) if MC else ''), 'present.html', '\n'.join(H), INDEX_JS + LT_JS)}
 
 # ── 역할별 구성 셋(스타일 화면 · 본문 구성 · catalog 가 함께 쓴다) ──
 def var_cards(role, f, up='', mark=False):
@@ -594,6 +616,11 @@ if LT:
           '그림 · 사진 없이 선과 글자만으로 정돈하고 시선을 모은 장표. 단정한 분위기의 세부 분위기(%s)마다 두 쌍. 색은 바탕 + 글자색 + 포인트 1색, 포인트는 한 장에 한 곳. 사용자가 세부 분위기로 말하면("정중하게", "신뢰감 있게", "약간 귀엽게", "재밌게") 여기서 고른다. 자세한 목록: %scatalog/linetype.md' % (' · '.join(LT_SUB), BASE), '',
           '| 번호 | 이름 | 세부 분위기 | 가져갈 장치 | 코드(표지 · 본문은 ?v=body) |', '|---|---|---|---|---|']
     C += ['| #%d | %s | 단정한 › %s | %s | %s%s |' % (r['no'], name(r), r['subtone'], r.get('takeaway', ''), BASE, RS.light(r)) for n in LT_SUB for r in LT if r['subtone'] == n] + ['']
+if MC:
+    C += ['## 분위기 표지 (%d개, 표지 한 장)' % len(MC), '',
+          '주제가 아니라 분위기로 고르는 발표 첫 장. 어떤 업무 주제에도 쓰고, 뒤 본문은 공용 본문에 이 표지의 색 · 글꼴을 입힌다(%sdeck.html?cover=번호). 사용자가 분위기로 말하면("공식적으로", "잡지처럼", "다정하게", "힘차게", "영화처럼", "기대감 있게", "참여형으로", "체계적으로") 여기서 고른다. 자세한 목록: %scatalog/moodcover.md' % (BASE, BASE), '',
+          '| 번호 | 이름 | 분위기 | 가져갈 장치 | 코드 |', '|---|---|---|---|---|']
+    C += ['| #%d | %s | %s › %s | %s | %s%s |' % (r['no'], name(r), r['mood'], r['subtone'], r.get('takeaway', ''), BASE, RS.light(r)) for k in MC_MOOD for r in MC if r['mood'] == k] + ['']
 C += ['## 와우 포인트 (%d가지, 기법 하나 = 덱 하나)' % len(WOW), '', '발표 연출 기법. 덱마다 3장(표지 · 크게 보기 · 쓰는 법). 한 발표에 한두 번만 쓴다.', '',
       '| 번호 | 기법 | 묶음 | 한 줄 | 이럴 때 | 쓰는 곳 | 덱 |', '|---|---|---|---|---|---|---|']
 for w in WOW: C.append('| %s | %s | %s | %s | %s | %s | %swow/%s.html |' % (w['no'], w['name'], w['gname'], w['why'], ' / '.join(w['when']) or '—', w['use'].get('쓰는 곳', ''), BASE, w['no']))
