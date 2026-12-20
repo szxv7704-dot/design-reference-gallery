@@ -192,13 +192,13 @@ def parts(fam, sample):
     return '\n\n'.join(out)
 
 # ── AI용 안내: 계열 공통(guide.md · 첫 화면) 또는 계열 하나(kit/{계열}.md) ──
-SNIPPET_FROM = ['var', 'set2', 'plan', 'share']   # 기본 장표의 견본 코드를 찾는 순서
+SNIPPET_FROM = ['var', 'set2', 'plan', 'share', 'shapes']   # 기본 장표의 견본 코드를 찾는 순서(shapes = 같은 장표의 다른 생김새)
 def samples(pid):
     """그 기본 장표의 견본 장: [(흐름 id, (장 번호, 기본 장표 id, 장 이름, HTML))]. 질문은 보기형 + 답 공개형 둘"""
     hit = [(fid, s) for fid in SNIPPET_FROM for s in slides_of(fid) if s[1] == pid]
     if not hit: return []   # 예시 덱에 쓰이지 않은 기본 장표(부품은 parts.css 에 있다)
     v = [h for h in hit if h[0] == 'var']   # 구성 모음에 있으면 배치가 다른 구성을 모두 싣는다
-    return v or hit[:1]
+    return v or hit[:1] + [h for h in hit[1:] if h[0] == 'shapes']   # 다른 생김새가 있으면 함께 싣는다
 def code_of(fam, fid, s):
     _, n, num = flow_src(fid)
     code = re.sub(r'@@SIG:(\w+)(?::(\d+))?@@', (lambda m: sig(fam, m.group(1), int(m.group(2) or 0), n, num)) if fam else

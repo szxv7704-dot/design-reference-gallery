@@ -78,11 +78,11 @@
 | 둘 비교 | `compare` | 문제점 ↔ 개선 방안, 문단 ↔ 고른 장표, 기존안 ↔ 새 안 | 2~3줄, 줄마다 왼쪽 · 오른쪽 한 짝 | `.fix` (+ `.stack`) |
 | 전→후 | `before-after` | 현행 → 개선, 사업 전 → 사업 후(숫자가 있는 짝) | 2~3짝, 같은 기준 · 같은 단위 | `.ba` (+ `.ba-head`) |
 | 묶음·분류 | `groups` | 과제 · 프로그램을 갈래로 나눈 것 | 2~4묶음, 묶음마다 3줄 이하 | `.card` + `.grid.g2/.g3/.g4` |
-| 체계 | `tree` | 비전 → 전략 → 과제, 추진 체계, 조직도 | 맨 위 1 + 갈래 2~4 + 갈래마다 2~3줄 | `.tree` |
+| 체계 | `tree` | 비전 → 전략 → 과제, 추진 체계, 조직도 | 맨 위 1 + 갈래 2~4 + 갈래마다 2~3줄 | `.tree` · 가로 체계도 `.htree` |
 | 큰 숫자 | `numbers` | 핵심 실적 · 규모 · 예산 총액 | 1~4개, 숫자마다 단위 + 한 줄 | `.tile` (+ `.delta`) |
 | 막대 비교 | `bars` | 항목 간 크기 비교 · 순위 · 목표 대비 실적 | 3~5줄, 한 가지 단위 | `.goal` + `.g-row` |
-| 추이 | `trend` | 여러 해 · 여러 달에 걸친 변화 | 3~8시점, 한 가지 값 | `.trend` |
-| 구성비 | `share` | 전체 중 몫 · 재원 비율 | 2~5조각, 합 100% | `.share` + `.sh-bar` |
+| 추이 | `trend` | 여러 해 · 여러 달에 걸친 변화 | 3~8시점, 한 가지 값 | `.trend` · 꺾은선 `.tline` |
+| 구성비 | `share` | 전체 중 몫 · 재원 비율 | 2~5조각, 합 100% | `.share` + `.sh-bar` · 도넛 `.donut` + `.dn-ring` |
 | 표 | `table` | 표로 된 지원 내용 · 항목 목록 · 예산 내역 | 3~5행 × 3~4열, 칸마다 1줄 | `.tbl` |
 | 일정 | `timeline` | 추진 일정 · 연혁 · 과정 지도 | 이정표 3~5개(.mile) 또는 줄 3~5개 × 12달(.gantt) | `.mile` |
 | 사진+글 | `photo` | 사례 · 현장 사진 · 활동 모습 | 사진 1~3장, 사진마다 제목 + 한 줄 + 말 한마디 | `.case` + `.ph` |
@@ -605,7 +605,7 @@
 
 - 이런 내용일 때: 비전 → 전략 → 과제, 추진 체계, 조직도
 - 내용 조건: 맨 위 1 + 갈래 2~4 + 갈래마다 2~3줄. 넘치면: 갈래마다 한 장, 또는 표로
-- 부품: `.tree` — 갈래 수는 style="--n:3"
+- 부품: `.tree` · 가로 체계도 `.htree` — 갈래 수는 style="--n:3"
 
 ```html
 <section data-pattern="tree" class="slide">
@@ -620,6 +620,22 @@
       <ul><li>예술 공간 버스 2대</li><li>군 지역 거점 6곳</li></ul>
       <ul><li>공동 설계 연수 연 4회</li><li>학년별 수업 모델</li></ul>
       <ul><li>이동 · 보험 일괄 계약</li><li>신청 서류 한 장으로</li></ul>
+    </div>
+  </div>
+  <span class="page-no"></span>
+</section>
+```
+
+```html
+<section data-pattern="tree" class="slide">
+  <div class="s-body">
+    <p class="kicker">02 목표 · 추진 체계</p>
+    <h2 class="title">세 전략 가운데 <em>찾아가는 교실</em>에 먼저 힘을 싣습니다</h2>
+    <div class="htree fill" style="--n:3">
+      <div class="h-top"><small>목표</small>어느 학교에서든 30분 안에 닿는 학교 밖 교실</div>
+      <div class="h-row is-key"><b><small>전략 1</small>찾아가는 교실</b><ul><li>예술 공간 버스 2대</li><li>군 지역 거점 6곳</li></ul></div>
+      <div class="h-row"><b><small>전략 2</small>함께 짜는 수업</b><ul><li>공동 설계 연수 연 4회</li><li>학년별 수업 모델</li></ul></div>
+      <div class="h-row"><b><small>전략 3</small>한 번에 하는 행정</b><ul><li>이동 · 보험 일괄 계약</li><li>신청 서류 한 장으로</li></ul></div>
     </div>
   </div>
   <span class="page-no"></span>
@@ -696,7 +712,7 @@
 
 - 이런 내용일 때: 여러 해 · 여러 달에 걸친 변화
 - 내용 조건: 3~8시점, 한 가지 값. 넘치면: 시점을 줄인다
-- 부품: `.trend` — 가장 큰 값 = --v:100
+- 부품: `.trend` · 꺾은선 `.tline` — 가장 큰 값 = --v:100
 
 ```html
 <section data-pattern="trend" class="slide">
@@ -715,11 +731,29 @@
 </section>
 ```
 
+```html
+<section data-pattern="trend" class="slide">
+  <div class="s-body">
+    <p class="kicker">01 추진 배경</p>
+    <h2 class="title">참여 학교는 4년 새 <em>여섯 배</em>로 늘었습니다</h2>
+    <div class="tline fill" style="--n:4">
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline points="12.5,83 37.5,70 62.5,46 87.5,0"/></svg>
+      <div style="--v:17"><i></i><b>23<small>교</small></b><span>2023</span></div>
+      <div style="--v:30"><i></i><b>41<small>교</small></b><span>2024</span></div>
+      <div style="--v:54"><i></i><b>74<small>교</small></b><span>2025</span></div>
+      <div class="is-key" style="--v:100"><i></i><b>138<small>교</small></b><span>2026</span></div>
+    </div>
+  </div>
+  <p class="src">자료: ○○교육청 운영 실적(가상 예시)</p>
+  <span class="page-no"></span>
+</section>
+```
+
 ### 구성비 · `share`
 
 - 이런 내용일 때: 전체 중 몫 · 재원 비율
 - 내용 조건: 2~5조각, 합 100%. 넘치면: 작은 조각은 기타로
-- 부품: `.share` + `.sh-bar` — 설문 다섯 단계 응답은 .likert
+- 부품: `.share` + `.sh-bar` · 도넛 `.donut` + `.dn-ring` — 설문 다섯 단계 응답은 .likert
 
 ```html
 <section data-pattern="share" class="slide">
@@ -728,6 +762,25 @@
     <h2 class="title">재원의 <em>45%</em>는 교육청 자체 예산으로 맡습니다</h2>
     <div class="share fill">
       <div class="sh-bar"><i class="is-key" style="--v:45"></i><i style="--v:30"></i><i style="--v:25"></i></div>
+      <ul>
+        <li class="is-key"><span>교육청 자체</span><b>45<small>%</small></b><p>5.4억 원 · 이동 지원 전액</p></li>
+        <li><span>국고 보조</span><b>30<small>%</small></b><p>3.6억 원 · 수업 운영</p></li>
+        <li><span>지자체 대응</span><b>25<small>%</small></b><p>3.0억 원 · 계약 · 보험</p></li>
+      </ul>
+    </div>
+  </div>
+  <p class="src">자료: ○○교육청 2027 예산안(가상 예시)</p>
+  <span class="page-no"></span>
+</section>
+```
+
+```html
+<section data-pattern="share" class="slide">
+  <div class="s-body">
+    <p class="kicker">04 일정 · 예산</p>
+    <h2 class="title">재원의 <em>45%</em>는 교육청 자체 예산으로 맡습니다</h2>
+    <div class="donut fill" data-key="1" style="--s1:45;--s2:30;--s3:25">
+      <div class="dn-ring"><b>45<small>%</small></b><span>교육청 자체</span></div>
       <ul>
         <li class="is-key"><span>교육청 자체</span><b>45<small>%</small></b><p>5.4억 원 · 이동 지원 전액</p></li>
         <li><span>국고 보조</span><b>30<small>%</small></b><p>3.6억 원 · 수업 운영</p></li>
@@ -1268,6 +1321,21 @@ shadow: "0 0 0 1.5px #EADCE4(가는 테두리 한 줄)"
 
 **수치 · 숫자 하나 크게: 왼쪽 큰 숫자 하나, 오른쪽에 뜻 한 문장 + 받치는 두 줄**
 - `.big` — 예: `<div class="big fill">`
+
+**추이 · 꺾은선: 시점마다 점 + 값, 점을 잇는 선(svg polyline). 3~8시점**
+- `.tline` — 예: `<div class="tline fill" style="--n:4">`
+- `.is-key` — 예: `<li class="is-key">`
+
+**구성비 · 도넛: 고리 하나(.dn-ring, 가운데에 강조 조각) + 조각 설명(ul, 같은 순서). 2~5조각**
+- `.donut` — 예: `<div class="donut fill" data-key="1" style="--s1:45;--s2:30;--s3:25">`
+- `.dn-ring` — 예: `<div class="dn-ring">`
+- `.is-key` — 예: `<li class="is-key">`
+
+**체계 · 가로 체계도: 왼쪽 맨 위 하나(.h-top) → 오른쪽 갈래 줄(.h-row: 갈래 이름 b + 할 일 ul). 갈래 2~5**
+- `.htree` — 예: `<div class="htree fill" style="--n:3">`
+- `.h-top` — 예: `<div class="h-top">`
+- `.h-row` — 예: `<div class="h-row is-key">`
+- `.is-key` — 예: `<li class="is-key">`
 
 ---
 

@@ -269,3 +269,56 @@
 .big p{margin:0;font:700 calc(var(--ds-fs-h) * 1.15)/1.4 var(--ds-font-title)}
 .big ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;font-size:var(--ds-fs-body);line-height:1.45;color:var(--ds-sub)}
 
+
+/* ── 추이 · 꺾은선: 시점마다 점 + 값, 점을 잇는 선(svg polyline). 3~8시점 ──────────
+   .tline 에 style="--n:시점 수", 시점마다 <div style="--v:값(가장 큰 값 = 100)">.
+   선은 <svg viewBox="0 0 100 100"> 의 points 로 그린다: 시점 i(0부터)의 점 = x (i + 0.5) × 100 ÷ n, y 100 − v
+   (예: 4시점이면 x = 12.5 · 37.5 · 62.5 · 87.5). 점과 선은 같은 --v 를 따르므로 두 곳을 함께 고친다 */
+.tline{--pt:110px;--pb:76px;--px:48px;position:relative;background:var(--ds-surface);border-radius:var(--ds-radius);box-shadow:var(--ds-shadow);padding:var(--pt) var(--px) 0;display:grid;grid-template-columns:repeat(var(--n,4),1fr);color:var(--ds-on);min-width:0;box-sizing:border-box}
+.tline > svg{position:absolute;left:var(--px);top:var(--pt);width:calc(100% - var(--px) * 2);height:calc(100% - var(--pt) - var(--pb));max-width:none;overflow:visible;pointer-events:none}
+.tline polyline{fill:none;stroke:var(--ds-c3);stroke-width:5;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.tline > div{position:relative;min-width:0}
+.tline > div i{position:absolute;left:50%;bottom:calc(var(--pb) + (100% - var(--pb)) * var(--v) / 100);width:30px;height:30px;margin:0 0 -15px -15px;border-radius:50%;background:var(--ds-surface);border:7px solid var(--ds-c3);box-sizing:border-box;z-index:1}
+.tline > div b{position:absolute;left:0;right:0;bottom:calc(var(--pb) + (100% - var(--pb)) * var(--v) / 100 + 30px);text-align:center;font:600 var(--ds-fs-num-s)/1 var(--ds-font-num);white-space:nowrap}
+.tline > div b small{margin-left:4px;font:500 var(--ds-fs-sub)/1 var(--ds-font-body);color:var(--ds-on-sub)}
+.tline > div span{position:absolute;left:0;right:0;bottom:0;height:var(--pb);display:flex;align-items:center;justify-content:center;border-top:2px solid var(--ds-on-sub);font:500 var(--ds-fs-label)/1 var(--ds-font-num);color:var(--ds-on-sub)}
+.tline > div.is-key i{background:var(--ds-key);border-color:var(--ds-key)}.tline > div.is-key b{color:var(--ds-key)}
+
+/* ── 구성비 · 도넛: 고리 하나(.dn-ring, 가운데에 강조 조각) + 조각 설명(ul, 같은 순서). 2~5조각 ──
+   .donut 에 style="--s1:45;--s2:30;--s3:25"(조각 % 합 100, 없는 조각은 쓰지 않음), 강조 조각 번호는 data-key="1" */
+.donut{--d1:var(--ds-c1);--d2:var(--ds-c2);--d3:var(--ds-c3);--d4:var(--ds-c4);--d5:var(--ds-track);background:var(--ds-surface);border-radius:var(--ds-radius);box-shadow:var(--ds-shadow);padding:40px 64px;display:grid;grid-template-columns:auto 1fr;gap:88px;align-items:center;color:var(--ds-on);min-width:0}
+.donut[data-key="1"]{--d1:var(--ds-key)}.donut[data-key="2"]{--d2:var(--ds-key)}.donut[data-key="3"]{--d3:var(--ds-key)}.donut[data-key="4"]{--d4:var(--ds-key)}.donut[data-key="5"]{--d5:var(--ds-key)}
+.dn-ring{position:relative;width:min(540px,100%);aspect-ratio:1;border-radius:50%;display:grid;place-content:center;text-align:center;
+  background:conic-gradient(var(--d1) 0 calc(var(--s1,0) * 1%),var(--d2) 0 calc((var(--s1,0) + var(--s2,0)) * 1%),var(--d3) 0 calc((var(--s1,0) + var(--s2,0) + var(--s3,0)) * 1%),var(--d4) 0 calc((var(--s1,0) + var(--s2,0) + var(--s3,0) + var(--s4,0)) * 1%),var(--d5) 0)}
+.dn-ring::before{content:"";position:absolute;inset:23%;border-radius:50%;background:var(--ds-surface)}
+.dn-ring > *{position:relative}
+.dn-ring b{font:600 calc(var(--ds-fs-num) * 1.1)/1 var(--ds-font-num);color:var(--ds-key)}
+.dn-ring b small{margin-left:4px;font:600 var(--ds-fs-h)/1 var(--ds-font-body)}
+.dn-ring span{margin-top:12px;font:700 var(--ds-fs-label)/1.3 var(--ds-font-body);color:var(--ds-on-sub)}
+.donut ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:26px;min-width:0}
+.donut li{display:grid;grid-template-columns:32px 1fr auto;align-items:center;gap:6px 22px;padding-bottom:22px;border-bottom:1px solid var(--ds-line)}
+.donut li:last-child{border-bottom:0;padding-bottom:0}
+.donut li::before{content:"";width:32px;height:32px;background:var(--ds-track)}
+.donut li:nth-child(1)::before{background:var(--d1)}.donut li:nth-child(2)::before{background:var(--d2)}.donut li:nth-child(3)::before{background:var(--d3)}.donut li:nth-child(4)::before{background:var(--d4)}.donut li:nth-child(5)::before{background:var(--d5)}
+.donut li span{font:700 var(--ds-fs-body)/1.3 var(--ds-font-body)}
+.donut li b{justify-self:end;font:600 var(--ds-fs-num-s)/1 var(--ds-font-num)}
+.donut li b small{margin-left:4px;font:500 var(--ds-fs-sub)/1 var(--ds-font-body);color:var(--ds-on-sub)}
+.donut li p{grid-column:2 / -1;margin:0;font-size:var(--ds-fs-sub);line-height:1.45;color:var(--ds-on-sub)}
+.donut li.is-key span,.donut li.is-key b{color:var(--ds-key)}
+
+/* ── 체계 · 가로 체계도: 왼쪽 맨 위 하나(.h-top) → 오른쪽 갈래 줄(.h-row: 갈래 이름 b + 할 일 ul). 갈래 2~5 ──
+   .htree 에 style="--n:갈래 수". 갈래마다 할 일 2~4개, 한 줄에 읽히는 짧은 말 */
+.htree{display:grid;grid-template-columns:440px 1fr;grid-template-rows:repeat(var(--n,3),1fr);column-gap:72px;row-gap:22px;align-content:stretch;color:var(--ds-on);min-width:0}
+.htree .h-top{grid-row:1 / -1;align-self:center;position:relative;padding:44px 40px;background:var(--ds-c1);color:#fff;border-radius:var(--ds-radius);font:700 calc(var(--ds-fs-h) * 1.05)/1.35 var(--ds-font-title)}
+.htree .h-top small{display:block;margin-bottom:14px;font:600 var(--ds-fs-sub)/1 var(--ds-font-body);opacity:.8}
+.htree .h-top::after{content:"";position:absolute;left:100%;top:50%;width:36px;height:4px;margin-top:-2px;background:var(--ds-c3)}
+.htree .h-row{position:relative;display:grid;grid-template-columns:400px 1fr;background:var(--ds-surface);border-radius:var(--ds-radius);box-shadow:var(--ds-shadow);min-width:0;min-height:0}
+.htree .h-row::before{content:"";position:absolute;left:-36px;top:-11px;bottom:-11px;width:4px;margin-left:-2px;background:var(--ds-c3)}
+.htree .h-top + .h-row::before{top:50%}.htree .h-row:last-child::before{bottom:50%}
+.htree .h-row::after{content:"";position:absolute;left:-36px;top:50%;width:36px;height:4px;margin-top:-2px;background:var(--ds-c3)}
+.htree .h-row > b{display:flex;flex-direction:column;justify-content:center;padding:20px 32px;background:var(--ds-c3);color:#fff;border-radius:var(--ds-radius) 0 0 var(--ds-radius);font:700 calc(var(--ds-fs-h) * .85)/1.3 var(--ds-font-title)}
+.htree .h-row > b small{margin-bottom:8px;font:600 var(--ds-fs-sub)/1 var(--ds-font-num);opacity:.85}
+.htree .h-row ul{list-style:none;margin:0;padding:16px 36px;display:flex;flex-wrap:wrap;align-content:center;align-items:center;gap:12px 44px;font-size:calc(var(--ds-fs-body) * 1.05);line-height:1.4;min-width:0}
+.htree .h-row li{position:relative;padding-left:26px}
+.htree .h-row li::before{content:"";position:absolute;left:0;top:.55em;width:10px;height:10px;background:var(--ds-on-sub)}
+.htree .h-row.is-key > b{background:var(--ds-accent)}
