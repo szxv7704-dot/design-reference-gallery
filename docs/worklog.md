@@ -458,4 +458,4 @@
 - 안내문 견본 코드(`kit.py` samples)에 다른 생김새를 함께 싣고, `patterns.json` 부품 칸에 이름을 더함.
 - 기존 예시 덱(`kit/{계열}*.html`)은 다시 빌드하지 않음(글꼴 subset 바이트만 바뀌어서). 썸네일 · 본문 지정하기 카드는 아직 없음.
 
-검증: 브라우저로 B · A · G · M 에서 세 장을 열어 확인(아래 보고). 남은 일: `node scripts/kit_thumbs.js` 로 썸네일, 본문 지정하기 '그 밖의 구성'에 카드 추가, `node scripts/check_decks.js` 류 검사.
+검증: 이 작업 환경에는 브라우저가 없어 화면 확인을 못 함(CSS 계산만 점검). main 에 합치기 전에 kit/B-shapes.html 등을 열어 확인할 것. 남은 일: `node scripts/kit_thumbs.js` 로 썸네일, 본문 지정하기 '그 밖의 구성'에 카드 추가, `node scripts/check_decks.js` 류 검사.
