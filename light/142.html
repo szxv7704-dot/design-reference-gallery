@@ -124,6 +124,8 @@ table.keys{border-collapse:collapse;font-size:14px;margin-top:6px}
 .ps142:fullscreen{aspect-ratio:auto;width:100vw;height:100vh;background:#000}
 .ps142 *{box-sizing:border-box}
 .ps142 p,.ps142 h2,.ps142 h3,.ps142 figure,.ps142 dl,.ps142 dd,.ps142 blockquote{margin:0;max-width:none}
+/* 페이지 틀(.pg h2 · h3)의 글꼴 · flex 가 장표 제목에 번지지 않게 */
+.ps142 h2,.ps142 h3{display:block;font-family:inherit;gap:0}
 /* 1920 × 1080 무대를 틀 크기에 맞춰 줄인다(스크립트가 scale 을 넣음) */
 .ps142-stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;background:var(--paper)}
 .ps142-slide{position:absolute;inset:0;overflow:hidden;display:none;background:var(--paper)}
@@ -165,8 +167,8 @@ table.keys{border-collapse:collapse;font-size:14px;margin-top:6px}
 .ps142 .s1 .k{font-size:28px;font-weight:700;color:var(--mark);letter-spacing:.02em}
 .ps142 .s1 h2{margin-top:36px;font-size:84px;font-weight:800;line-height:1.16;letter-spacing:-.035em}
 .ps142 .s1 .lede{margin-top:36px;font-size:32px;font-weight:500;line-height:1.45;color:var(--sub)}
-.ps142 .s1 .meta{margin-top:auto;border-top:2px solid var(--ink);padding-top:28px;display:grid;gap:10px;font-size:30px;font-weight:500}
-.ps142 .s1 .meta b{font-weight:700}
+.ps142 .s1 .byline{margin-top:auto;border-top:2px solid var(--ink);padding-top:28px;display:grid;gap:10px;font-size:30px;font-weight:500}
+.ps142 .s1 .byline b{font-weight:700}
 
 /* 2. 한눈에(결론 먼저) */
 .ps142 .s2 .ttl{width:1040px}
@@ -175,7 +177,7 @@ table.keys{border-collapse:collapse;font-size:14px;margin-top:6px}
 .ps142 .s2 .num b{display:block;font-size:104px;font-weight:800;line-height:1;letter-spacing:-.04em}
 .ps142 .s2 .num b small{font-size:48px;margin-left:4px;letter-spacing:0}
 .ps142 .s2 .num span{display:block;margin-top:16px;font-size:30px;font-weight:500;line-height:1.35;color:var(--sub)}
-.ps142 .s2 .num.key b{color:var(--mark)}
+.ps142 .s2 .num.hero b{color:var(--mark)}
 .ps142 .s2 .note{position:absolute;left:96px;top:820px;width:1040px;font-size:26px;color:var(--sub)}
 .ps142 .s2 .ph{left:1224px;top:96px;width:600px;height:704px}
 .ps142 .s2 .cap{position:absolute;left:1224px;top:824px;width:600px;display:grid;gap:6px}
@@ -283,7 +285,7 @@ table.keys{border-collapse:collapse;font-size:14px;margin-top:6px}
 <p class="k a" style="--an:1" data-slot="보고 이름" data-kind="label">2026 하반기 연수 결과 보고</p>
 <h2 class="a" style="--an:2" data-slot="제목" data-kind="title">놀이 중심 교실,<br>한 학기 만에<br>이렇게 달라졌습니다</h2>
 <p class="lede a" style="--an:3" data-slot="부제" data-kind="text">현장에서 직접 찍은 사진 12장으로 보고합니다</p>
-<div class="meta a" style="--an:4"><p data-slot="보고 기관" data-kind="org"><b>○○교육지원청</b> 유아교육팀</p><p><time data-slot="보고일" data-kind="date">2026. 12. 23.</time></p></div>
+<div class="byline a" style="--an:4"><p data-slot="보고 기관" data-kind="org"><b>○○교육지원청</b> 유아교육팀</p><p><time data-slot="보고일" data-kind="date">2026. 12. 23.</time></p></div>
 </div>
 </section>
 
@@ -291,7 +293,7 @@ table.keys{border-collapse:collapse;font-size:14px;margin-top:6px}
 <p class="kick a" style="--an:0">01 · 한눈에 보기</p>
 <h2 class="ttl a" style="--an:1" data-slot="결론 한 문장" data-kind="title">참여 교사 열에 아홉이 다음 학기에도 계속하겠다고 답했습니다</h2>
 <div class="nums">
-<div class="num key a" style="--an:2"><b data-slot="수치 1" data-kind="number">92<small>%</small></b><span data-slot="수치 1 설명" data-kind="text">다음 학기에도 하겠다는 교사</span></div>
+<div class="num hero a" style="--an:2"><b data-slot="수치 1" data-kind="number">92<small>%</small></b><span data-slot="수치 1 설명" data-kind="text">다음 학기에도 하겠다는 교사</span></div>
 <div class="num a" style="--an:3"><b data-slot="수치 2" data-kind="number">38<small>개 반</small></b><span data-slot="수치 2 설명" data-kind="text">공간을 바꾼 학급</span></div>
 <div class="num a" style="--an:4"><b data-slot="수치 3" data-kind="number">4<small>회</small></b><span data-slot="수치 3 설명" data-kind="text">현장 방문 연수</span></div>
 </div>
