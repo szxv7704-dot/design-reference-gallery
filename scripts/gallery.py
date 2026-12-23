@@ -424,7 +424,7 @@ for s in STYLES:
 
 # ── body.html: 역할마다 배치가 다른 구성을 나란히 ──
 B = ['<p class="crumb"><a href="present.html">← 발표자료 고르기</a></p><h1>본문 지정하기</h1><p class="lead">같은 내용도 보여 주는 방식이 여럿입니다. 역할마다 <b>배치가 다른 구성 셋</b>을 나란히 놓았습니다. 내용에 맞는 구성을 고르세요.</p><div class="short" style="margin-top:20px">%s</div>' % ''.join(
-    '<a href="#r-%s">%s</a>' % (r, E(RN[r]['name']) if r in RN else {'more': '그 밖의 구성', 'move': '움직이는 분류', 'lt': '선과 글자 본문', 'own': '분위기별 본문', 'shared': '공용 본문 모음'}[r]) for r in VAR['order'] + ['more', 'move', 'lt', 'own', 'shared']),
+    '<a href="#r-%s">%s</a>' % (r, E(RN[r]['name']) if r in RN else {'more': '그 밖의 구성', 'move': '움직이는 분류', 'lt': '선과 글자 본문', 'own': '계열 전용 본문', 'shared': '공용 본문 모음'}[r]) for r in VAR['order'] + ['more', 'move', 'lt', 'own', 'shared']),
      '<div class="sw"><span>입혀 볼 스타일</span><div class="chips" id="sw" role="group" aria-label="입혀 볼 스타일">%s</div></div>' % ''.join(
          '<button type="button" data-f="%s" aria-pressed="%s">%s</button>' % (s['id'], 'true' if s['id'] == 'B' else 'false', E(s['name'])) for s in STYLES)]
 for r in VAR['order']:
@@ -453,7 +453,7 @@ def ref_body(r, tag=''):
 ref_grid = lambda rs, tag=lambda r: '': '<div class="minis">%s</div>' % ''.join(ref_body(r, tag(r)) for r in rs)
 # 선과 글자 본문: 표지와 한 쌍인 완성 본문(본문만 보기 = ?v=body). 세부 분위기별로
 if LT:
-    B.append('<h2 id="r-lt">선과 글자 본문 <small>%d개 — 그림 없이 선과 글자만. 단정한 › %s</small></h2><p class="note">표지와 한 쌍으로 만든 완성 본문입니다. 스타일을 입혀 바꾸지 않습니다. 짝인 표지는 <a href="concept.html#linetype">컨셉 정하기 · 선과 글자 장표</a>에 있습니다.</p>' % (len(LT), ' · '.join(LT_SUB)))
+    B.append('<h2 id="r-lt">선과 글자 본문 <small>%d개 — 그림 없이 선과 글자만. 단정한 › %s</small></h2><p class="note">표지와 한 쌍으로 만든 완성 본문입니다. 스타일을 입혀 바꾸지 않습니다. 짝인 표지는 <a href="concept.html#linetype">컨셉 정하기 · 표지+본문</a>에 있습니다.</p>' % (len(LT), ' · '.join(LT_SUB)))
     for n in LT_SUB:
         rs = [r for r in LT if r['subtone'] == n]
         if rs: B.append('<h3>%s <small>%s</small></h3><div class="minis">%s</div>' % (E(n), E(next(v['desc'] for v in linetype.SUBS.values() if v['name'] == n)), ''.join(
@@ -462,11 +462,11 @@ if LT:
                 E(r['file']), ver(r), '&v=body' if ver(r) else '?v=body', E(r['body_thumb']), ver(r), E(name(r)), E(name(r)), r['no'], E(re.sub(r'^.*?—\s*', '', r['topic'])[:70]),
                 E(r['file']), ver(r), '&v=body' if ver(r) else '?v=body', E(RS.light(r))) for r in rs)))
 own_n = len({r['no'] for f in RS.FAMS for r in RS.own(f)})
-B.append('<h2 id="r-own">분위기별 본문 <small>%d개 — 그 분위기에서만 어울리는 완성 장표</small></h2><p class="note">위 구성 셋과 달리 스타일을 입혀 바꾸지 않는 완성 장표입니다. 그림을 누르면 원본이 열립니다. AI에게는 <b>가벼운 코드</b> 주소를 주고 "이 장표처럼"이라고 요청하세요. 두 분위기에 어울리는 장표는 양쪽에 다 있습니다.</p>' % own_n)
+B.append('<h2 id="r-own">계열 전용 본문 <small>%d개 — 그 본문 계열(A~H)에서만 어울리는 완성 장표</small></h2><p class="note">위 구성 셋과 달리 스타일을 입혀 바꾸지 않는 완성 장표입니다. 그림을 누르면 원본이 열립니다. AI에게는 <b>가벼운 코드</b> 주소를 주고 "이 장표처럼"이라고 요청하세요. 두 계열에 어울리는 장표는 양쪽에 다 있습니다.</p>' % own_n)
 for f in RS.FAMS:
     rs = RS.sec_sort(RS.own(f))
     if rs: B.append('<h3>%s %s <small>%d개 — %s</small></h3>%s' % (f, E(kit.NAMES[f]), len(rs), E(kit.META[f]['desc']), ref_grid(rs)))
-B.append('<h2 id="r-shared">공용 본문 모음 <small>%d개 — 색 · 글꼴을 변수로 받아 여러 분위기에 갈아 끼우는 장표. 모양별로 묶었고, 맨 앞이 덱 대표</small></h2>' % len(RS.shared))
+B.append('<h2 id="r-shared">공용 본문 모음 <small>%d개 — 색 · 글꼴을 변수로 받아 여러 컨셉에 갈아 끼우는 장표. 모양별로 묶었고, 맨 앞이 덱 대표</small></h2>' % len(RS.shared))
 for sh in RS.SHAPES:
     rs = sorted([r for r in RS.shared if RS.shape(r) == sh], key=lambda r: (r['no'] not in RS.REPS, -r['no']))
     if rs: B.append('<h3>%s <small>%d개</small></h3>%s' % (E(sh), len(rs), ref_grid(rs, lambda r: ('덱 대표 · ' if r['no'] in RS.REPS else '') + RS.SEC_NAME.get(r.get('section'), ''))))
@@ -591,7 +591,7 @@ B = ['<h1>AI에게 맡기기</h1><p class="lead">고르는 것부터 AI에게 �
      '<ol class="aisteps"><li><b>문서 준비</b>계획안 · 강의안 등 발표할 내용</li><li><b>요청문 복사</b>아래 단추 한 번</li><li><b>붙여 넣기</b>AI 대화창에 문서와 함께</li><li><b>구성안 확인</b>장마다 무엇을 넣을지 먼저 받는다</li><li><b>파일 열기</b>받은 .html을 열고 숫자를 원문과 대조</li></ol>',
      '<h2>요청문</h2><div class="acts"><button type="button" class="btn fill" data-copy="reqPick">요청문 복사</button></div><pre class="req" id="reqPick">%s</pre>' % E(REQ_PICK),
      '<h2>디자인을 이미 골랐다면</h2><p class="note"><a href="concept.html">컨셉 정하기</a>에서 덱을 고른 뒤, 그 덱 화면의 <b>이 스타일 적용 요청문 복사</b>를 쓰세요. 고른 디자인을 그대로 적용하게 합니다.</p>',
-     '<h2>알아 둘 점</h2><ul><li>AI가 만든 발표는 열 때 인터넷이 필요합니다(글꼴 · 스타일을 이 사이트에서 불러옵니다). 내려받은 예시 발표는 인터넷 없이 열립니다.</li><li>개인정보(학생 이름 · 사진)는 AI에게 넣지 마세요.</li><li>AI가 주소를 열지 못하면, 스타일 화면의 "파일과 자료"에서 적용 안내(.md)를 내려받아 첨부하세요.</li><li>지금 있는 것: 검증된 스타일 세트 %d개 · 확장 중 %d개 · 표지에서 넓힌 덱 %d벌 · 와우 포인트 %d가지.</li></ul>' % (n_ok, len(STYLES) - n_ok, len(CDECK), len(WOW)),
+     '<h2>알아 둘 점</h2><ul><li>AI가 만든 발표는 열 때 인터넷이 필요합니다(글꼴 · 스타일을 이 사이트에서 불러옵니다). 내려받은 예시 발표는 인터넷 없이 열립니다.</li><li>개인정보(학생 이름 · 사진)는 AI에게 넣지 마세요.</li><li>AI가 주소를 열지 못하면, 스타일 화면의 "파일과 자료"에서 적용 안내(.md)를 내려받아 첨부하세요.</li><li>지금 있는 것: 검증된 스타일 세트 %d개 · 확장 중 %d개 · 완성 덱 %d벌 · 와우 포인트 %d가지.</li></ul>' % (n_ok, len(STYLES) - n_ok, len(CDECK), len(WOW)),
      '<details><summary>제작 정보(개발 · 관리용)</summary><ul><li>AI가 읽는 목록: <a href="catalog.md">catalog.md</a></li><li>작업 기록과 다음 할 일: <a href="docs/worklog.md">docs/worklog.md</a></li><li>분류 기준: <a href="docs/patterns.md">docs/patterns.md</a> · 제작 기준: <a href="docs/criteria.md">docs/criteria.md</a></li><li>참고 장표 모음(기존 장표 전체): <a href="refs.html">refs.html</a> · 스타일 묶음 파일: <a href="kit/index.html">kit/</a></li><li>저장소 구조와 빌드: <a href="https://github.com/szxv7704-dot/design-reference-gallery#readme">README</a></li></ul></details>']
 sizes['ai'] = page('ai.html', 'AI에게 맡기기 — 발표 디자인 라이브러리', '요청문을 복사해 문서와 함께 AI에 붙여 넣으면 디자인을 골라 발표 HTML을 만든다.', 'ai.html', '\n'.join(B))
 

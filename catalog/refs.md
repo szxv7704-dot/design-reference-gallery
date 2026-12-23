@@ -4,9 +4,9 @@
 
 장표 130개를 본문 계열 여덟(덱에 이어 붙이는 목차 · 간지 · 본문 묶음)으로 묶었습니다. 자세한 목록은 계열별 파일에 있습니다. 표지를 고르는 기준은 따로 두 축(분위기 · 표현 방식)이며 https://szxv7704-dot.github.io/design-reference-gallery/catalog.md 의 "표지 분류 — 두 축"에 정의가 있습니다.
 
-따로 묶은 것 — 선과 글자(그림 없이 선과 글자만, 단정한 › 정중한 · 신뢰감 · 약간 귀여운 · 재밌는, 표지 + 본문 8쌍): https://szxv7704-dot.github.io/design-reference-gallery/catalog/linetype.md
+계열 없는 표지 — 표지+본문(선과 글자: 그림 없이 선과 글자만, 단정한 › 정중한 · 신뢰감 · 약간 귀여운 · 재밌는, 표지 + 본문 8쌍): https://szxv7704-dot.github.io/design-reference-gallery/catalog/linetype.md
 
-따로 묶은 것 — 분위기 표지(주제가 아니라 분위기로 고르는 첫 장: 공식적(단정한) · 세련된(경쾌한) · 다정한(감성적인) · 힘찬(경쾌한) · 감동(감성적인) · 기대감(몰입감 있는) · 참여형(경쾌한) · 체계적(단정한), 표지 8개): https://szxv7704-dot.github.io/design-reference-gallery/catalog/moodcover.md
+계열 없는 표지 — 표지만(주제가 아니라 분위기로 고르는 첫 장: 공식적(단정한) · 세련된(경쾌한) · 다정한(감성적인) · 힘찬(경쾌한) · 감동(감성적인) · 기대감(몰입감 있는) · 참여형(경쾌한) · 체계적(단정한), 표지 8개): https://szxv7704-dot.github.io/design-reference-gallery/catalog/moodcover.md
 
 | 계열 | 겉모습 | 표지 | 목차·간지·맺음 | 전용 본문 | 자세한 목록 |
 |---|---|---|---|---|---|
