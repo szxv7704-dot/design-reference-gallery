@@ -503,12 +503,13 @@
 - 생중계 대비: 미색 바탕 + 먹색 글자, 사진 위 글은 먹색 띠에만. 1920 기준 본문 24px 이상 · 제목 60px 이상. 한글이 고정폭 글꼴(IBM Plex Mono)로 떨어지지 않게 머리말 · 이름표는 Pretendard, 날짜 숫자만 고정폭(`--f-mono`에 Pretendard 대체 글꼴).
 - 두 축: `data/axes.json` decks 에 142 = 단정한 › 신뢰감 · 사진·오브젝트. `data/axes.json`의 decks 에 넣어 컨셉 정하기 한 목록(완성 덱)에 함께 섞인다. catalog 항목에도 두 축을 적게 `site.py`를 고침(두 축 값이 있는 덱만).
 
-검증: `build.py 142` · `light.py 142` · `triage.py` · `site.py` · `gallery.py` 통과, `axes.py` 문제 없음. 스크립트 문법(`node --check`), jsdom으로 넘김 9장 · 자리 목록 · 사진 넣기/비우기 · 복사 코드 확인. **이 환경은 Playwright 크롬 내려받기가 막혀 있어** 화면은 WeasyPrint로 9장을 정지 그림으로 그려 배치 · 넘침을 봤고(keep-all · text-wrap 은 WeasyPrint가 못 그려 줄바꿈은 크롬과 다름), 실제 글꼴로 글줄 폭을 재어 넘치는 글이 없음을 확인했다. **썸네일 `thumbs/142.jpg`는 화면 캡처가 아니라 표지 CSS 값으로 Python(PIL)에서 그린 것.**
-하지 못한 것: `node scripts/check.js refs 142`(넘침 · 바깥 연결 · 움직임 줄이기), 크롬에서 눈으로 보기, 실제 사진을 넣었을 때 모습.
+검증: `build.py 142` · `light.py 142` · `triage.py` · `site.py` · `gallery.py` 통과, `axes.py` 문제 없음. 스크립트 문법(`node --check`), jsdom으로 넘김 9장 · 자리 목록 · 사진 넣기/비우기 · 복사 코드 확인. **이 환경은 Playwright 크롬 내려받기가 막혀 있어** 화면은 WeasyPrint로 9장을 정지 그림으로 그려 배치 · 넘침을 봤고(keep-all · text-wrap 은 WeasyPrint가 못 그려 줄바꿈은 크롬과 다름), 실제 글꼴로 글줄 폭을 재어 넘치는 글이 없음을 확인했다. 처음 썸네일은 PIL로 그렸다가, 공개 뒤 이 프로젝트의 원격 크롬으로 공개 페이지를 열어 9장을 한 장씩 넘겨 보고 표지 캡처로 바꿨다(640 × 360).
+- **공개 뒤 크롬에서 찾아 고친 것**: 페이지 틀 CSS(`.pg h2`의 Gothic A1 · flex, `.meta` · `.key`의 작은 글자 · 격자)가 장표 안 같은 이름에 번져 표지 제목이 넉 줄로 깨지고 기관 줄 · 첫 수치가 작아짐 → 장표 클래스 이름을 `.byline` · `.hero`로 바꾸고 `.ps142 h2,h3`를 되돌림. 손으로 쓴 덱에서 페이지 틀 클래스 이름(meta · key · grp · raw · rels · panel · two)을 피할 것. 그 밖에 #7 인용이 제목에 붙던 간격, #6 모서리 표시가 띠 위로 삐죽 나온 것, #9 '다음 단계'가 고정폭 글꼴로 벌어진 것, #2 수치 설명 줄바꿈.
+하지 못한 것: `node scripts/check.js refs 142`(바깥 연결 · 움직임 줄이기 자동 검사), 실제 사진을 넣었을 때 모습.
 
 ## 다음 시작점
 
-- (새) 현장 사진 기록 #142: 브라우저가 있는 PC에서 `node scripts/thumb.js refs/142.html thumbs/142.jpg` 로 썸네일을 다시 찍고(지금 것은 PIL로 그린 것) `node scripts/check.js refs 142`. 썸네일을 바꾸면 rounds.json 의 v 를 다시 계산. 사용자가 실제 사진(사람 얼굴 없는 것)을 주면 예시로 넣은 판을 따로 둘 수 있다.
+- (새) 현장 사진 기록 #142: 브라우저가 있는 PC에서 `node scripts/check.js refs 142`(크롬 눈 확인 · 썸네일은 끝냄). 사용자가 실제 사진(사람 얼굴 없는 것)을 주면 예시로 넣은 판을 따로 둘 수 있다.
 
 - (새) 보강 방향 1번 답하는 장표 셋부터(스물여덟 번째 실행 참고). 분위기 표지는 더 필요한 분위기를 말하면 번호를 이어서 더한다.
 
