@@ -2,7 +2,7 @@
 
 > 디자인 레퍼런스(https://szxv7704-dot.github.io/design-reference-gallery/)의 장표 목록입니다. 모든 기관명 · 수치는 가상 예시입니다. **코드**는 글꼴 · 그림을 박지 않은 가벼운 판, **원본**은 인터넷 없이 도는 완성본입니다. `scripts/site.py`가 만든 파일입니다.
 
-장표 122개를 분위기 여덟으로 묶었습니다. 자세한 목록은 분위기별 파일에 있습니다.
+장표 122개를 본문 계열 여덟(덱에 이어 붙이는 목차 · 간지 · 본문 묶음)으로 묶었습니다. 자세한 목록은 계열별 파일에 있습니다. 표지를 고르는 기준은 따로 두 축(분위기 · 표현 방식)이며 https://szxv7704-dot.github.io/design-reference-gallery/catalog.md 의 "표지 분류 — 두 축"에 정의가 있습니다.
 
 따로 묶은 것 — 선과 글자(그림 없이 선과 글자만, 단정한 › 정중한 · 신뢰감 · 약간 귀여운 · 재밌는, 표지 + 본문 8쌍): https://szxv7704-dot.github.io/design-reference-gallery/catalog/linetype.md
 
@@ -21,7 +21,7 @@
 공용 본문은 색 · 글꼴을 변수(`--ds-*`)로 받아 여러 분위기에 갈아 끼웁니다. 덱에는 모양마다 하나씩 고른 대표(#80 #118 #120 #111 #85 #119 #121 #76 #84 #113 #86 #79)가 들어갑니다.
 
 - 공용 본문(모양별): https://szxv7704-dot.github.io/design-reference-gallery/catalog/body.md
-- 그 밖(발표 틀 · 인쇄 · 홍보물 · 분위기 없는 것): https://szxv7704-dot.github.io/design-reference-gallery/catalog/etc.md
+- 그 밖(발표 틀 · 인쇄 · 홍보물 · 계열 없는 것): https://szxv7704-dot.github.io/design-reference-gallery/catalog/etc.md
 - 표지별 덱 넘겨 보기: https://szxv7704-dot.github.io/design-reference-gallery/deck.html?cover=17 (장표만: `light/번호.html?slide=c17` — 그 표지의 색 · 글꼴을 입힌 본문)
 
 - 아이콘 세트(이름 목록): https://szxv7704-dot.github.io/design-reference-gallery/catalog/icons.md · 열어 보기 https://szxv7704-dot.github.io/design-reference-gallery/icons/icons.html
