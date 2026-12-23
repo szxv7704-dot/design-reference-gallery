@@ -159,7 +159,7 @@ def page(m):
       <div><b>글꼴</b>%(fonts_desc)s. 이 페이지는 쓰인 글자만 내장</div>
       <div><b>세부 분위기</b>단정한 › %(subname)s — %(subdesc)s</div>
       <div><b>난이도</b>%(diff)s</div>
-      <div><b>짝</b>같은 세부 분위기의 다른 한 쌍: %(pair)s · 묶음 전체는 컨셉 정하기의 '선과 글자 장표'</div>
+      <div><b>짝</b>같은 세부 분위기의 다른 한 쌍: %(pair)s · 묶음 전체는 컨셉 정하기의 표현 방식 '선과 글자'</div>
     </div>
   </section>
 </main>

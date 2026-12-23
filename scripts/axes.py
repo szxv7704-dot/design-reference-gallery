@@ -10,20 +10,21 @@ MOODS = D['mood']['values']          # {분위기: {desc, subs: {세부: 설명}
 FORMS = D['form']['values']          # {표현 방식: 설명}
 MOOD_ORDER = list(MOODS)
 FORM_ORDER = list(FORMS)
+SCOPES = D['scope']['values']        # {갖춘 범위: 설명} — 분류 축이 아니라 카드에 붙이는 표시
 SUB_ORDER = [s for m in MOODS.values() for s in m['subs']]
 
 def of_style(sid): return D['styles'].get(sid)
-def of(no): return D['covers'].get(str(no))
+def of(no): return D['covers'].get(str(no)) or D['decks'].get(str(no))
 def label(a): return '%s › %s · %s' % (a['mood'], a['sub'], a['form']) if a else ''
 
 def problems(nos=None):
     out = []
-    for key, a in list(D['styles'].items()) + list(D['covers'].items()):
+    for key, a in list(D['styles'].items()) + list(D['covers'].items()) + list(D['decks'].items()):
         if a.get('mood') not in MOODS: out.append('%s: 분위기 "%s" 가 정의에 없음' % (key, a.get('mood')))
         elif a.get('sub') not in MOODS[a['mood']]['subs']: out.append('%s: 세부 분위기 "%s" 가 %s 아래에 없음' % (key, a.get('sub'), a['mood']))
         if a.get('form') not in FORMS: out.append('%s: 표현 방식 "%s" 가 정의에 없음' % (key, a.get('form')))
     for no in nos or []:
-        if str(no) not in D['covers']: out.append('#%s: 두 축 값이 없음(data/axes.json covers 에 넣을 것)' % no)
+        if not of(no): out.append('#%s: 두 축 값이 없음(data/axes.json covers 에 넣을 것)' % no)
     return out
 
 if __name__ == '__main__':

@@ -15,7 +15,7 @@
 | `type.html` · `data/type.json` · `type/type.css` · `type/type.js` | **제목 글자 고르기**: 표지 제목 글자 스타일 27가지(애시드 그래픽 ~ 엠보싱). 화면은 `gallery.py`가 `data/type.json`에서 만들고, 견본은 **손으로 쓴** `type/type.css` · `type/type.js`가 그 자리에서 그린다(썸네일 없음). 25개는 글꼴 + CSS라 입력칸의 글자로 바뀌고, 아르데코 · 블랙레터는 맞는 한글 글꼴이 없어 ㄱ · ㄴ · ㄷ · ㅏ를 SVG로 그린 '가나다 전용'. 발표자료 고르기의 두 번째 카드 그림도 같은 견본 |
 | `wow/parade.js` · `wow/parade.html` | **손으로 쓴 파일**(만들기 스크립트 없음). 39 뒷장 행렬을 완성 덱에 한 줄로 넣는 스크립트와, 그것을 덱 키트 예시 덱(A~L)에 넣어 보는 화면 |
 | `kit/` | 스타일 파일: 공용 부품(`parts.css`) · 스타일 CSS(`{ID}.css`) · 디자인 규칙(`{ID}.design.md`) · 10장 예시(`{ID}-set.html`) · 구성 모음(`{ID}-var.html`) · 다른 주제 시험(`{ID}-set2.html`) · AI 적용 안내(`{ID}.md`) · 배포 CSS(`v1/`) |
-| `covers/` | 표지에서 넓힌 10장 덱 29벌(`scripts/covers.py`. 표지마다 색 · 글꼴은 `data/covers.json`): `{번호}.html` · `{번호}.css` · 썸네일 |
+| `covers/` | 완성 덱 가운데 표지에서 넓힌 10장 덱 29벌(`scripts/covers.py`. 표지마다 색 · 글꼴은 `data/covers.json`): `{번호}.html` · `{번호}.css` · 썸네일 |
 | `src/flows/` | 예시 발표의 원본(스타일 공용): `var.html`(구성 모음 — 역할마다 배치가 다른 구성 셋. 10장 예시는 여기서 스타일마다 다른 조합을 골라 만든다, `data/variants.json`) · `set2.html`(다른 주제) · `plan.html` · `share.html` |
 | `refs.html` · `deck.html` · `catalog/` · `light/` · `data/covers.json` | 참고 장표 모음(기존 장표 118개 · 아이콘) · 표지별 미리보기 · 참고 목록 · 가벼운 코드. `scripts/site.py` · `scripts/light.py`가 만든다. 참고 장표를 나누는 기준(분위기 전용 본문 · 공용 본문 · 덱 대표)은 `scripts/refsel.py` 하나에 두고 `site.py` · `gallery.py`(본문 지정하기)가 같이 쓴다 |
 | `refs/NN.html` · `thumbs/NN.jpg` · `data/rounds.json` | 참고 장표 원본 · 썸네일 · 목록 |
@@ -93,7 +93,7 @@ python3 scripts/moodcover.py --all     # 원본 → refs · light · 썸네일 �
   - `modules`: 장표 안 모듈 1~3개(셰브런 단계, 현안→해결 표, 위계도, 방사형, 순환, 깔때기, 매트릭스, 비교 VS, 카드 묶음, 수치 타일, 막대, 선, 도넛, 표, 타임라인, 간트, 지도)
   - `kind` **정형 유형**(새 장표는 이것을 적는다): 사업 개요 · 추진 체계 · 추진 경과 · 주요 추진 내용 · 핵심 성과 · 목표 대비 달성 · 전년 대비·비교 · 추이 · 구성비 · 참여 분포 · 우수 사례 · 참여자 목소리 · 만족도 · 전후 비교 · 시사점·과제 · 향후 계획 · 단계·절차 · 요약표 · 자주 묻는 질문. 없으면 `info_type`에서 옮겨 센다(docs/criteria.md 3). 갤러리 '무엇을 보여 주나'가 이것이다.
   - `section`: (옛 기준) 계획안 속 위치. 갤러리에서는 더 쓰지 않는다.
-- 화면 옮기기: `show_in: "concept"` — 표지부터 본문까지 통째로 만든 발표 덱(예: #122 칠판). 인쇄 · 홍보물 화면의 '특수 발표 틀' 대신 **컨셉 정하기의 '한 벌로 만든 덱'**에 싣는다.
+- 화면 옮기기: `show_in: "concept"` — 표지부터 본문까지 통째로 만든 발표 덱(예: #122 칠판). 인쇄 · 홍보물 화면의 '특수 발표 틀' 대신 **컨셉 정하기의 '완성 덱'**에 싣는다. 두 축 값은 `data/axes.json`의 `decks`에 적는다.
 - 숨기기: `hidden: true` · `hide_reason` — 제작 기준에 걸린 장표. 파일은 남기고 목록에서만 뺀다.
   - `texture`: 평면 / 약한 입체 / 재질, `deck_ok`·`deck_note`: 덱에 넣으면 안 되는 요소와 그 이유
 - 인쇄·홍보물

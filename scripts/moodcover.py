@@ -123,7 +123,7 @@ def page(m):
       <div><b>글꼴</b>%(fonts_desc)s. 이 페이지는 쓰인 글자만 내장</div>
       <div><b>분위기</b>%(mood)s › %(tag)s — %(mooddesc)s</div>
       <div><b>난이도</b>%(diff)s</div>
-      <div><b>같은 분위기</b>%(same)s · 묶음 전체는 컨셉 정하기의 '분위기 표지'</div>
+      <div><b>같은 분위기</b>%(same)s · 묶음 전체는 컨셉 정하기의 갖춘 범위 '표지'</div>
     </div>
   </section>
 </main>
