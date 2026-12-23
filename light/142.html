@@ -1,0 +1,572 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>레퍼런스 #142 현장 사진 기록</title>
+<style>
+/* 글꼴: 갤러리 저장소의 SIL OFL 글꼴을 주소로 불러온다 */
+@font-face{font-family:"Gothic A1";font-weight:800;font-display:swap;src:url("../fonts/GothicA1-800.woff2") format("woff2")}
+@font-face{font-family:"IBM Plex Mono";font-weight:500;font-display:swap;src:url("../fonts/IBMPlexMono-500.woff2") format("woff2")}
+@font-face{font-family:"IBM Plex Mono";font-weight:600;font-display:swap;src:url("../fonts/IBMPlexMono-600.woff2") format("woff2")}
+@font-face{font-family:"IBM Plex Sans KR";font-weight:400;font-display:swap;src:url("../fonts/IBMPlexSansKR-400.woff2") format("woff2")}
+@font-face{font-family:"IBM Plex Sans KR";font-weight:600;font-display:swap;src:url("../fonts/IBMPlexSansKR-600.woff2") format("woff2")}
+@font-face{font-family:"Pretendard";font-weight:500;font-display:swap;src:url("../fonts/Pretendard-500.woff2") format("woff2")}
+@font-face{font-family:"Pretendard";font-weight:700;font-display:swap;src:url("../fonts/Pretendard-700.woff2") format("woff2")}
+@font-face{font-family:"Pretendard";font-weight:800;font-display:swap;src:url("../fonts/Pretendard-800.woff2") format("woff2")}
+
+/* 페이지 틀: 장표가 맨 위 주인공, 아래로 설명 칸이 차례로. 왼쪽 정렬 한 줄 기준 */
+:root{
+  --pg-bg:#EEF1F5; --pg-panel:#FFFFFF; --pg-ink:#17213A; --pg-sub:#596379; --pg-line:#D3D9E2;
+  --pg-accent:#2D4D85; --pg-code-bg:#141B2B; --pg-code-ink:#DCE3EF;
+  --pg-l1:#1B2E57; --pg-l2:#2D4D85; --pg-l3:#5474AB;
+  --pg-font:"IBM Plex Sans KR","Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --pg-head:"Gothic A1","Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --pg-mono:"IBM Plex Mono","SFMono-Regular",Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --pg-bg:#111827; --pg-panel:#1A2336; --pg-ink:#E6EBF3; --pg-sub:#A4AEC2; --pg-line:#2E3A52;
+  --pg-accent:#9DB6E6; --pg-code-bg:#0B111D; --pg-code-ink:#DCE3EF;
+  --pg-l1:#C9D6F0; --pg-l2:#9DB6E6; --pg-l3:#7C98CC; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --pg-bg:#111827; --pg-panel:#1A2336; --pg-ink:#E6EBF3; --pg-sub:#A4AEC2; --pg-line:#2E3A52;
+  --pg-accent:#9DB6E6; --pg-code-bg:#0B111D; --pg-code-ink:#DCE3EF;
+  --pg-l1:#C9D6F0; --pg-l2:#9DB6E6; --pg-l3:#7C98CC; color-scheme:dark}
+body{background:var(--pg-bg);color:var(--pg-ink);font-family:var(--pg-font);font-size:15px;line-height:1.65}
+.pg{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 64px;display:grid;gap:40px}
+.pg > *{min-width:0}
+.pg-top{display:grid;gap:6px}
+.pg-kicker{font-family:var(--pg-mono);font-size:12px;letter-spacing:.14em;color:var(--pg-sub)}
+.pg h1{font-family:var(--pg-head);font-weight:800;font-size:clamp(24px,3.4vw,34px);line-height:1.25;margin:0;text-wrap:balance}
+.pg-lead{margin:0;color:var(--pg-sub);max-width:68ch}
+.pg h2{font-family:var(--pg-head);font-weight:800;font-size:20px;margin:0 0 14px;display:flex;gap:10px;align-items:baseline}
+.pg h2 small{font-family:var(--pg-mono);font-size:12px;font-weight:500;color:var(--pg-sub);letter-spacing:.08em}
+.pg h3{font-size:15px;margin:18px 0 6px;font-weight:700}
+.pg p{margin:0 0 10px;max-width:72ch}
+.pg a{color:var(--pg-accent)}
+.stage{display:grid;gap:12px}
+.stage-frame{border:1px solid var(--pg-line);background:var(--pg-panel);padding:10px;border-radius:6px;overflow-x:auto}
+.stage-hint{display:none;font-size:12px;color:var(--pg-sub);margin:0}
+.pick{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pick span{font-size:13px;color:var(--pg-sub);margin-right:4px}
+.btn{font:inherit;font-size:13px;padding:6px 12px;border:1px solid var(--pg-line);background:var(--pg-panel);color:var(--pg-ink);border-radius:4px;cursor:pointer}
+.btn[aria-pressed="true"]{border-color:var(--pg-accent);box-shadow:inset 0 0 0 1px var(--pg-accent);font-weight:700}
+.btn:focus-visible{outline:2px solid var(--pg-accent);outline-offset:2px}
+.pick .btn-replay{margin-left:auto}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.two > *{min-width:0}
+.panel{background:var(--pg-panel);border:1px solid var(--pg-line);border-radius:6px;padding:20px}
+.raw{font-size:15px;line-height:2.1}
+.raw mark{background:none;color:inherit;padding-bottom:1px}
+.raw mark::after{content:attr(data-n);font-family:var(--pg-mono);font-size:11px;font-weight:600;vertical-align:super;margin-left:2px}
+.raw .o{border-bottom:2px dotted var(--pg-l3)}.raw .o::after{color:var(--pg-l3)}
+.raw .g{border-bottom:2px solid var(--pg-l3)}.raw .g::after{color:var(--pg-l3)}
+.raw .f{border-bottom:2px dashed var(--pg-l2)}.raw .f::after{color:var(--pg-l2)}
+.raw .k{border-bottom:4px double var(--pg-l1)}.raw .k::after{color:var(--pg-l1)}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--pg-sub);margin:10px 0 0}
+.key i{font-style:normal;display:inline-block;width:26px;height:9px;vertical-align:1px;margin-right:6px}
+.key .ko{border-bottom:2px dotted var(--pg-l3)}.key .kg{border-bottom:2px solid var(--pg-l3)}.key .kf{border-bottom:2px dashed var(--pg-l2)}.key .kk{border-bottom:4px double var(--pg-l1)}
+.grp{display:grid;gap:12px;margin:0;padding:0;list-style:none}
+.grp li{display:grid;grid-template-columns:62px 1fr;gap:10px;align-items:start}
+.grp .n{font-family:var(--pg-mono);font-weight:600;font-size:12px;height:26px;padding:0 4px;display:grid;place-items:center;border-radius:4px;border:1.5px solid var(--pg-l3);color:var(--pg-l2)}
+.grp .n1{background:var(--pg-l1);border-color:var(--pg-l1);color:var(--pg-panel)}
+.grp .n2{border-color:var(--pg-l2);border-width:2px}
+.grp b{display:block}
+.grp em{font-style:normal;color:var(--pg-sub);font-size:14px}
+.grp-h{font-family:var(--pg-mono);font-size:12px;letter-spacing:.1em;color:var(--pg-sub);margin:0 0 8px}
+.rels{margin:16px 0 0;padding:14px 0 0;border-top:1px solid var(--pg-line);display:grid;gap:6px;font-size:14px}
+.rels div{display:grid;grid-template-columns:120px 1fr;gap:10px}
+.rels .k{font-family:var(--pg-mono);font-size:12px;color:var(--pg-sub);padding-top:2px}
+.code{background:var(--pg-code-bg);color:var(--pg-code-ink);font-family:var(--pg-mono);font-size:12.5px;line-height:1.55;max-height:520px;overflow:auto;padding:18px;border-radius:6px;margin:0;white-space:pre}
+.code-bar{display:flex;gap:10px;align-items:center;margin-bottom:8px}
+.code-bar .msg{font-size:13px;color:var(--pg-sub)}
+.pg code{font-family:var(--pg-mono);font-size:.9em}
+ol.steps,ul.plain{margin:0;padding-left:20px;display:grid;gap:4px;max-width:78ch}
+.tbl-wrap{overflow-x:auto}
+table.spec{border-collapse:collapse;width:100%;font-size:13px;min-width:640px}
+.spec th,.spec td{border-bottom:1px solid var(--pg-line);padding:7px 8px;text-align:left;vertical-align:middle}
+.spec th{font-weight:700;color:var(--pg-sub);font-size:12px}
+.spec td code{font-family:var(--pg-mono);font-size:12px}
+.sw{display:inline-block;width:12px;height:12px;border-radius:2px;border:1px solid var(--pg-line);vertical-align:-1px;margin-right:6px}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:16px}
+.meta div{border-top:1px solid var(--pg-line);padding-top:8px;font-size:14px}
+.meta b{display:block;font-size:12px;color:var(--pg-sub);font-weight:600}
+@media (max-width:760px){
+  .two{grid-template-columns:1fr}.pick .btn-replay{margin-left:0}.rels div{grid-template-columns:1fr;gap:0}
+  .stage-frame [data-slide]{min-width:880px}.stage-hint{display:block}
+}
+
+.cover-note{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.cover-note > div{background:var(--pg-panel);border:1px solid var(--pg-line);border-radius:6px;padding:16px 18px}
+.cover-note b{display:block;font-family:var(--pg-head);font-size:15px;margin-bottom:6px}
+.cover-note p{margin:0;font-size:14px;color:var(--pg-sub)}
+table.keys{border-collapse:collapse;font-size:14px;margin-top:6px}
+.keys td{border-bottom:1px solid var(--pg-line);padding:7px 14px 7px 0}
+.keys kbd{font-family:var(--pg-mono);font-size:12px;border:1px solid var(--pg-line);border-bottom-width:2px;border-radius:4px;padding:1px 6px;background:var(--pg-panel)}
+@media (max-width:760px){.cover-note{grid-template-columns:1fr}.stage-frame .ps142{min-width:880px}}
+.pick .now{font-family:var(--pg-mono);font-size:13px;color:var(--pg-sub);margin:0 4px}
+.pick label.btn{display:inline-block}
+.slotlist{margin:0;min-height:1.6em;font-size:13px;color:var(--pg-sub)}
+.stage-frame.phone{max-width:420px}
+.stage-frame.phone [data-slide]{min-width:0}
+.panel.warn{border-left:4px solid #C8401A}
+.panel .plain li{margin-bottom:4px}
+</style>
+<style id="ps142-css">
+/* 발표 틀 '현장 사진 기록' — 접두어 ps142 / 기관이 직접 찍은 사진 + 촬영일 · 장소 · 한 줄 설명 캡션으로 짜는 연수 · 성과 보고 덱 9장
+   사진 자리(.ph)는 비어 있는 틀이다. 안에 <img src="사진.jpg" alt="설명">을 넣으면 사진으로 바뀐다. 바꿔 끼울 자리는 모두 data-slot 이 달려 있다. */
+.ps142{
+  --paper:#F7F6F2; --ink:#16181D; --sub:#474B54; --line:#CFCBC1; --mark:#C8401A; --mark-soft:#F3DDD3;
+  --ph:#DAD7CF; --ph-ink:#4F4C45; --band:#16181D; --band-ink:#FFFFFF;
+  --f-sans:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --f-mono:"IBM Plex Mono","Pretendard",Consolas,"Malgun Gothic",monospace;
+  position:relative;width:100%;max-width:100%;aspect-ratio:16/9;overflow:hidden;background:var(--paper);
+  cursor:pointer;user-select:none;-webkit-user-select:none;
+  font-family:var(--f-sans);color:var(--ink);word-break:keep-all;line-height:1.3;letter-spacing:-.01em
+}
+.ps142:fullscreen{aspect-ratio:auto;width:100vw;height:100vh;background:#000}
+.ps142 *{box-sizing:border-box}
+.ps142 p,.ps142 h2,.ps142 h3,.ps142 figure,.ps142 dl,.ps142 dd,.ps142 blockquote{margin:0;max-width:none}
+/* 1920 × 1080 무대를 틀 크기에 맞춰 줄인다(스크립트가 scale 을 넣음) */
+.ps142-stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;background:var(--paper)}
+.ps142-slide{position:absolute;inset:0;overflow:hidden;display:none;background:var(--paper)}
+.ps142-slide.on{display:block}
+
+/* ── 사진 자리: 회색 면 + 모서리 재단 표시 + 무엇을 넣을지 적은 이름표. 안에 img 가 들어오면 이름표는 숨는다 ── */
+.ps142 .ph{position:absolute;overflow:hidden;background:var(--ph);
+  background-image:repeating-linear-gradient(135deg,rgba(0,0,0,.035) 0 2px,transparent 2px 22px)}
+.ps142 .ph::before,.ps142 .ph::after{content:"";position:absolute;width:44px;height:44px;border:3px solid rgba(22,24,29,.28);pointer-events:none}
+.ps142 .ph::before{left:22px;top:22px;border-right:0;border-bottom:0}
+.ps142 .ph::after{right:22px;bottom:22px;border-left:0;border-top:0}
+.ps142 .ph > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.ps142 .ph-label{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;color:var(--ph-ink);width:80%}
+.ps142 .ph-label b{display:block;font-size:34px;font-weight:700;letter-spacing:-.01em}
+.ps142 .ph-label span{display:block;margin-top:8px;font-size:24px;font-weight:500;letter-spacing:0}
+.ps142 .ph.has::before,.ps142 .ph.has::after,.ps142 .ph.has .ph-label,.ps142 .ph:has(> img)::before,.ps142 .ph:has(> img)::after,.ps142 .ph:has(> img) .ph-label{display:none}
+
+/* ── 캡션: 촬영일 · 장소 · 한 줄 설명. 날짜 앞의 주황 네모가 '기록'의 표시 ── */
+.ps142 time{font-family:var(--f-mono);font-weight:500;letter-spacing:0}
+.ps142 .stamp{display:inline-flex;align-items:center;gap:14px;font-family:var(--f-mono);font-size:28px;font-weight:500;letter-spacing:0;color:var(--ink)}
+.ps142 .stamp::before{content:"";width:18px;height:18px;background:var(--mark);flex:none}
+.ps142 .band{position:absolute;background:var(--band);color:var(--band-ink);display:flex;align-items:center;gap:22px;padding:0 30px;font-size:28px;font-weight:500;white-space:nowrap}
+.ps142 .band time{font-size:28px}
+.ps142 .band time::before{content:"";display:inline-block;width:16px;height:16px;background:var(--mark);margin-right:14px;vertical-align:1px}
+.ps142 .band .sep{opacity:.55}
+
+/* ── 공용 머리 · 바닥 ── */
+.ps142 .kick{position:absolute;left:96px;top:84px;font-size:26px;font-weight:700;letter-spacing:.02em;color:var(--mark)}
+.ps142 .ttl{position:absolute;left:96px;top:132px;width:1728px;font-size:60px;font-weight:800;line-height:1.22;letter-spacing:-.025em;text-wrap:balance}
+.ps142 .foot{position:absolute;left:0;right:0;bottom:0;height:72px;border-top:2px solid var(--ink);display:flex;align-items:center;justify-content:space-between;padding:0 96px;font-size:24px;font-weight:500;color:var(--sub)}
+.ps142 .foot span{white-space:nowrap}
+.ps142 .foot b{font-family:var(--f-mono);font-weight:600;color:var(--ink)}
+.ps142-pager{display:none}
+
+/* 1. 표지 */
+.ps142 .s1 .ph{left:0;top:0;width:1104px;height:1080px}
+.ps142 .s1 .band{left:0;bottom:0;width:1104px;height:84px}
+.ps142 .s1 .side{position:absolute;left:1104px;top:0;width:816px;height:1080px;padding:96px 72px 84px 72px;display:flex;flex-direction:column}
+.ps142 .s1 .k{font-size:28px;font-weight:700;color:var(--mark);letter-spacing:.02em}
+.ps142 .s1 h2{margin-top:36px;font-size:84px;font-weight:800;line-height:1.16;letter-spacing:-.035em}
+.ps142 .s1 .lede{margin-top:36px;font-size:32px;font-weight:500;line-height:1.45;color:var(--sub)}
+.ps142 .s1 .meta{margin-top:auto;border-top:2px solid var(--ink);padding-top:28px;display:grid;gap:10px;font-size:30px;font-weight:500}
+.ps142 .s1 .meta b{font-weight:700}
+
+/* 2. 한눈에(결론 먼저) */
+.ps142 .s2 .ttl{width:1040px}
+.ps142 .s2 .nums{position:absolute;left:96px;top:420px;width:1040px;display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.ps142 .s2 .num{border-top:6px solid var(--ink);padding-top:22px}
+.ps142 .s2 .num b{display:block;font-size:104px;font-weight:800;line-height:1;letter-spacing:-.04em}
+.ps142 .s2 .num b small{font-size:48px;margin-left:4px;letter-spacing:0}
+.ps142 .s2 .num span{display:block;margin-top:16px;font-size:30px;font-weight:500;line-height:1.35;color:var(--sub)}
+.ps142 .s2 .num.key b{color:var(--mark)}
+.ps142 .s2 .note{position:absolute;left:96px;top:820px;width:1040px;font-size:26px;color:var(--sub)}
+.ps142 .s2 .ph{left:1224px;top:96px;width:600px;height:704px}
+.ps142 .s2 .cap{position:absolute;left:1224px;top:824px;width:600px;display:grid;gap:6px}
+.ps142 .s2 .cap p{font-size:28px;font-weight:700;line-height:1.35}
+
+/* 3. 사진 한 장 · 메시지 하나 */
+.ps142 .s3 .ph{left:96px;top:96px;width:1232px;height:840px}
+.ps142 .s3 .side{position:absolute;left:1392px;top:96px;width:432px;height:840px;display:flex;flex-direction:column}
+.ps142 .s3 .no{font-size:28px;font-weight:700;color:var(--mark)}
+.ps142 .s3 h2{margin-top:20px;font-size:52px;font-weight:800;line-height:1.22;letter-spacing:-.03em}
+.ps142 .s3 .why{margin-top:28px;font-size:30px;font-weight:500;line-height:1.5;color:var(--sub)}
+.ps142 .s3 dl{margin-top:auto;border-top:2px solid var(--ink);display:grid;grid-template-columns:auto 1fr;gap:14px 20px;padding-top:24px;font-size:28px}
+.ps142 .s3 dt{font-weight:700;white-space:nowrap}
+.ps142 .s3 dd{font-weight:500}
+
+/* 4. 전후 비교 */
+.ps142 .s4 .pair{position:absolute;left:96px;top:268px;width:1728px;display:grid;grid-template-columns:1fr 1fr;gap:64px}
+.ps142 .s4 .pair figure{position:relative}
+.ps142 .s4 .lab{display:flex;align-items:center;gap:20px;height:52px}
+.ps142 .s4 .lab b{display:inline-grid;place-items:center;height:52px;padding:0 22px;font-size:30px;font-weight:800;background:var(--ink);color:#fff}
+.ps142 .s4 .after .lab b{background:var(--mark)}
+.ps142 .s4 .lab time{font-size:32px}
+.ps142 .s4 .ph{position:relative;margin-top:20px;width:832px;height:520px}
+.ps142 .s4 figcaption{margin-top:20px;font-size:30px;font-weight:700;line-height:1.35}
+.ps142 .s4 .tip{position:absolute;left:96px;top:950px;width:1728px;font-size:24px;color:var(--sub)}
+
+/* 5. 과정 기록 */
+.ps142 .s5 .line{position:absolute;left:96px;top:330px;width:1728px;height:4px;background:var(--ink)}
+.ps142 .s5 .steps{position:absolute;left:96px;top:276px;width:1728px;display:grid;grid-template-columns:repeat(4,1fr);gap:40px}
+.ps142 .s5 .step time{display:block;height:40px;font-size:28px;font-weight:600}
+.ps142 .s5 .step i{display:block;width:28px;height:28px;margin:6px 0 24px;background:var(--mark);border:5px solid var(--paper);outline:3px solid var(--mark)}
+.ps142 .s5 .ph{position:relative;width:402px;height:360px}
+.ps142 .s5 h3{margin-top:22px;font-size:36px;font-weight:800;letter-spacing:-.02em}
+.ps142 .s5 .step p{margin-top:10px;font-size:26px;font-weight:500;line-height:1.45;color:var(--sub)}
+.ps142 .s5 .step h3 span{font-family:var(--f-mono);font-weight:600;color:var(--mark);margin-right:12px}
+
+/* 6. 현장 스케치(여섯 장) */
+.ps142 .s6 .grid{position:absolute;left:96px;top:276px;width:1728px;height:696px;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr;gap:28px}
+.ps142 .s6 figure{position:relative;overflow:hidden}
+.ps142 .s6 .ph{position:absolute;inset:0;width:auto;height:auto}
+.ps142 .s6 .ph-label b{font-size:28px}
+.ps142 .s6 .band{left:0;right:0;bottom:0;height:60px;padding:0 20px;gap:14px;font-size:26px}
+.ps142 .s6 .band .n{font-family:var(--f-mono);font-weight:600;color:#FFB59A}
+.ps142 .s6 .band time{font-size:24px;margin-left:auto}
+.ps142 .s6 .band time::before{display:none}
+
+/* 7. 참여자 목소리 */
+.ps142 .s7 .ph{left:96px;top:96px;width:640px;height:812px}
+.ps142 .s7 .cap{position:absolute;left:96px;top:930px;width:640px}
+.ps142 .s7 .kick{left:832px}
+.ps142 .s7 .ttl{left:832px;width:992px}
+.ps142 .s7 .quotes{position:absolute;left:832px;top:300px;width:992px;display:grid;gap:56px}
+.ps142 .s7 blockquote{border-left:8px solid var(--mark);padding-left:36px}
+.ps142 .s7 blockquote p{text-wrap:pretty;font-size:44px;font-weight:700;line-height:1.38;letter-spacing:-.02em}
+.ps142 .s7 blockquote cite{display:block;margin-top:16px;font-style:normal;font-size:28px;font-weight:500;color:var(--sub)}
+
+/* 8. 사진 기록과 활용 동의 */
+.ps142 .s8 table{position:absolute;left:96px;top:300px;width:1728px;border-collapse:collapse;font-size:28px}
+.ps142 .s8 th{text-align:left;font-size:26px;font-weight:700;color:var(--sub);border-bottom:3px solid var(--ink);padding:0 18px 14px 0}
+.ps142 .s8 td{border-bottom:1.5px solid var(--line);padding:16px 18px 16px 0;font-weight:500;white-space:nowrap}
+.ps142 .s8 td:first-child,.ps142 .s8 td:nth-child(2){font-family:var(--f-mono);letter-spacing:0}
+.ps142 .s8 .ok{font-weight:700}
+.ps142 .s8 .ok::before{content:"";display:inline-block;width:14px;height:14px;background:var(--ink);margin-right:12px;vertical-align:2px}
+.ps142 .s8 .limit{font-weight:700;color:var(--mark)}
+.ps142 .s8 .more{position:absolute;left:96px;top:868px;width:1728px;font-size:26px;color:var(--sub)}
+
+/* 9. 마무리 */
+.ps142 .s9 .ph{left:0;top:0;width:1920px;height:740px}
+.ps142 .s9 .band{right:96px;top:40px;height:64px;font-size:26px}
+.ps142 .s9 .close{position:absolute;left:0;top:740px;width:1920px;height:340px;background:var(--ink);color:#fff;padding:56px 96px 0;display:grid;grid-template-columns:1fr 760px;gap:64px}
+.ps142 .s9 .close h2{font-size:96px;font-weight:800;letter-spacing:-.04em;line-height:1.05}
+.ps142 .s9 .close .next{font-size:34px;font-weight:700;line-height:1.45}
+.ps142 .s9 .close .next span{display:block;font-family:var(--f-mono);font-size:26px;font-weight:600;color:#FFB59A;margin-bottom:10px;letter-spacing:.02em}
+.ps142 .s9 .close .who{margin-top:24px;font-size:28px;font-weight:500;color:#C9CBD1}
+
+/* ── 등장: 장마다 한 번. 사진이 먼저, 글이 뒤에(--an = 순서) ── */
+.ps142-slide.on .a{animation:ps142-in .5s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--an,0) * 90ms)}
+@keyframes ps142-in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.ps142-slide.on .ph.a{animation-name:ps142-ph}
+@keyframes ps142-ph{from{opacity:0}to{opacity:1}}
+
+/* ── 바꿔 끼울 자리 보기(페이지 단추): data-slot 이 달린 요소에 점선 ── */
+.ps142.slots [data-slot]{outline:4px dashed #1F6FEB;outline-offset:3px}
+.ps142.slots .ph[data-slot]{outline-offset:-10px}
+
+@media (prefers-reduced-motion:reduce){
+  .ps142-slide.on .a{animation:none}
+}
+</style>
+</head><body>
+<main class="pg">
+  <header class="pg-top">
+    <div class="pg-kicker">REFERENCE 142 · 발표 틀 · 현장 사진 기록 · 인터랙션 · 가상 예시</div>
+    <h1>현장 사진 기록</h1>
+    <p class="pg-lead">기관이 직접 찍은 사진에 <b>촬영일 · 장소 · 한 줄 설명</b>을 붙여 쓰는 연수 · 성과 보고 덱 9장입니다. 사진 자리는 비어 있는 틀이라, 학교 · 기관의 실제 사진으로 바꿔 넣어 씁니다. 제목은 결론부터(두괄식), 글자는 생중계 화면에서도 읽히는 크기와 대비로 짰습니다.</p>
+  </header>
+  <section class="stage" aria-label="장표">
+    <p class="stage-hint">좁은 화면에서는 장표를 옆으로 밀어 보세요.</p>
+    <div class="stage-frame" id="frame"><div class="ps142" id="ps142" data-slide role="application" aria-label="현장 사진 기록 발표: 표지, 한눈에 보기, 사진 한 장, 전과 후, 바꾼 과정, 현장 스케치, 참여 교사의 말, 사진 기록, 마무리">
+<div class="ps142-stage">
+<section class="ps142-slide s1" aria-label="표지: 놀이 중심 교실 연수 결과 보고">
+<div class="ph a" style="--an:0" data-slot="대표 사진" data-kind="photo"><div class="ph-label"><b>대표 현장 사진</b><span>세로로 길게 · 1104 × 1080</span></div></div>
+<p class="band a" style="--an:3"><time data-slot="촬영일" data-kind="date">2026. 10. 14.(화)</time><span class="sep">·</span><span data-slot="장소" data-kind="place">○○유치원 놀이실</span></p>
+<div class="side">
+<p class="k a" style="--an:1" data-slot="보고 이름" data-kind="label">2026 하반기 연수 결과 보고</p>
+<h2 class="a" style="--an:2" data-slot="제목" data-kind="title">놀이 중심 교실,<br>한 학기 만에<br>이렇게 달라졌습니다</h2>
+<p class="lede a" style="--an:3" data-slot="부제" data-kind="text">현장에서 직접 찍은 사진 12장으로 보고합니다</p>
+<div class="meta a" style="--an:4"><p data-slot="보고 기관" data-kind="org"><b>○○교육지원청</b> 유아교육팀</p><p><time data-slot="보고일" data-kind="date">2026. 12. 23.</time></p></div>
+</div>
+</section>
+
+<section class="ps142-slide s2" aria-label="한눈에 보기: 결론 먼저">
+<p class="kick a" style="--an:0">01 · 한눈에 보기</p>
+<h2 class="ttl a" style="--an:1" data-slot="결론 한 문장" data-kind="title">참여 교사 열에 아홉이 다음 학기에도 계속하겠다고 답했습니다</h2>
+<div class="nums">
+<div class="num key a" style="--an:2"><b data-slot="수치 1" data-kind="number">92<small>%</small></b><span data-slot="수치 1 설명" data-kind="text">다음 학기에도 하겠다는 교사</span></div>
+<div class="num a" style="--an:3"><b data-slot="수치 2" data-kind="number">38<small>개 반</small></b><span data-slot="수치 2 설명" data-kind="text">공간을 바꾼 학급</span></div>
+<div class="num a" style="--an:4"><b data-slot="수치 3" data-kind="number">4<small>회</small></b><span data-slot="수치 3 설명" data-kind="text">현장 방문 연수</span></div>
+</div>
+<p class="note a" style="--an:5">수치와 기관은 모두 가상 예시입니다.</p>
+<div class="ph a" style="--an:1" data-slot="사진" data-kind="photo"><div class="ph-label"><b>가장 달라진 장면</b><span>세로 · 600 × 704</span></div></div>
+<figure class="cap a" style="--an:5"><figcaption><p class="stamp"><time data-slot="촬영일" data-kind="date">2026. 11. 5.</time></p><p data-slot="한 줄 설명" data-kind="caption">아이 눈높이로 낮춘 교구 선반</p></figcaption></figure>
+<div class="foot"><span>○○교육지원청 · 놀이 중심 교실 연수 결과</span><b>02</b></div>
+</section>
+
+<section class="ps142-slide s3" aria-label="사진 한 장과 메시지 하나">
+<div class="ph a" style="--an:0" data-slot="사진" data-kind="photo"><div class="ph-label"><b>현장 사진 한 장</b><span>가로 · 1232 × 840</span></div></div>
+<div class="side">
+<p class="no a" style="--an:1">사진 1 / 12</p>
+<h2 class="a" style="--an:2" data-slot="한 줄 설명" data-kind="caption">교구를 아이 눈높이 선반으로 옮겼습니다</h2>
+<p class="why a" style="--an:3" data-slot="덧붙임" data-kind="text">아이들이 스스로 꺼내고 정리하면서 놀이가 끊기지 않았습니다.</p>
+<dl class="a" style="--an:4"><dt>촬영일</dt><dd><time data-slot="촬영일" data-kind="date">2026. 10. 14.</time></dd><dt>장소</dt><dd data-slot="장소" data-kind="place">○○유치원 놀이실</dd><dt>촬영</dt><dd data-slot="촬영자" data-kind="text">담임교사</dd></dl>
+</div>
+<div class="foot"><span>○○교육지원청 · 놀이 중심 교실 연수 결과</span><b>03</b></div>
+</section>
+
+<section class="ps142-slide s4" aria-label="전후 비교: 같은 자리 넉 달 뒤">
+<p class="kick a" style="--an:0">02 · 전과 후</p>
+<h2 class="ttl a" style="--an:1" data-slot="결론 한 문장" data-kind="title">같은 자리, 넉 달 뒤: 놀이 공간이 두 배로 넓어졌습니다</h2>
+<div class="pair">
+<figure class="before"><p class="lab a" style="--an:2"><b>전</b><time data-slot="촬영일(전)" data-kind="date">2026. 3. 4.</time></p><div class="ph a" style="--an:2" data-slot="사진(전)" data-kind="photo"><div class="ph-label"><b>바꾸기 전</b><span>가로 4:3 · 832 × 520</span></div></div><figcaption class="a" style="--an:3" data-slot="한 줄 설명(전)" data-kind="caption">책상 여섯 개가 교실 가운데를 차지</figcaption></figure>
+<figure class="after"><p class="lab a" style="--an:4"><b>후</b><time data-slot="촬영일(후)" data-kind="date">2026. 7. 15.</time></p><div class="ph a" style="--an:4" data-slot="사진(후)" data-kind="photo"><div class="ph-label"><b>바꾼 뒤</b><span>같은 자리 · 같은 각도</span></div></div><figcaption class="a" style="--an:5" data-slot="한 줄 설명(후)" data-kind="caption">책상을 벽으로 붙이고 가운데를 놀이터로</figcaption></figure>
+</div>
+<p class="tip a" style="--an:6">두 사진은 같은 위치 · 같은 높이 · 같은 방향에서 찍어야 차이가 보입니다.</p>
+<div class="foot"><span>○○교육지원청 · 놀이 중심 교실 연수 결과</span><b>04</b></div>
+</section>
+
+<section class="ps142-slide s5" aria-label="과정 기록: 네 단계">
+<p class="kick a" style="--an:0">03 · 바꾼 과정</p>
+<h2 class="ttl a" style="--an:1" data-slot="결론 한 문장" data-kind="title">넉 달 동안 네 단계로 바꿨습니다</h2>
+<div class="line a" style="--an:2"></div>
+<div class="steps">
+<div class="step a" style="--an:2"><time data-slot="시기 1" data-kind="date">2026. 3.</time><i></i><div class="ph" data-slot="사진 1" data-kind="photo"><div class="ph-label"><b>1단계 사진</b><span>402 × 360</span></div></div><h3><span>1</span><b data-slot="단계 1" data-kind="title">살펴보기</b></h3><p data-slot="단계 1 설명" data-kind="caption">교사와 아이가 함께 교실 지도를 그림</p></div>
+<div class="step a" style="--an:3"><time data-slot="시기 2" data-kind="date">2026. 4.</time><i></i><div class="ph" data-slot="사진 2" data-kind="photo"><div class="ph-label"><b>2단계 사진</b><span>402 × 360</span></div></div><h3><span>2</span><b data-slot="단계 2" data-kind="title">비우기</b></h3><p data-slot="단계 2 설명" data-kind="caption">쓰지 않는 가구와 게시물을 덜어 냄</p></div>
+<div class="step a" style="--an:4"><time data-slot="시기 3" data-kind="date">2026. 5.~6.</time><i></i><div class="ph" data-slot="사진 3" data-kind="photo"><div class="ph-label"><b>3단계 사진</b><span>402 × 360</span></div></div><h3><span>3</span><b data-slot="단계 3" data-kind="title">옮겨 보기</b></h3><p data-slot="단계 3 설명" data-kind="caption">놀이 흐름에 맞춰 영역을 세 번 바꿔 봄</p></div>
+<div class="step a" style="--an:5"><time data-slot="시기 4" data-kind="date">2026. 7.</time><i></i><div class="ph" data-slot="사진 4" data-kind="photo"><div class="ph-label"><b>4단계 사진</b><span>402 × 360</span></div></div><h3><span>4</span><b data-slot="단계 4" data-kind="title">자리 잡기</b></h3><p data-slot="단계 4 설명" data-kind="caption">아이들이 정한 규칙을 선반에 붙임</p></div>
+</div>
+<div class="foot"><span>○○교육지원청 · 놀이 중심 교실 연수 결과</span><b>05</b></div>
+</section>
+
+<section class="ps142-slide s6" aria-label="현장 스케치: 여섯 곳">
+<p class="kick a" style="--an:0">04 · 현장 스케치</p>
+<h2 class="ttl a" style="--an:1" data-slot="결론 한 문장" data-kind="title">교사들이 직접 바꿔 본 여섯 곳입니다</h2>
+<div class="grid">
+<figure class="a" style="--an:2"><div class="ph" data-slot="사진 1" data-kind="photo"><div class="ph-label"><b>사진 1</b><span>가로 · 약 8:5</span></div></div><figcaption class="band"><span class="n">1</span><span data-slot="한 줄 설명 1" data-kind="caption">블록 놀이 공간</span><time data-slot="촬영일 1" data-kind="date">10. 14.</time></figcaption></figure>
+<figure class="a" style="--an:3"><div class="ph" data-slot="사진 2" data-kind="photo"><div class="ph-label"><b>사진 2</b><span>가로 · 약 8:5</span></div></div><figcaption class="band"><span class="n">2</span><span data-slot="한 줄 설명 2" data-kind="caption">낮춘 교구 선반</span><time data-slot="촬영일 2" data-kind="date">10. 14.</time></figcaption></figure>
+<figure class="a" style="--an:4"><div class="ph" data-slot="사진 3" data-kind="photo"><div class="ph-label"><b>사진 3</b><span>가로 · 약 8:5</span></div></div><figcaption class="band"><span class="n">3</span><span data-slot="한 줄 설명 3" data-kind="caption">바깥 놀이 상자</span><time data-slot="촬영일 3" data-kind="date">10. 21.</time></figcaption></figure>
+<figure class="a" style="--an:5"><div class="ph" data-slot="사진 4" data-kind="photo"><div class="ph-label"><b>사진 4</b><span>가로 · 약 8:5</span></div></div><figcaption class="band"><span class="n">4</span><span data-slot="한 줄 설명 4" data-kind="caption">조용한 책 읽기 구석</span><time data-slot="촬영일 4" data-kind="date">11. 5.</time></figcaption></figure>
+<figure class="a" style="--an:6"><div class="ph" data-slot="사진 5" data-kind="photo"><div class="ph-label"><b>사진 5</b><span>가로 · 약 8:5</span></div></div><figcaption class="band"><span class="n">5</span><span data-slot="한 줄 설명 5" data-kind="caption">자연물 모음 탁자</span><time data-slot="촬영일 5" data-kind="date">11. 5.</time></figcaption></figure>
+<figure class="a" style="--an:7"><div class="ph" data-slot="사진 6" data-kind="photo"><div class="ph-label"><b>사진 6</b><span>가로 · 약 8:5</span></div></div><figcaption class="band"><span class="n">6</span><span data-slot="한 줄 설명 6" data-kind="caption">교사 연수 나눔 시간</span><time data-slot="촬영일 6" data-kind="date">11. 19.</time></figcaption></figure>
+</div>
+<div class="foot"><span>○○교육지원청 · 놀이 중심 교실 연수 결과</span><b>06</b></div>
+</section>
+
+<section class="ps142-slide s7" aria-label="참여자의 말">
+<div class="ph a" style="--an:0" data-slot="사진" data-kind="photo"><div class="ph-label"><b>손 · 작품 사진</b><span>얼굴 없이 · 640 × 812</span></div></div>
+<p class="cap a" style="--an:1"><span class="stamp"><time data-slot="촬영일" data-kind="date">2026. 11. 19.</time></span></p>
+<p class="kick a" style="--an:1">05 · 참여 교사의 말</p>
+<h2 class="ttl a" style="--an:2" data-slot="결론 한 문장" data-kind="title">“바꾸고 나니 아이들이 먼저 놀이를 제안합니다”</h2>
+<div class="quotes">
+<blockquote class="a" style="--an:3"><p data-slot="말 1" data-kind="quote">책상을 치웠을 뿐인데 아이들이 바닥 전체를 놀이판으로 쓰기 시작했어요.</p><cite data-slot="말한 사람 1" data-kind="text">○○유치원 교사 · 연수 3회 참여</cite></blockquote>
+<blockquote class="a" style="--an:4"><p data-slot="말 2" data-kind="quote">사진으로 기록하니 무엇이 바뀌었는지 학부모께 설명하기 쉬웠습니다.</p><cite data-slot="말한 사람 2" data-kind="text">△△어린이집 원장 · 연수 2회 참여</cite></blockquote>
+</div>
+<div class="foot"><span>○○교육지원청 · 놀이 중심 교실 연수 결과</span><b>07</b></div>
+</section>
+
+<section class="ps142-slide s8" aria-label="사진 기록과 활용 동의">
+<p class="kick a" style="--an:0">06 · 사진 기록</p>
+<h2 class="ttl a" style="--an:1" data-slot="결론 한 문장" data-kind="title">사진 12장 모두 촬영 정보와 활용 동의를 확인했습니다</h2>
+<table class="a" style="--an:2">
+<thead><tr><th>번호</th><th>촬영일</th><th>장소</th><th>촬영</th><th>사람이 나오나</th><th>활용 범위</th></tr></thead>
+<tbody>
+<tr><td>01</td><td>2026. 10. 14.</td><td>○○유치원 놀이실</td><td>담임교사</td><td class="ok">없음</td><td>보고 · 생중계 · 누리집</td></tr>
+<tr><td>02</td><td>2026. 11. 5.</td><td>○○유치원 놀이실</td><td>담임교사</td><td class="ok">없음</td><td>보고 · 생중계 · 누리집</td></tr>
+<tr><td>03</td><td>2026. 3. 4.</td><td>△△어린이집 3세반</td><td>원장</td><td class="ok">없음</td><td>보고 · 생중계</td></tr>
+<tr><td>04</td><td>2026. 7. 15.</td><td>△△어린이집 3세반</td><td>원장</td><td class="ok">없음</td><td>보고 · 생중계</td></tr>
+<tr><td>05</td><td>2026. 10. 21.</td><td>□□유치원 바깥 놀이터</td><td>장학사</td><td>뒷모습</td><td class="limit">내부 보고만</td></tr>
+<tr><td>06</td><td>2026. 11. 19.</td><td>○○교육지원청 연수실</td><td>장학사</td><td>교사(동의)</td><td>보고 · 생중계</td></tr>
+</tbody></table>
+<p class="more a" style="--an:3">07~12번은 부록에 적었습니다. 사람이 나온 사진은 동의받은 범위 안에서만 씁니다.</p>
+<div class="foot"><span>○○교육지원청 · 놀이 중심 교실 연수 결과</span><b>08</b></div>
+</section>
+
+<section class="ps142-slide s9" aria-label="마무리">
+<div class="ph a" style="--an:0" data-slot="마무리 사진" data-kind="photo"><div class="ph-label"><b>마무리 사진 · 공간 전체</b><span>가로로 넓게 · 1920 × 740</span></div></div>
+<p class="band a" style="--an:2"><time data-slot="촬영일" data-kind="date">2026. 11. 19.</time><span class="sep">·</span><span data-slot="장소" data-kind="place">○○유치원</span></p>
+<div class="close">
+<h2 class="a" style="--an:1">고맙습니다</h2>
+<div class="a" style="--an:2"><p class="next"><span>다음 단계</span><b data-slot="다음 계획" data-kind="text">2027년 1학기에 12개 반으로 넓힙니다</b></p><p class="who" data-slot="문의" data-kind="org">문의 · ○○교육지원청 유아교육팀</p></div>
+</div>
+</section>
+<div class="ps142-pager"></div>
+</div>
+</div></div>
+    <div class="pick"><span>장표를 누르거나 → 키로 진행</span><button class="btn" type="button" id="b-prev">← 이전</button><button class="btn" type="button" id="b-next">다음 →</button><span class="now" id="now" aria-live="polite">1 / 9</span><button class="btn btn-replay" type="button" id="b-full">전체 화면</button></div>
+    <div class="pick"><span>보기</span><button class="btn" type="button" id="b-slots" aria-pressed="false">바꿔 끼울 자리 보기</button><button class="btn" type="button" id="b-phone" aria-pressed="false">휴대전화 생중계 크기</button><label class="btn" for="f-photo">내 사진 넣어 보기</label><input type="file" id="f-photo" accept="image/*" multiple hidden><button class="btn" type="button" id="b-clear">넣은 사진 비우기</button></div>
+    <p class="slotlist" id="slotlist" aria-live="polite"></p>
+  </section>
+  <section>
+    <h2>설계 메모 <small>NOTES</small></h2>
+    <div class="cover-note">
+      <div><b>왜 실제 사진인가</b><p>2026년 디자인 트렌드 글들(Creative Bloq · Slidesgo 등)은 매끈한 AI 이미지에 대한 반작용으로 사람 손맛과 진짜 사진이 돌아온다고 짚고, AI로 만든 슬라이드가 서로 비슷해 보이는 원인으로 흔한 스톡 이미지를 꼽습니다. 연수 · 성과 보고에서 가장 믿을 만한 근거는 그 자리에서 찍은 사진입니다.</p></div>
+      <div><b>캡션 세 가지</b><p>사진마다 <b>촬영일 · 장소 · 한 줄 설명</b>을 붙입니다. 날짜 앞의 주황 네모가 '기록'의 표시이고, 날짜는 고정폭 숫자로 줄을 맞춥니다. 한 줄 설명은 사진이 보여 주는 변화 하나만 씁니다.</p></div>
+      <div><b>결론부터</b><p>장마다 제목은 주장 한 문장입니다(“놀이 공간이 두 배로 넓어졌습니다”). 사진은 그 주장의 증거로 놓고, 둘째 장 '한눈에 보기'에서 결론과 수치를 먼저 보여 줍니다.</p></div>
+      <div><b>생중계에서도 읽히게</b><p>흰 바탕에 먹색 글자, 사진 위 글은 사진에 직접 얹지 않고 먹색 띠 위에 올립니다. 1920 × 1080 기준 본문 글자는 24px 이상, 제목은 60px 이상입니다. '휴대전화 생중계 크기' 단추로 작은 화면에서 먼저 확인하세요.</p></div>
+      <div><b>비어 있는 틀</b><p>사진 · 날짜 · 장소 · 설명 자리에는 모두 <code>data-slot</code>(무슨 자리인지)과 <code>data-kind</code>(photo · date · place · caption · title · number · text · quote · org · label)가 달려 있습니다. 자동생성기나 AI가 계획서 내용을 이 자리에만 채우면 됩니다.</p></div>
+      <div><b>사진 자리 모양</b><p>사진이 없을 때는 옅은 빗금 회색 면에 모서리 재단 표시와 '무엇을 · 어떤 크기로' 이름표를 둡니다. 사진을 넣으면 이름표와 표시는 저절로 사라지고, 사진은 자리에 맞게 잘려 꽉 찹니다(<code>object-fit:cover</code>).</p></div>
+    </div>
+  </section>
+  <section class="panel warn">
+    <h2>사진을 쓰기 전에: 초상권 · 개인정보 <small>CHECK</small></h2>
+    <ul class="plain">
+      <li><b>얼굴이 알아볼 수 있게 나온 사진은 개인정보입니다.</b> 유아 · 학생 사진은 보호자 동의를 받은 범위(내부 보고 · 생중계 · 누리집 게시 등) 안에서만 씁니다. 기관의 동의서 양식과 지침을 먼저 확인하세요.</li>
+      <li><b>얼굴 대신 손 · 뒷모습 · 작품 · 공간을 찍습니다.</b> 이 덱의 사진 자리도 '얼굴 없이'를 기본으로 잡았습니다. 교사 · 강사도 생중계나 누리집에 나가면 동의를 받습니다.</li>
+      <li><b>사진 속 글자를 살핍니다.</b> 이름표 · 명찰 · 출석부 · 게시판의 이름, 차량 번호, 주소를 알 수 있는 간판은 잘라 내거나 흐리게 합니다.</li>
+      <li><b>사진 파일의 위치 정보를 지웁니다.</b> 휴대전화 사진에는 찍은 곳의 좌표가 들어 있을 수 있습니다. 누리집에 올릴 파일은 위치 정보를 지운 뒤 씁니다.</li>
+      <li><b>기록표를 남깁니다.</b> 여덟째 장처럼 번호 · 촬영일 · 장소 · 촬영자 · 사람이 나오는지 · 활용 범위를 적어 두면, 생중계나 게시 직전에 한 번에 확인할 수 있습니다.</li>
+      <li>이 페이지의 '내 사진 넣어 보기'는 고른 사진을 지금 보고 있는 브라우저 안에서만 보여 줍니다. 어디에도 올라가지 않고, 페이지를 닫으면 사라집니다.</li>
+    </ul>
+  </section>
+  <section class="panel">
+    <h2>사진 바꿔 넣는 법 <small>REPLACE</small></h2>
+    <h3>이 페이지에서 미리 보기</h3>
+    <ol class="steps">
+      <li>사진을 넣을 장으로 넘긴 뒤 <b>내 사진 넣어 보기</b>를 누르고 사진을 고릅니다. 여러 장을 고르면 그 장의 사진 자리에 차례로 들어갑니다(여섯째 장은 여섯 장).</li>
+      <li><b>바꿔 끼울 자리 보기</b>를 켜면 사진 · 날짜 · 장소 · 설명 자리가 파란 점선으로 보이고, 아래에 자리 이름이 적힙니다.</li>
+    </ol>
+    <h3>HTML 코드에서</h3>
+    <ol class="steps">
+      <li>아래 'HTML로 가져다 쓰기'의 코드를 복사해 파일로 저장하고, 사진 파일을 같은 폴더에 둡니다.</li>
+      <li>사진 자리 <code>&lt;div class="ph" …&gt;</code> 안에 <code>&lt;img src="사진.jpg" alt="무엇을 찍었는지"&gt;</code> 한 줄을 넣습니다. 이름표는 저절로 숨습니다.</li>
+      <li>날짜 · 장소 · 설명은 <code>data-slot</code>이 달린 글자를 그대로 고칩니다. 날짜는 <code>2026. 10. 14.</code>처럼 점과 빈칸으로 씁니다.</li>
+    </ol>
+    <h3>PPT에서</h3>
+    <ol class="steps">
+      <li>회색 사진 자리와 같은 크기의 사각형을 두고 [도형 서식 → 채우기 → 그림]으로 사진을 넣거나, 사진을 넣은 뒤 [자르기 → 채우기]로 자리에 맞춥니다.</li>
+      <li>사진 위 캡션 띠는 먹색(#16181D) 사각형 + 흰 글자, 날짜 앞에 주황(#C8401A) 작은 정사각형 하나.</li>
+    </ol>
+  </section>
+  <section class="panel">
+    <h2>장 구성 <small>9 SLIDES</small></h2>
+    <div class="tbl-wrap"><table class="spec"><thead><tr><th>장</th><th>이름</th><th>사진 자리</th><th>이럴 때</th></tr></thead><tbody>
+      <tr><td>1</td><td>표지</td><td>세로로 긴 대표 사진 1</td><td>가장 달라진 장면 하나로 시작할 때</td></tr>
+      <tr><td>2</td><td>한눈에 보기</td><td>세로 사진 1 + 수치 3</td><td>결론과 숫자를 먼저 말할 때(두괄식)</td></tr>
+      <tr><td>3</td><td>사진 한 장 · 메시지 하나</td><td>큰 가로 사진 1</td><td>한 장면을 오래 보여 주며 설명할 때</td></tr>
+      <tr><td>4</td><td>전과 후</td><td>같은 자리 사진 2</td><td>변화를 증명할 때. 같은 위치 · 각도에서 찍기</td></tr>
+      <tr><td>5</td><td>바꾼 과정</td><td>날짜순 사진 4</td><td>몇 달에 걸친 과정을 단계로 보일 때</td></tr>
+      <tr><td>6</td><td>현장 스케치</td><td>사진 6 + 띠 캡션</td><td>여러 기관 · 여러 장면을 한 번에 보일 때</td></tr>
+      <tr><td>7</td><td>참여자의 말</td><td>손 · 작품 사진 1 + 인용 2</td><td>숫자 대신 목소리로 성과를 말할 때</td></tr>
+      <tr><td>8</td><td>사진 기록</td><td>없음(표)</td><td>촬영 정보와 활용 동의를 밝혀 둘 때</td></tr>
+      <tr><td>9</td><td>마무리</td><td>가로로 넓은 공간 사진 1</td><td>다음 단계와 인사로 끝낼 때</td></tr>
+    </tbody></table></div>
+  </section>
+  <section class="panel">
+    <h2>발표할 때 <small>CONTROLS</small></h2>
+    <table class="keys"><tbody>
+      <tr><td><kbd>→</kbd> <kbd>PageDown</kbd> <kbd>Space</kbd> · 리모컨 다음 · 장표 오른쪽 누르기</td><td>다음 장</td></tr>
+      <tr><td><kbd>←</kbd> <kbd>PageUp</kbd> · 리모컨 이전 · 장표 왼쪽 1/5 누르기</td><td>이전 장</td></tr>
+      <tr><td><kbd>Home</kbd> · <kbd>End</kbd></td><td>첫 장 · 마지막 장</td></tr>
+      <tr><td><kbd>F</kbd></td><td>전체 화면 켜기 · 끄기</td></tr>
+    </tbody></table>
+  </section>
+  <section class="panel">
+    <h2>HTML로 가져다 쓰기 <small>COPY</small></h2>
+    <ol class="steps">
+      <li>아래 코드는 장표만 떼어 낸 완결 코드입니다. 빈 HTML 파일에 붙여 넣고 브라우저로 열면 됩니다(글꼴은 인터넷에서 불러옵니다).</li>
+      <li>사진은 위 '사진 바꿔 넣는 법'대로 <code>&lt;img&gt;</code>를 넣습니다. 장을 빼거나 순서를 바꿔도 넘김은 그대로 됩니다.</li>
+      <li>AI 채팅에는 링크 대신 이 코드를 붙여 넣고 "data-slot 자리만 내 계획서 내용으로 채워 줘"라고 요청하세요.</li>
+    </ol>
+    <div class="code-bar" style="margin-top:14px"><button class="btn" type="button" id="copy">코드 복사</button><span class="msg" id="copy-msg" aria-live="polite"></span></div>
+    <pre class="code" id="code" tabindex="0"></pre>
+  </section>
+  <section class="panel">
+    <h2>스펙 <small>SPEC</small></h2>
+    <div class="meta">
+      <div><b>색</b><span class="sw" style="background:#F7F6F2"></span>#F7F6F2 바탕 · <span class="sw" style="background:#16181D"></span>#16181D 글자 · 캡션 띠 · <span class="sw" style="background:#C8401A"></span>#C8401A 기록 표시 · <span class="sw" style="background:#DAD7CF"></span>#DAD7CF 사진 자리</div>
+      <div><b>글꼴</b>Pretendard 800(제목) · 700 · 500 + IBM Plex Mono 500 · 600(날짜 · 번호)</div>
+      <div><b>장면</b>9장, 장마다 사진이 먼저 · 글이 뒤에 한 번 떠오름(움직임 줄이기 설정이면 바로 다 보임)</div>
+      <div><b>분류</b>분위기 단정한 › 신뢰감 · 표현 방식 사진·오브젝트</div>
+      <div><b>난이도</b>HTML 하 · PPT 하(사각형 · 그림 채우기 · 띠)</div>
+      <div><b>원본</b>구조는 공공기관 연수 · 성과 보고에서 흔한 '사진 + 설명' 쪽을 새로 짬. 기관 · 수치 · 말은 모두 가상 예시</div>
+    </div>
+  </section>
+</main>
+<script>window.ps142Markup = document.getElementById("ps142").innerHTML.trim();</script>
+<script id="ps142-js">
+(function(){
+  'use strict';
+  var root = document.getElementById('ps142');
+  var stage = root.querySelector('.ps142-stage');
+
+  // ── 무대 맞추기: 1920×1080 무대를 틀(또는 전체 화면)에 맞춰 줄인다 ──
+  function fit(){
+    var w = root.clientWidth, h = root.clientHeight, s = Math.min(w / 1920, h / 1080);
+    stage.style.transform = 'translate(' + (w - 1920 * s) / 2 + 'px,' + (h - 1080 * s) / 2 + 'px) scale(' + s + ')';
+  }
+  fit();
+  if (window.ResizeObserver) new ResizeObserver(fit).observe(root); else addEventListener('resize', fit);
+
+  // ── 장 넘기기 ──
+  var slides = root.querySelectorAll('.ps142-slide'), pager = root.querySelector('.ps142-pager'), cur = -1;
+  function show(i){
+    i = Math.max(0, Math.min(slides.length - 1, i)); if (i === cur) return;
+    for (var k = 0; k < slides.length; k++) slides[k].classList.toggle('on', k === i);
+    cur = i; pager.textContent = (i + 1) + ' / ' + slides.length;
+    root.dispatchEvent(new CustomEvent('ps142:show', { detail: { index: i, count: slides.length } }));
+  }
+  function next(){ show(cur + 1); }
+  function prev(){ show(cur - 1); }
+
+  // ── 사진 넣기: 지금 장의 사진 자리(.ph)에 차례로. 파일은 이 브라우저 안에서만 읽고 어디에도 보내지 않는다 ──
+  function fill(files){
+    var spots = slides[cur].querySelectorAll('.ph'), n = 0;
+    for (var k = 0; k < spots.length && k < files.length; k++){
+      var ph = spots[k], old = ph.querySelector(':scope > img');
+      if (old){ if (old.dataset.local) URL.revokeObjectURL(old.src); old.remove(); }
+      var img = document.createElement('img');
+      img.src = URL.createObjectURL(files[k]); img.dataset.local = '1';
+      img.alt = (ph.querySelector('.ph-label b') || {}).textContent || '현장 사진';
+      ph.appendChild(img); ph.classList.add('has'); n++;
+    }
+    return n;
+  }
+  function clear(){
+    root.querySelectorAll('.ph > img').forEach(function(img){ if (img.dataset.local){ URL.revokeObjectURL(img.src); img.remove(); } });
+    root.querySelectorAll('.ph.has').forEach(function(ph){ if (!ph.querySelector(':scope > img')) ph.classList.remove('has'); });
+  }
+  window.ps142 = { next: next, prev: prev, go: show, fill: fill, clear: clear,
+    current: function(){ return cur; }, count: slides.length,
+    slots: function(){ return [].map.call(slides[cur].querySelectorAll('[data-slot]'), function(e){ return e.dataset.slot; }); } };
+  show(0);
+
+  root.tabIndex = 0;
+  var near = function(){ var r = root.getBoundingClientRect(); return document.fullscreenElement === root || (r.top < innerHeight * .6 && r.bottom > innerHeight * .4); };
+  document.addEventListener('keydown', function(e){
+    if (!near() || /input|textarea|select/i.test(e.target.tagName)) return;
+    if (['ArrowRight', 'PageDown', ' ', 'Enter'].indexOf(e.key) >= 0){ e.preventDefault(); next(); }
+    else if (['ArrowLeft', 'PageUp', 'Backspace'].indexOf(e.key) >= 0){ e.preventDefault(); prev(); }
+    else if (e.key === 'Home'){ e.preventDefault(); show(0); }
+    else if (e.key === 'End'){ e.preventDefault(); show(slides.length - 1); }
+    else if (e.key === 'f' || e.key === 'F'){ if (document.fullscreenElement) document.exitFullscreen(); else if (root.requestFullscreen) root.requestFullscreen(); }
+  });
+  root.addEventListener('click', function(e){ if (e.clientX - root.getBoundingClientRect().left < root.clientWidth * .2) prev(); else next(); });
+})();
+</script>
+<script>
+(function(){
+  var css = document.getElementById('ps142-css').textContent.replace(/^\n+|\s+$/g, '');
+  var js = document.getElementById('ps142-js').textContent.replace(/^\n+|\s+$/g, '');
+  var root = document.getElementById('ps142'), frame = document.getElementById('frame');
+  var FONT = '<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">\n<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&display=swap">';
+  var code = '<meta charset="utf-8">\n' + FONT + '\n<style>\n' + css + '\n</style>\n<div class="ps142" id="ps142" role="application" aria-label="현장 사진 기록 발표">\n' + window.ps142Markup + '\n</div>\n<script>\n' + js + '\n<\/script>\n';
+  var pre = document.getElementById('code'); pre.textContent = code;
+  var msg = document.getElementById('copy-msg');
+  function sel(){ var r = document.createRange(); r.selectNodeContents(pre); var s = getSelection(); s.removeAllRanges(); s.addRange(r); msg.textContent = '복사가 막혀 전체 선택했습니다. Ctrl+C로 복사하세요.'; }
+  document.getElementById('copy').addEventListener('click', function(){ try { navigator.clipboard.writeText(code).then(function(){ msg.textContent = '복사했습니다.'; }, sel); } catch(e){ sel(); } });
+  var now = document.getElementById('now'), list = document.getElementById('slotlist'), slotsBtn = document.getElementById('b-slots');
+  function slotText(){ list.textContent = slotsBtn.getAttribute('aria-pressed') === 'true' ? '이 장의 바꿔 끼울 자리 · ' + window.ps142.slots().join(' · ') : ''; }
+  root.addEventListener('ps142:show', function(e){ now.textContent = (e.detail.index + 1) + ' / ' + e.detail.count; slotText(); });
+  document.getElementById('b-next').addEventListener('click', function(){ window.ps142.next(); });
+  document.getElementById('b-prev').addEventListener('click', function(){ window.ps142.prev(); });
+  document.getElementById('b-full').addEventListener('click', function(){ if (root.requestFullscreen) root.requestFullscreen(); });
+  function toggle(btn, on){ btn.setAttribute('aria-pressed', on ? 'true' : 'false'); }
+  slotsBtn.addEventListener('click', function(){ var on = !root.classList.contains('slots'); root.classList.toggle('slots', on); toggle(slotsBtn, on); slotText(); });
+  var phone = document.getElementById('b-phone');
+  phone.addEventListener('click', function(){ var on = !frame.classList.contains('phone'); frame.classList.toggle('phone', on); toggle(phone, on); });
+  var file = document.getElementById('f-photo');
+  file.addEventListener('change', function(){ var n = window.ps142.fill(file.files); list.textContent = n ? '이 장의 사진 자리 ' + n + '곳에 넣었습니다. 사진은 이 브라우저 안에서만 보입니다.' : '이 장에는 사진 자리가 없습니다.'; file.value = ''; });
+  document.getElementById('b-clear').addEventListener('click', function(){ window.ps142.clear(); list.textContent = '넣은 사진을 비웠습니다.'; });
+  window.ps142Code = code;
+})();
+</script>
+<script src="slide.js"></script>
+</body></html>

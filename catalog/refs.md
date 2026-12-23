@@ -2,7 +2,7 @@
 
 > 디자인 레퍼런스(https://szxv7704-dot.github.io/design-reference-gallery/)의 장표 목록입니다. 모든 기관명 · 수치는 가상 예시입니다. **코드**는 글꼴 · 그림을 박지 않은 가벼운 판, **원본**은 인터넷 없이 도는 완성본입니다. `scripts/site.py`가 만든 파일입니다.
 
-장표 130개를 본문 계열 여덟(덱에 이어 붙이는 목차 · 간지 · 본문 묶음)으로 묶었습니다. 자세한 목록은 계열별 파일에 있습니다. 표지를 고르는 기준은 따로 두 축(분위기 · 표현 방식)이며 https://szxv7704-dot.github.io/design-reference-gallery/catalog.md 의 "표지 분류 — 두 축"에 정의가 있습니다.
+장표 131개를 본문 계열 여덟(덱에 이어 붙이는 목차 · 간지 · 본문 묶음)으로 묶었습니다. 자세한 목록은 계열별 파일에 있습니다. 표지를 고르는 기준은 따로 두 축(분위기 · 표현 방식)이며 https://szxv7704-dot.github.io/design-reference-gallery/catalog.md 의 "표지 분류 — 두 축"에 정의가 있습니다.
 
 계열 없는 표지 — 표지+본문(선과 글자: 그림 없이 선과 글자만, 단정한 › 정중한 · 신뢰감 · 약간 귀여운 · 재밌는, 표지 + 본문 8쌍): https://szxv7704-dot.github.io/design-reference-gallery/catalog/linetype.md
 

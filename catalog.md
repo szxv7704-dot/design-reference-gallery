@@ -169,7 +169,7 @@
 | #106 | 새로운 일상이 도착했습니다 | 경쾌한 › 참여형 | 사진·오브젝트 | B | https://szxv7704-dot.github.io/design-reference-gallery/covers/106.html | https://szxv7704-dot.github.io/design-reference-gallery/covers/106.css | **표지의 장치를 본문까지** — 고정폭 'DELIVERED · …' 줄 · 주황 테이프 띠(화살표 + OPEN NEW POSSIBILITIES) · 송장 라벨(바코드 · 보내는 분 · 받는 분 · 물품명 · NXT 번호 · 주황 도장) · 위 테두리 주황인 꺼낸 카드 세 장 · 표지 원화의 택배 상자 · 빌린 본문 #87 #76 #73 |
 | #109 | 피사체는 그대로, 시선은 새로 | 경쾌한 › 세련된 | 사진·오브젝트 | B | https://szxv7704-dot.github.io/design-reference-gallery/covers/109.html | https://szxv7704-dot.github.io/design-reference-gallery/covers/109.css | **표지의 장치를 본문까지** — 전시 포스터 틀(위 가는 줄 'NEW WAYS OF SEEING ··· EXHIBITION / 0n', 아래 질문과 'PERSPECTIVE / ANALOG STUDY') · 아주 굵은 고딕 결론 · 렌즈 조각 줄(장마다 하나씩 끼워짐) · 빨간 뷰파인더 꺾쇠 · 표지 원화의 렌즈 조각과 고양이 · 카메라 사진 · 빌린 본문 #53 #94 |
 
-직접 만든 덱(바탕 스타일 없음, 페이지에서 코드 복사): #122 분필로 쓰는 칠판(감성적인 › 다정한 · 재질·손맛) https://szxv7704-dot.github.io/design-reference-gallery/refs/122.html
+직접 만든 덱(바탕 스타일 없음, 페이지에서 코드 복사): #122 분필로 쓰는 칠판(감성적인 › 다정한 · 재질·손맛) https://szxv7704-dot.github.io/design-reference-gallery/refs/122.html / #142 현장 사진 기록(단정한 › 신뢰감 · 사진·오브젝트) https://szxv7704-dot.github.io/design-reference-gallery/refs/142.html
 
 ## 표지+본문 (8쌍, 선과 글자)
 

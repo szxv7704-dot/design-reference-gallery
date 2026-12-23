@@ -228,7 +228,7 @@ def entry(r):
     L = ['### #%d %s' % (r['no'], name(r)),
          '- 쓰임: %s%s%s%s' % (r['role'], ' · 모양 ' + shape(r) if r['role'] == '본문' and shape(r) else '', ' · 자리 ' + SEC_NAME[r['section']] if r.get('section') else '', ' · ' + r['motion'] if r.get('motion') else ''),
          '- 본문 계열: %s' % (('%s %s' % (r['family'], kit.NAMES[r['family']])) if r.get('family') else (' · '.join(r.get('families') or []) + ' 에 갈아 끼움' if r.get('families') else '없음'))]
-    if r['role'] == '표지' and axes.of(r['no']): L.append('- 분위기: %s › %s · 표현 방식: %s' % tuple(axes.of(r['no'])[k] for k in ('mood', 'sub', 'form')))
+    if (r['role'] == '표지' or r.get('show_in') == 'concept') and axes.of(r['no']): L.append('- 분위기: %s › %s · 표현 방식: %s' % tuple(axes.of(r['no'])[k] for k in ('mood', 'sub', 'form')))
     if r.get('takeaway'): L.append('- 가져갈 장치: %s' % r['takeaway'])
     cut = lambda t, n: t if len(t) <= n else t[:n].rstrip() + '…'
     if r.get('summary'): L.append('- 설명: %s' % cut(r['summary'], 220))
