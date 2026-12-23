@@ -175,6 +175,21 @@
 | #129 | 괄호와 취소선 | 단정한 › 재밌는 | 화면 높이의 가는 괄호 + 혼잣말 같은 '(진짜로)', 본문은 취소선으로 줄일 것을 긋는다 | https://szxv7704-dot.github.io/design-reference-gallery/light/129.html |
 | #130 | 가로세로 낱말 | 단정한 › 재밌는 | 네모 칸 선 + 글자로 낱말 퍼즐, 본문은 가로 · 세로 열쇠로 풀이 | https://szxv7704-dot.github.io/design-reference-gallery/light/130.html |
 
+## 분위기 표지 (8개, 표지 한 장)
+
+주제가 아니라 분위기로 고르는 발표 첫 장. 어떤 업무 주제에도 쓰고, 뒤 본문은 공용 본문에 이 표지의 색 · 글꼴을 입힌다(https://szxv7704-dot.github.io/design-reference-gallery/deck.html?cover=번호). 사용자가 분위기로 말하면("공식적으로", "잡지처럼", "다정하게", "힘차게", "영화처럼", "기대감 있게", "참여형으로", "체계적으로") 여기서 고른다. 자세한 목록: https://szxv7704-dot.github.io/design-reference-gallery/catalog/moodcover.md
+
+| 번호 | 이름 | 분위기 | 가져갈 장치 | 코드 |
+|---|---|---|---|---|
+| #134 | 결재 보고서 | 단정한 › 공식적 | 결재란 + 위아래 두 줄 괘선 + 가운데 명조 제목. 등장은 도장이 담당 → 팀장 → 과장 순으로 찍힘 | https://szxv7704-dot.github.io/design-reference-gallery/light/134.html |
+| #141 | 서류철 인덱스 | 단정한 › 체계적 | 책상 위 마닐라 서류철 + 위로 솟은 탭 넷(지금 다룰 탭만 코랄) + 흰 이름표와 클립. 등장은 탭이 왼쪽부터 하나씩 솟아오름 | https://szxv7704-dot.github.io/design-reference-gallery/light/141.html |
+| #135 | 잡지 표지 | 경쾌한 › 세련된 | 화면 폭을 채우는 제호 + 왼쪽 표지 기사 줄 + 오른쪽 사진 자리 + 아래 큰 제목. 등장은 제호가 위에서 떨어짐 | https://szxv7704-dot.github.io/design-reference-gallery/light/135.html |
+| #137 | 스티커 브루탈 | 경쾌한 › 힘찬 | 흰 상자 제목(-2° 기울임) + 분홍 원 스티커 + 흰 띠 스티커, 모두 검정 테두리와 번지지 않는 그림자. 등장은 스티커가 '탁' 붙음 | https://szxv7704-dot.github.io/design-reference-gallery/light/137.html |
+| #140 | 포스트잇 벽 | 경쾌한 › 참여형 | 알루미늄 테 화이트보드 + 굵은 제목 + 네 색 포스트잇 여섯 장(저마다 기울기) + 파란 마커 동그라미와 '이것부터!'. 등장은 메모가 한 장씩 펄럭이며 붙음 | https://szxv7704-dot.github.io/design-reference-gallery/light/140.html |
+| #136 | 수채 번짐 | 감성적인 › 다정한 | 오른쪽에 번진 물감 원 다섯 + 왼쪽 손글씨 두 줄 제목 + 짧은 선과 부제. 등장은 물감 방울이 하나씩 퍼짐 | https://szxv7704-dot.github.io/design-reference-gallery/light/136.html |
+| #138 | 영화 포스터 | 감성적인 › 감동 | 레터박스 + 노을 지평선 실루엣 + 넓게 벌린 명조 제목 + 크레디트 블록. 등장은 암전에서 밝아지며 제목 글자가 모임 | https://szxv7704-dot.github.io/design-reference-gallery/light/138.html |
+| #139 | 스포트라이트 무대 | 몰입감 있는 › 기대감 | 양옆 막 + 위 주름 장식 + 둥근 무대 바닥 + 위에서 내려오는 빛기둥. 등장은 조명이 무대를 훑다가 제목 위에 멈춤 | https://szxv7704-dot.github.io/design-reference-gallery/light/139.html |
+
 ## 와우 포인트 (37가지, 기법 하나 = 덱 하나)
 
 발표 연출 기법. 덱마다 3장(표지 · 크게 보기 · 쓰는 법). 한 발표에 한두 번만 쓴다.
