@@ -1,0 +1,23 @@
+{
+ "_": "본문 지정하기(body.html)의 구역. 나누는 잣대는 하나: 그 장이 무엇을 전하나(역할). 여기 순서가 화면 순서다. var = 구성 셋(variants.json)의 역할, patterns = 구성 모음에 없는 기본 구성(patterns.json), info = 완성 장표의 info_type(rounds.json). override 는 info_type 이 없거나 장표가 전하는 것이 다를 때 번호로 정한다. 쓰는 방식 · 움직임 · 어울리는 계열은 구역이 아니라 카드 표시다(2026-12-24).",
+ "roles": [
+  {"id": "flow", "name": "목차 · 전체 흐름", "ask": "오늘 무엇을 어떤 순서로 다루나", "var": "flow", "patterns": ["toc", "divider"], "info": []},
+  {"id": "why", "name": "배경 · 목적", "ask": "왜 하나", "var": null, "patterns": [], "info": ["배경·목적"]},
+  {"id": "concept", "name": "핵심 개념 · 정의", "ask": "그게 무슨 뜻인가", "var": "concept", "patterns": ["define", "statement"], "info": []},
+  {"id": "solve", "name": "현안 → 해결", "ask": "무엇이 문제고 어떻게 푸나", "var": null, "patterns": [], "info": ["현안→해결방안"]},
+  {"id": "compare", "name": "비교", "ask": "무엇이 다르고 어떻게 달라지나", "var": "compare", "patterns": ["compare", "before-after"], "info": []},
+  {"id": "groups", "name": "묶음 · 분류", "ask": "몇 갈래로 나뉘나", "var": null, "patterns": ["groups"], "info": ["분류·유목화"]},
+  {"id": "tree", "name": "체계 · 분담", "ask": "무엇 아래 무엇이 있고 누가 맡나", "var": null, "patterns": ["tree"], "info": ["비전 체계도", "조직·체계"]},
+  {"id": "steps", "name": "순서 · 절차", "ask": "어떤 차례로 하나", "var": "steps", "patterns": ["steps"], "info": ["흐름·절차"]},
+  {"id": "schedule", "name": "일정", "ask": "언제 하나", "var": null, "patterns": ["timeline"], "info": ["일정"]},
+  {"id": "numbers", "name": "핵심 수치 · 근거", "ask": "얼마나 되나", "var": "numbers", "patterns": ["numbers"], "info": ["핵심 수치"]},
+  {"id": "rank", "name": "크기 · 순위 · 분포", "ask": "어디가 많고 적나", "var": null, "patterns": ["bars"], "info": ["비교·순위", "지도·분포"]},
+  {"id": "trend", "name": "추이", "ask": "해마다 어떻게 변했나", "var": null, "patterns": ["trend"], "info": ["추이"]},
+  {"id": "share", "name": "구성비", "ask": "전체에서 얼마를 차지하나", "var": null, "patterns": ["share"], "info": ["구성비"]},
+  {"id": "table", "name": "표 · 목록", "ask": "항목마다 자세한 내용은", "var": null, "patterns": ["table"], "info": ["표·목록"]},
+  {"id": "case", "name": "사례 · 화면 설명", "ask": "실제로는 어떤 모습인가", "var": "case", "patterns": ["photo", "screen", "quote"], "info": []},
+  {"id": "practice", "name": "실습 과제 · 행동 안내", "ask": "청중이 지금 무엇을 하나", "var": "practice", "patterns": ["todo", "ask"], "info": []},
+  {"id": "summary", "name": "요약", "ask": "무엇을 기억하나", "var": "summary", "patterns": ["points", "closing"], "info": []}
+ ],
+ "override": {"53": "compare", "113": "tree", "108": "practice", "123": "flow", "124": "numbers", "125": "trend", "126": "table", "127": "summary", "128": "steps", "129": "compare", "130": "concept"}
+}

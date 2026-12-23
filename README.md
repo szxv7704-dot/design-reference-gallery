@@ -17,6 +17,7 @@
 | `kit/` | 스타일 파일: 공용 부품(`parts.css`) · 스타일 CSS(`{ID}.css`) · 디자인 규칙(`{ID}.design.md`) · 10장 예시(`{ID}-set.html`) · 구성 모음(`{ID}-var.html`) · 다른 주제 시험(`{ID}-set2.html`) · AI 적용 안내(`{ID}.md`) · 배포 CSS(`v1/`) |
 | `covers/` | 완성 덱 가운데 표지에서 넓힌 10장 덱 29벌(`scripts/covers.py`. 표지마다 색 · 글꼴은 `data/covers.json`): `{번호}.html` · `{번호}.css` · 썸네일 |
 | `src/flows/` | 예시 발표의 원본(스타일 공용): `var.html`(구성 모음 — 역할마다 배치가 다른 구성 셋. 10장 예시는 여기서 스타일마다 다른 조합을 골라 만든다, `data/variants.json`) · `set2.html`(다른 주제) · `plan.html` · `share.html` |
+| `data/body_roles.json` | 본문 지정하기의 구역(무엇을 전하나, 역할 17). 완성 장표는 `info_type`으로 자동 배정, 어긋나면 `override`에 번호로 |
 | `refs.html` · `deck.html` · `catalog/` · `light/` · `data/covers.json` | 참고 장표 모음(기존 장표 118개 · 아이콘) · 표지별 미리보기 · 참고 목록 · 가벼운 코드. `scripts/site.py` · `scripts/light.py`가 만든다. 참고 장표를 나누는 기준(분위기 전용 본문 · 공용 본문 · 덱 대표)은 `scripts/refsel.py` 하나에 두고 `site.py` · `gallery.py`(본문 지정하기)가 같이 쓴다 |
 | `refs/NN.html` · `thumbs/NN.jpg` · `data/rounds.json` | 참고 장표 원본 · 썸네일 · 목록 |
 | `src/linetype/{번호}.html` · `data/linetype.json` · `scripts/linetype.py` | **선과 글자 장표**(#123~#130): 그림 없이 선과 글자만으로 정돈한 표지 + 본문 한 쌍 = 한 회차, 단정한 분위기의 세부 분위기(정중한 · 신뢰감 · 약간 귀여운 · 재밌는) × 두 쌍. 장표 CSS · 표지 · 본문은 손으로 쓰고(`.@P` 접두어 · `24u` = 가상 1600 × 900 단위), 설명 · 색 · 글꼴은 json. `linetype.py`가 `src/{번호}/page.html`을 만든다. 본문만 보기는 `?v=body`, 본문 썸네일 `thumbs/{번호}-body.jpg`. 컨셉 정하기 · 본문 지정하기 · 참고 장표 모음에 따로 묶인다 |

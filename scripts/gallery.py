@@ -161,6 +161,7 @@ a.mc{text-decoration:none}.mc > b:last-child{margin-bottom:10px}
 .cc .ds{margin:4px 0 0;font-size:14px;line-height:1.5;color:var(--soft);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .cc .ft{margin-top:auto;padding:10px 14px 12px;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:13.5px}
 .cc .st.n1{background:var(--card)}.cc .st.n1 img{border-right:1px solid var(--line)}.scd{margin:0}.axf .note{margin:0}#mood-1 h2,.ccs:first-of-type h2{margin-top:28px}
+.brs[hidden],.way[hidden],.bd1[hidden],.brn a[hidden]{display:none}.way h3{margin:16px 0 8px}.brs .way+.way{margin-top:20px}.brs{scroll-margin-top:16px}
 .badge.sc0{background:#1F2328;color:#fff}.badge.sc1{background:#DCE6F8;color:#1D3F7A}
 .lt2{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border-bottom:1px solid var(--line)}.lt2 img{border-bottom:0}
 .ltg{grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr))}.ltf{margin:4px 0 16px}
@@ -422,59 +423,60 @@ for s in STYLES:
     if fam_cov: B.append('<h2>본문 계열이 같은 완성 덱 <small>%d벌 — 표지마다 색 · 글꼴과 구성 조합이 다릅니다</small></h2><div class="minis">%s</div>' % (len(fam_cov), ''.join(cover_card(r, '../') for r in fam_cov)))
     sizes['styles/' + f] = page('styles/%s.html' % f, '%s — 발표 디자인 라이브러리' % s['name'], s['use'], 'present.html', '\n'.join(B), up='../')
 
-# ── body.html: 역할마다 배치가 다른 구성을 나란히 ──
-B = ['<p class="crumb"><a href="present.html">← 발표자료 고르기</a></p><h1>본문 지정하기</h1><p class="lead">같은 내용도 보여 주는 방식이 여럿입니다. 역할마다 <b>배치가 다른 구성 셋</b>을 나란히 놓았습니다. 내용에 맞는 구성을 고르세요.</p><div class="short" style="margin-top:20px">%s</div>' % ''.join(
-    '<a href="#r-%s">%s</a>' % (r, E(RN[r]['name']) if r in RN else {'more': '그 밖의 구성', 'move': '움직이는 분류', 'lt': '선과 글자 본문', 'own': '계열 전용 본문', 'shared': '공용 본문 모음'}[r]) for r in VAR['order'] + ['more', 'move', 'lt', 'own', 'shared']),
+# ── body.html: 구역은 '무엇을 전하나'(역할) 하나로만 나눈다(data/body_roles.json). 쓰는 방식 · 움직임 · 계열은 카드 표시와 거르기(2026-12-24 재정비) ──
+BR = J('data', 'body_roles.json'); BROLES = BR['roles']
+INFO2 = {i: r['id'] for r in BROLES for i in r['info']}; PAT2 = {p: r['id'] for r in BROLES for p in r['patterns']}
+used = {s['pattern'] for s in slides if s['id'] == 'var'}
+rest = [(p, next((x for x in slides if x['pattern'] == p['id'] and x['id'] != 'set'), None)) for p in kit.PATTERNS if p['id'] not in used]   # 구성 셋에 없는 기본 구성
+rest = [(p, x) for p, x in rest if x]
+bodies = RS.by('본문') + LT   # 완성 장표 전부(선과 글자는 표지와 한 쌍인 본문)
+brole = lambda r: BR['override'].get(str(r['no'])) or INFO2.get(r.get('info_type'))
+_bp = ['#%d: 역할을 알 수 없음(info_type %s) — data/body_roles.json override 에 적을 것' % (r['no'], r.get('info_type')) for r in bodies if not brole(r)] + ['구성 %s: 역할 없음' % p['id'] for p, x in rest if p['id'] not in PAT2]
+if _bp: sys.exit('data/body_roles.json 확인:\n' + '\n'.join(_bp))
+MOVE = {'모션': '저절로 움직임', '인터랙션': '눌러서 조작'}
+# 분류 장표 둘은 설명을 따로 적어 둔 것이 있다(사용자가 살려 두기로 한 움직이는 분류 장표, 2026-11-28)
+SAY = {6: '과제 카드 12장을 누를 때마다 세 더미(갈래)로 나눠 놓는다. 분류 기준을 하나씩 밝히며 말할 때',
+       43: '흩어진 과제가 칸막이 상자 네 칸에 담긴다. 칸 넓이 = 과제 수라 어느 갈래가 큰지 한눈에 보인다'}
+def fit_of(r):
+    """어디에 어울리나 — 카드 표시"""
+    if r in LT: return '선과 글자 · %s' % r['subtone']
+    if r in RS.shared: return '여러 컨셉에 맞음' + (' · 덱 대표' if r['no'] in RS.REPS else '')
+    fs = [kit.NAMES[f] for f in RS.FAMS if r.get('deck_ok') is not False and RS.fits(r, f)]
+    return ' · '.join(fs) + ' 전용' if fs else '덱에 섞기 어려움(단독으로)'
+def done_card(r):
+    lt = r in LT; f = r['file'] + ver(r) + (('&' if ver(r) else '?') + 'v=body' if lt else ''); mv = MOVE.get(r.get('motion'), '정지')
+    say = SAY.get(r['no']) or (re.sub(r'^.*?—\s*', '', r['topic'])[:70] if lt else RS.one(r))
+    return ('<article class="mc bd1" data-way="완성 장표" data-move="%s"><a href="%s" target="_blank" rel="noopener"><img src="%s%s" alt="%s" loading="lazy" width="640" height="360"></a><b>%s <small>#%d</small></b>'
+            '<p class="tg">%s</p><p>%s</p><p class="lk"><a href="%s" target="_blank" rel="noopener">원본</a> · <a href="%s%s" target="_blank" rel="noopener">가벼운 코드</a>%s</p></article>') % (
+        E(mv), E(f), E(r['body_thumb'] if lt else r['thumb']), ver(r), E(name(r)), E(name(r)), r['no'], E(fit_of(r) + ('' if mv == '정지' else ' · ' + mv)), E(say),
+        E(f), E(RS.light(r)), '?v=body' if lt else '', ' · <a href="%s%s" target="_blank" rel="noopener">짝 표지</a>' % (E(r['file']), ver(r)) if lt else '')
+def rest_card(p, x):
+    return '<a class="vc" href="kit/B%s.html#%d" target="_blank" rel="noopener" data-n="%d" data-deck="%s"><img src="%s" alt="%s" loading="lazy" width="640" height="360"><b>%s</b><p>이럴 때 · %s</p><p>분량 · %s</p></a>' % (
+        x['deck'], x['n'], x['n'], x['deck'], th('B', x['deck'], x['n']), E(p['name']), E(p['name']), E(p['when']), E(p['cond']))
+def body_sec(b):
+    rs = sorted([r for r in bodies if brole(r) == b['id']], key=lambda r: (r['no'] not in RS.REPS, r not in RS.shared, -r['no']))
+    ps = [(p, x) for p, x in rest if PAT2[p['id']] == b['id']]
+    va = (var_cards(b['var'], 'B')[len('<div class="var3">'):-len('</div>')] if b['var'] else '') + ''.join(rest_card(p, x) for p, x in ps)
+    nv = (len(VAR['roles'][b['var']]) if b['var'] else 0) + len(ps)
+    note = RN[b['var']]['instead'] if b['var'] else '—'
+    return nv, len(rs), ('<section class="brs" id="r-%s"><h2>%s <small>%s</small></h2>' % (b['id'], E(b['name']), E(b['ask'] + '?'))
+        + ('<div class="way" data-way="스타일 입히기"><h3>스타일 입히기 <small>%d개 — 위에서 고른 스타일로 바뀝니다</small></h3><div class="var3">%s</div></div>' % (nv, va) if nv else '')
+        + ('<div class="way" data-way="완성 장표"><h3>완성 장표 <small><span class="n">%d</span>개 — 디자인 그대로 가져다 씁니다</small></h3><div class="minis">%s</div></div>' % (len(rs), ''.join(map(done_card, rs))) if rs else '')
+        + ('<p class="note">이럴 땐 · %s</p>' % E(note) if note != '—' else '') + '</section>')
+BS = [(b,) + body_sec(b) for b in BROLES]
+NV, ND = sum(x[1] for x in BS), sum(x[2] for x in BS)
+if ND != len(bodies): sys.exit('본문 장표 수가 맞지 않음: %d / %d' % (ND, len(bodies)))
+bch = lambda lab, key, vals: '<div class="chips" role="group" aria-label="%s"><span>%s</span><button type="button" data-ax="%s" data-v="" aria-pressed="true">전체</button>%s</div>' % (
+    lab, lab, key, ''.join('<button type="button" data-ax="%s" data-v="%s" aria-pressed="false">%s <i>%d</i></button>' % (key, v, v, n) for v, n in vals))
+mvn = lambda v: sum(1 for r in bodies if MOVE.get(r.get('motion'), '정지') == v)
+B = ['<p class="crumb"><a href="present.html">← 발표자료 고르기</a></p><h1>본문 지정하기</h1><p class="lead">이 장이 <b>무엇을 전하는지</b>부터 고르세요. 그 아래에 맞는 구성과 완성 장표를 함께 모았습니다.</p>'
+     '<nav class="short brn" aria-label="무엇을 전하나요" style="margin-top:20px">%s</nav>' % ''.join('<a href="#r-%s"><b>%s</b> <small>%s?</small></a>' % (b['id'], E(b['name']), E(b['ask'])) for b, *_ in BS),
+     '<div class="axf" id="bxf">' + bch('쓰는 방식', 'way', [('스타일 입히기', NV), ('완성 장표', ND)]) + bch('움직임', 'move', [(v, mvn(v)) for v in ('정지', '저절로 움직임', '눌러서 조작')])
+     + '<p class="note">움직임은 완성 장표에만 적용됩니다. AI에게는 완성 장표의 <b>가벼운 코드</b> 주소를 주고 "이 장표처럼"이라고 요청하세요.</p></div>',
      '<div class="sw"><span>입혀 볼 스타일</span><div class="chips" id="sw" role="group" aria-label="입혀 볼 스타일">%s</div></div>' % ''.join(
          '<button type="button" data-f="%s" aria-pressed="%s">%s</button>' % (s['id'], 'true' if s['id'] == 'B' else 'false', E(s['name'])) for s in STYLES)]
-for r in VAR['order']:
-    B.append('<h2 id="r-%s">%s <small>%s</small></h2>%s' % (r, E(RN[r]['name']), E(RN[r]['purpose']), var_cards(r, 'B')))
-    if RN[r]['instead'] != '—': B.append('<p class="note">이럴 땐 · %s</p>' % E(RN[r]['instead']))
-# 구성 모음에 없는 모양(다른 예시 덱에 있는 것)
-used = {s['pattern'] for s in slides if s['id'] == 'var'}
-rest = [(p, next((x for x in slides if x['pattern'] == p['id'] and x['id'] != 'set'), None)) for p in kit.PATTERNS if p['id'] not in used]
-B.append('<h2 id="r-more">그 밖의 구성 <small>갈래 · 체계 · 추이 · 구성비 · 사진 · 간지</small></h2><div class="minis">%s</div>' % ''.join(
-    '<a class="mc" href="kit/B%s.html#%d" target="_blank" rel="noopener" data-n="%d" data-deck="%s"><img src="%s" alt="%s" loading="lazy" width="640" height="360"><b>%s</b><p>%s</p><p>분량 · %s</p></a>' % (
-        x['deck'], x['n'], x['n'], x['deck'], th('B', x['deck'], x['n']), E(p['name']), E(p['name']), E(p['when']), E(p['cond'])) for p, x in rest if x))
-# 움직이는 분류 장표: 판정은 '영감'(덱 재료로 조립하지 않음)이지만 사용자가 살려 두기로 한 것(2026-11-28). 장표 그대로 넘겨 보고 쓴다
-MOVING = [(6, '◉ 누르기', '과제 카드 12장을 누를 때마다 세 더미(갈래)로 나눠 놓는다. 분류 기준을 하나씩 밝히며 말할 때'),
-          (43, '▶ 모션', '흩어진 과제가 칸막이 상자 네 칸에 담긴다. 칸 넓이 = 과제 수라 어느 갈래가 큰지 한눈에 보인다')]
-B.append('<h2 id="r-move">움직이는 분류 장표 <small>과제를 갈래로 나누는 모습이 움직임으로 보인다</small></h2><p class="note">구성 셋과 달리 스타일을 입혀 바꾸지 않는 완성 장표입니다. 눌러서 열어 발표 화면에서 그대로 넘기거나, AI에게 주소를 주고 "이 움직임대로"라고 요청하세요.</p><div class="minis">%s</div>' % ''.join(
-    '<article class="mc"><a href="%s%s" target="_blank" rel="noopener"><img src="%s%s" alt="%s" loading="lazy" width="640" height="360"></a><b>%s <small>#%d · %s</small></b><p>%s</p></article>' % (
-        E(r['file']), ver(r), E(r['thumb']), ver(r), E(name(r)), E(name(r)), r['no'], tag, E(say)) for no, tag, say in MOVING for r in [next(x for x in vis if x['no'] == no)]))
-# 참고 장표의 본문(옛 첫 화면 '분위기별 본문 모음', 2026-12-06 사용자가 본문 지정하기에 다 넣기로 함): 분위기 전용 본문 → 공용 본문(모양별) → 덱에 넣기 어려운 것.
-# 나누는 기준은 참고 장표 모음(refs.html)과 같다(scripts/refsel.py). 완성 장표라 '입혀 볼 스타일'로 바뀌지 않는다(data-n 을 달지 않음)
-def ref_body(r, tag=''):
-    bits = [x for x in (tag or RS.shape(r), RS.MO.get(r.get('motion'), '')) if x]
-    return ('<article class="mc"><a href="%s%s" target="_blank" rel="noopener"><img src="%s%s" alt="%s" loading="lazy" width="640" height="360"></a><b>%s <small>#%d</small></b>%s<p>%s</p>'
-            '<p class="lk"><a href="%s%s" target="_blank" rel="noopener">원본</a> · <a href="%s" target="_blank" rel="noopener">가벼운 코드</a></p></article>') % (
-        E(r['file']), ver(r), E(r['thumb']), ver(r), E(name(r)), E(name(r)), r['no'], ('<p class="tg">%s</p>' % ' · '.join(E(b) for b in bits)) if bits else '', E(RS.one(r)),
-        E(r['file']), ver(r), E(RS.light(r)))
-ref_grid = lambda rs, tag=lambda r: '': '<div class="minis">%s</div>' % ''.join(ref_body(r, tag(r)) for r in rs)
-# 선과 글자 본문: 표지와 한 쌍인 완성 본문(본문만 보기 = ?v=body). 세부 분위기별로
-if LT:
-    B.append('<h2 id="r-lt">선과 글자 본문 <small>%d개 — 그림 없이 선과 글자만. 단정한 › %s</small></h2><p class="note">표지와 한 쌍으로 만든 완성 본문입니다. 스타일을 입혀 바꾸지 않습니다. 짝인 표지는 <a href="concept.html#linetype">컨셉 정하기 · 표지+본문</a>에 있습니다.</p>' % (len(LT), ' · '.join(LT_SUB)))
-    for n in LT_SUB:
-        rs = [r for r in LT if r['subtone'] == n]
-        if rs: B.append('<h3>%s <small>%s</small></h3><div class="minis">%s</div>' % (E(n), E(next(v['desc'] for v in linetype.SUBS.values() if v['name'] == n)), ''.join(
-            '<article class="mc"><a href="%s%s%s" target="_blank" rel="noopener"><img src="%s%s" alt="%s 본문" loading="lazy" width="640" height="360"></a><b>%s <small>#%d</small></b><p>%s</p>'
-            '<p class="lk"><a href="%s%s%s" target="_blank" rel="noopener">원본</a> · <a href="%s?v=body" target="_blank" rel="noopener">가벼운 코드</a></p></article>' % (
-                E(r['file']), ver(r), '&v=body' if ver(r) else '?v=body', E(r['body_thumb']), ver(r), E(name(r)), E(name(r)), r['no'], E(re.sub(r'^.*?—\s*', '', r['topic'])[:70]),
-                E(r['file']), ver(r), '&v=body' if ver(r) else '?v=body', E(RS.light(r))) for r in rs)))
-own_n = len({r['no'] for f in RS.FAMS for r in RS.own(f)})
-B.append('<h2 id="r-own">계열 전용 본문 <small>%d개 — 그 본문 계열(A~H)에서만 어울리는 완성 장표</small></h2><p class="note">위 구성 셋과 달리 스타일을 입혀 바꾸지 않는 완성 장표입니다. 그림을 누르면 원본이 열립니다. AI에게는 <b>가벼운 코드</b> 주소를 주고 "이 장표처럼"이라고 요청하세요. 두 계열에 어울리는 장표는 양쪽에 다 있습니다.</p>' % own_n)
-for f in RS.FAMS:
-    rs = RS.sec_sort(RS.own(f))
-    if rs: B.append('<h3>%s %s <small>%d개 — %s</small></h3>%s' % (f, E(kit.NAMES[f]), len(rs), E(kit.META[f]['desc']), ref_grid(rs)))
-B.append('<h2 id="r-shared">공용 본문 모음 <small>%d개 — 색 · 글꼴을 변수로 받아 여러 컨셉에 갈아 끼우는 장표. 모양별로 묶었고, 맨 앞이 덱 대표</small></h2>' % len(RS.shared))
-for sh in RS.SHAPES:
-    rs = sorted([r for r in RS.shared if RS.shape(r) == sh], key=lambda r: (r['no'] not in RS.REPS, -r['no']))
-    if rs: B.append('<h3>%s <small>%d개</small></h3>%s' % (E(sh), len(rs), ref_grid(rs, lambda r: ('덱 대표 · ' if r['no'] in RS.REPS else '') + RS.SEC_NAME.get(r.get('section'), ''))))
-rs = [r for r in RS.shared if RS.shape(r) not in RS.SHAPES]
-if rs: B.append('<h3>그 밖의 모양 <small>%d개</small></h3>%s' % (len(rs), ref_grid(rs)))
-rest_body = [r for r in RS.by('본문') if r not in RS.shared and not any(RS.fits(r, f) for f in RS.FAMS) or r.get('deck_ok') is False]
-if rest_body: B.append('<h3>덱에 그대로 넣기 어려운 본문 <small>%d개 — 눌러서 조작 · 재질 질감</small></h3>%s' % (len(rest_body), ref_grid(rest_body)))
-B.append('<p class="note">아이콘 85개와 표지 · 목차 · 간지까지 분위기별로 모은 목록은 <a href="refs.html">참고 장표 모음</a>에 있습니다.</p>')
+B += [x[3] for x in BS]
+B.append('<p class="note">아이콘 85개와 표지 · 목차 · 간지까지 본문 계열별로 모은 목록은 <a href="refs.html">참고 장표 모음</a>에 있습니다.</p>')
 BODY_JS = r"""
 // 입혀 볼 스타일을 바꾸면 그림과 주소만 바뀐다(구성은 그대로). 고른 스타일은 주소에 남는다(?style=D)
 const sw = document.getElementById('sw');
@@ -484,9 +486,24 @@ function skin(f){ if (!/^[A-M]$/.test(f)) f = 'B';
   sw.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.f === f));
   history.replaceState(null, '', (f === 'B' ? location.pathname : '?style=' + f) + location.hash); }
 sw.addEventListener('click', e => { const b = e.target.closest('button'); if (b) skin(b.dataset.f); });
+// 쓰는 방식 · 움직임으로 거르기. 움직임을 고르면 완성 장표만 남는다
+const bxf = document.getElementById('bxf');
+function bset(ax, v){ bxf.querySelectorAll('button[data-ax="' + ax + '"]').forEach(x => x.setAttribute('aria-pressed', x.dataset.v === v)); }
+function bdraw(){ const g = ax => bxf.querySelector('button[data-ax="' + ax + '"][aria-pressed="true"]').dataset.v, way = g('way'), move = g('move');
+  document.querySelectorAll('.bd1').forEach(c => { c.hidden = !!move && c.dataset.move !== move; });
+  document.querySelectorAll('.brs').forEach(s => { let any = false;
+    s.querySelectorAll('.way').forEach(w => { const done = w.dataset.way === '완성 장표', k = done ? w.querySelectorAll('.bd1:not([hidden])').length : 1;
+      if (done) w.querySelector('.n').textContent = k;
+      w.hidden = (!!way && w.dataset.way !== way) || (!done && !!move) || !k; if (!w.hidden) any = true; });
+    s.hidden = !any; const a = document.querySelector('.brn a[href="#' + s.id + '"]'); if (a) a.hidden = !any; }); }
+bxf.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; bset(b.dataset.ax, b.dataset.v);
+  if (b.dataset.ax === 'move' && b.dataset.v) bset('way', '완성 장표'); if (b.dataset.ax === 'way' && b.dataset.v === '스타일 입히기') bset('move', ''); bdraw(); });
+// 옛 구역 주소
+const o = {'#r-more': '스타일 입히기', '#r-own': '완성 장표', '#r-shared': '완성 장표', '#r-lt': '완성 장표'}[location.hash];
+if (o) { bset('way', o); bdraw(); } else if (location.hash === '#r-move') document.getElementById('r-groups').scrollIntoView();
 const f0 = new URLSearchParams(location.search).get('style'); if (f0) skin(f0);
 """
-sizes['body'] = page('body.html', '본문 지정하기 — 발표 디자인 라이브러리', '흐름 · 개념 · 비교 · 절차 · 사례 · 실습 · 수치 · 요약마다 배치가 다른 구성 셋을 나란히 보고 고른다.', 'present.html', '\n'.join(B), BODY_JS)
+sizes['body'] = page('body.html', '본문 지정하기 — 발표 디자인 라이브러리', '무엇을 전하나(역할 %d가지)로 고르는 본문: 스타일을 입히는 구성 %d개와 완성 장표 %d개.' % (len(BROLES), NV, ND), 'present.html', '\n'.join(B), BODY_JS)
 
 # ── print.html ──
 def ref_card(r):
@@ -661,6 +678,8 @@ for r in VAR['order']:
     for i, v in enumerate(VAR['roles'][r]): C.append('| %s | %s | %s | %s | %s | `%s` | %skit/B-var.html#%d |' % (RN[r]['name'] if i == 0 else '', v['name'], v['look'], v['when'], v['cond'], v['part'], BASE, VARN[(r, v['v'])]))
 C += ['', '그 밖의 구성(갈래 · 체계 · 추이 · 구성비 · 표 · 일정 · 사진 · 간지)과 모든 구성의 코드는 각 스타일의 적용 안내(`kit/{ID}.md`)에 들어 있다.',
       '**장마다 내용에 맞는 구성을 고른다.** 같은 역할이 여러 번 나오면 구성을 바꿔 쓴다. 넘치면 글자를 줄이지 말고 장을 나눈다.', '',
+      '### 완성 장표 — 무엇을 전하나(역할)로 고르기', '', '스타일을 입히지 않고 디자인 그대로 참고하는 본문 %d개. 코드 주소는 `%slight/번호.html`(#123~#130은 끝에 `?v=body`).' % (ND, BASE), '',
+      '| 역할 | 묻는 것 | 완성 장표 |', '|---|---|---|'] + ['| %s | %s? | %s |' % (b['name'], b['ask'], ' · '.join('#%d %s' % (r['no'], name(r)) for r in sorted(bodies, key=lambda r: r['no']) if brole(r) == b['id']) or '—') for b in BROLES] + ['',
       '### 스타일별 10장 예시의 구성 조합', '', '스타일마다 예시의 짜임이 다르다. 참고일 뿐이고 그대로 따를 필요는 없다.', '',
       '| 스타일 | ' + ' | '.join(RN[r]['name'].split(' · ')[0] for r in VAR['order']) + ' |', '|---|' + '---|' * len(VAR['order'])]
 for s in STYLES: C.append('| %s %s | %s |' % (s['id'], s['name'], ' | '.join(next(v['name'] for v in VAR['roles'][r] if v['v'] == kit.pick(s['id'], r)) for r in VAR['order'])))
