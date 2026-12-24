@@ -297,7 +297,7 @@
 |  | 기준별 두 열 | 기준 · 왼쪽 · 오른쪽 세 열의 대조표 | 여러 기준으로 두 대상을 따질 때 | 기준 3~4줄, 칸마다 1줄 | `.vs` | https://szxv7704-dot.github.io/design-reference-gallery/kit/B-var.html#10 |
 | 순서 · 절차 | 가로 세 칸 | 단계마다 한 칸, 칸 안에 할 일 목록 | 단계마다 할 일이 여러 줄일 때 | 3~4단계, 단계마다 3줄 이하 | `.road` | https://szxv7704-dot.github.io/design-reference-gallery/kit/B-var.html#11 |
 |  | 세로 단계 | 번호 동그라미를 세로선으로 잇고 이름 + 한 줄 | 단계가 4~5개이고 단계마다 한 줄이면 될 때 | 3~5단계, 단계마다 1줄 | `.stepper` | https://szxv7704-dot.github.io/design-reference-gallery/kit/B-var.html#12 |
-|  | 단계 표 | 단계 | 할 일 | 쓰는 것 | 시간의 표 | 단계마다 같은 항목(담당 · 도구 · 시간)을 견줄 때 | 3~5행 × 3~4열 | `.tbl` | https://szxv7704-dot.github.io/design-reference-gallery/kit/B-var.html#13 |
+|  | 단계 표 | 단계 · 할 일 · 쓰는 것 · 시간의 표 | 단계마다 같은 항목(담당 · 도구 · 시간)을 견줄 때 | 3~5행 × 3~4열 | `.tbl` | https://szxv7704-dot.github.io/design-reference-gallery/kit/B-var.html#13 |
 | 사례 · 화면 설명 | 화면 짚기 | 캡처 한 장에 번호를 찍고 옆에 설명 | 실제 화면의 어디를 누르는지 보여 줄 때 | 캡처 1장 + 번호 3개 이하 | `.shot + .shot-img` | https://szxv7704-dot.github.io/design-reference-gallery/kit/B-var.html#14 |
 |  | 사람의 말 | 말 풍선 세 개, 가장 중요한 말 하나를 강조 | 화면이 없고 써 본 사람의 말이 있을 때 | 1~3개, 각 60자 이하 | `.quote` | https://szxv7704-dot.github.io/design-reference-gallery/kit/B-var.html#15 |
 |  | 한 건 이야기 | 상황 → 한 일 → 결과 세 칸 | 한 사례를 처음부터 끝까지 들려줄 때 | 세 칸, 칸마다 이름 + 2줄 | `.story` | https://szxv7704-dot.github.io/design-reference-gallery/kit/B-var.html#16 |
