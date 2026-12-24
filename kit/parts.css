@@ -2,7 +2,7 @@
    모양은 토큰(--ds-*)만 써서, 계열 CSS가 색 · 글꼴 · 테두리를 바꾼다. 그림은 그리지 않는다(사진 · 화면 캡처는 .ph 자리에 이미지로).
    성과 공유회: 사업 개요 · 추진 경과 · 증감 표시 · 목표 대비 달성 · 만족도 · 전후 비교 · 우수 사례 · 향후 계획
    기본 장표(docs/patterns.md): 한 문장 · 항목 · 용어 정의 · 인용 · 체계 · 추이 · 구성비 · 화면 짚기 · 질문 · 할 일
-   배치가 다른 구성: 번호 카드 흐름 · 맞는 예와 아닌 예 · 기준별 두 열 · 세로 단계 · 한 건 이야기 · 체크 목록 · 숫자 하나 크게 */
+   배치가 다른 구성: 번호 카드 흐름 · 맞는 예와 아닌 예 · 기준별 두 열 · 세로 단계 · 배경에서 목적(.why .aims .need) · 현안에서 해결(.solve .root .focus) · 한 건 이야기 · 체크 목록 · 숫자 하나 크게 */
 :root{
   --ds-on:var(--ds-ink); --ds-on-sub:var(--ds-sub); --ds-key:var(--ds-accent); --ds-track:var(--ds-c5,#E3E8ED);
   --ds-fs-body:28px; --ds-fs-label:24px; --ds-fs-sub:22px; --ds-fs-h:40px; --ds-fs-num:88px; --ds-fs-num-s:48px;
@@ -269,3 +269,103 @@
 .big p{margin:0;font:700 calc(var(--ds-fs-h) * 1.15)/1.4 var(--ds-font-title)}
 .big ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;font-size:var(--ds-fs-body);line-height:1.45;color:var(--ds-sub)}
 
+
+/* ── 배경 · 목적 1 · 근거 셋에서 목적 하나로: 왼쪽 근거 줄(ul, 2~3줄) → 묶는 선(i) → 오른쪽 목적(.w-aim) ── */
+.why{display:grid;grid-template-columns:1.2fr 120px 1fr;align-items:stretch;align-content:center;min-height:0}
+.why ul{list-style:none;margin:0;padding:0;display:grid;grid-auto-rows:1fr;gap:20px;min-width:0}
+.why li{background:var(--ds-surface);border-radius:var(--ds-radius);box-shadow:var(--ds-shadow);color:var(--ds-on);padding:30px 36px;display:grid;grid-template-columns:270px 1fr;gap:0 28px;align-items:center;min-height:164px;min-width:0}
+.why li b{font:600 calc(var(--ds-fs-num-s) * 1.25)/1 var(--ds-font-num);white-space:nowrap}
+.why li b small{margin-left:6px;font:600 var(--ds-fs-sub)/1 var(--ds-font-body);color:var(--ds-on-sub)}
+.why li.is-key b{color:var(--ds-key)}
+.why li p{margin:0;font-size:calc(var(--ds-fs-body) * 1.15);line-height:1.45}
+.why > i{position:relative}
+.why > i::before{content:"";position:absolute;left:16px;width:34px;top:calc(50% / var(--n,3));bottom:calc(50% / var(--n,3));border:4px solid var(--ds-c3);border-left:0;box-sizing:border-box}
+.why > i::after{content:"";position:absolute;left:50px;right:16px;top:50%;height:4px;margin-top:-2px;background:var(--ds-c3)}
+.why .w-aim{border-top:8px solid var(--ds-ink);border-bottom:2px solid var(--ds-line);display:flex;flex-direction:column;justify-content:center;gap:26px;padding:20px 0;min-width:0}
+.why .w-aim span{font:700 var(--ds-fs-body)/1.2 var(--ds-font-body);color:var(--ds-sub)}
+.why .w-aim b{font:700 var(--ds-fs-num-s)/1.35 var(--ds-font-title);text-wrap:balance}
+.why .w-aim p{margin:0;font-size:var(--ds-fs-body);line-height:1.5;color:var(--ds-sub)}
+
+/* ── 배경 · 목적 2 · 배경마다 짝 목적: 짝마다 위 배경(.a-why) → 화살(i) → 아래 목적(.a-aim). 2~3짝 ──────── */
+.aims{display:grid;grid-auto-flow:column;grid-template-rows:auto 76px auto;grid-auto-columns:1fr;column-gap:32px;align-content:center}
+.aims > div{min-width:0;display:flex;flex-direction:column;gap:16px}
+.aims .a-why{padding:0 8px 0 0}
+.aims span{font:700 var(--ds-fs-label)/1.2 var(--ds-font-body);color:var(--ds-sub)}
+.aims .a-why p{margin:0;font-size:calc(var(--ds-fs-body) * 1.2);line-height:1.5;color:var(--ds-ink)}
+.aims .a-why b{font:600 var(--ds-fs-num-s)/1.1 var(--ds-font-num);color:var(--ds-ink)}
+.aims > i{position:relative}
+.aims > i::before{content:"";position:absolute;left:18px;top:12px;bottom:16px;width:4px;background:var(--ds-c3)}
+.aims > i::after{content:"";position:absolute;left:10px;bottom:16px;width:20px;height:20px;border-right:4px solid var(--ds-c3);border-bottom:4px solid var(--ds-c3);box-sizing:border-box;transform:rotate(45deg)}
+.aims .a-aim{background:var(--ds-surface);border-radius:var(--ds-radius);box-shadow:var(--ds-shadow);color:var(--ds-on);padding:36px 36px 38px;min-height:290px}
+.aims .a-aim span{color:var(--ds-on-sub)}
+.aims .a-aim b{font:700 calc(var(--ds-fs-h) * 1.1)/1.35 var(--ds-font-title)}
+.aims .a-aim p{margin:auto 0 0;font-size:var(--ds-fs-body);line-height:1.5;color:var(--ds-on-sub)}
+.aims .a-aim.is-key b{color:var(--ds-key)}
+
+/* ── 배경 · 목적 3 · 필요와 지금의 격차: 같은 단위 막대 둘(--v, 큰 쪽 = 100). 모자란 만큼은 빗금(u), 아래에 목적 한 줄(.nd-aim) ── */
+.need{display:flex;flex-direction:column;justify-content:center;gap:34px}
+.nd{display:grid;grid-template-columns:220px 1fr 250px;gap:0 32px;align-items:center}
+.nd > span{font:700 var(--ds-fs-body)/1.35 var(--ds-font-body)}
+.nd > div{display:flex;height:112px}
+.nd > div i{display:block;flex:none;width:calc(var(--v) * 1%);background:var(--ds-c3)}
+.nd > div u{flex:1;display:grid;place-items:center;text-decoration:none;border:4px solid var(--ds-accent);box-sizing:border-box;min-width:0;
+  background:repeating-linear-gradient(135deg,var(--ds-line) 0 3px,transparent 3px 18px)}
+.nd > div u b{padding:10px 20px;background:var(--ds-bg);font:700 var(--ds-fs-h)/1 var(--ds-font-title);color:var(--ds-accent);white-space:nowrap}
+.nd > b{font:600 var(--ds-fs-num-s)/1 var(--ds-font-num);white-space:nowrap}
+.nd > b small{margin-left:6px;font:600 var(--ds-fs-sub)/1 var(--ds-font-body);color:var(--ds-sub)}
+.nd-aim{margin:26px 0 0;padding:30px 0 0;border-top:2px solid var(--ds-line);display:grid;grid-template-columns:220px 1fr;gap:0 32px;align-items:baseline;font:700 var(--ds-fs-h)/1.4 var(--ds-font-title)}
+.nd-aim span{font:700 var(--ds-fs-body)/1.4 var(--ds-font-body);color:var(--ds-sub)}
+
+/* ── 현안 → 해결 1 · 줄 맞춤: 줄마다 현안(.q) → 해결(.a) · 지표(.m, 지금 → 목표). 머리 줄은 .sv-head. 2~4줄 ── */
+.solve{display:flex;flex-direction:column;justify-content:center;gap:18px}
+.solve > div{display:grid;grid-template-columns:1fr 84px 1.1fr 350px;align-items:center}
+.solve .sv-head{font:700 var(--ds-fs-label)/1.2 var(--ds-font-body);color:var(--ds-sub)}
+.solve .sv-head span:nth-child(1){padding-left:4px}.solve .sv-head span:nth-child(2){grid-column:3;padding-left:36px}.solve .sv-head span:nth-child(3){padding-left:32px}
+.solve .sv{align-items:stretch;min-height:150px}
+.solve .q{margin:0;padding:18px 0;display:flex;flex-direction:column;justify-content:center;border-top:2px solid var(--ds-line);border-bottom:2px solid var(--ds-line);font-size:calc(var(--ds-fs-body) * 1.15);line-height:1.45;color:var(--ds-ink)}
+.solve .sv i{position:relative}
+.solve .sv i::before{content:"";position:absolute;left:16px;right:20px;top:50%;height:4px;margin-top:-2px;background:var(--ds-c3)}
+.solve .sv i::after{content:"";position:absolute;right:18px;top:50%;width:20px;height:20px;margin-top:-10px;box-sizing:border-box;border-top:4px solid var(--ds-c3);border-right:4px solid var(--ds-c3);transform:rotate(45deg)}
+.solve .a,.solve .m{margin:0;background:var(--ds-surface);color:var(--ds-on);display:flex;padding:18px 36px;min-width:0}
+.solve .a{flex-direction:column;justify-content:center;gap:8px;font:700 calc(var(--ds-fs-body) * 1.2)/1.4 var(--ds-font-body)}
+.solve .m{align-items:center;gap:14px;padding-left:32px;font:600 var(--ds-fs-h)/1 var(--ds-font-num);white-space:nowrap}
+.solve .m s{text-decoration:none;font-size:var(--ds-fs-body);color:var(--ds-on-sub)}
+.solve .m small{margin-left:3px;font:600 var(--ds-fs-sub)/1 var(--ds-font-body);color:var(--ds-on-sub)}
+.solve .sv.is-key .m b{color:var(--ds-key)}
+.solve .m b{font-weight:inherit}
+
+/* ── 현안 → 해결 2 · 원인에서 대책으로: 왼쪽 현안 하나(.r-top) → 원인(.r-why) → 대책(.r-do). 원인 수는 style="--n:3" ── */
+.root{display:grid;grid-template-columns:440px 96px 1fr 72px 1.15fr;grid-template-rows:auto repeat(var(--n,3),minmax(150px,auto));row-gap:20px;align-content:center}
+.root > span{font:700 var(--ds-fs-label)/1.2 var(--ds-font-body);color:var(--ds-sub)}
+.root > span:nth-of-type(1){grid-column:1}.root > span:nth-of-type(2){grid-column:3}.root > span:nth-of-type(3){grid-column:5}
+.root .r-top{grid-column:1;grid-row:2 / span var(--n,3);background:var(--ds-c1);color:#fff;border-radius:var(--ds-radius);padding:44px 40px;display:flex;flex-direction:column;justify-content:center;gap:24px;min-width:0}
+.root .r-top b{font:600 var(--ds-fs-num)/1 var(--ds-font-num)}
+.root .r-top b small{margin-left:6px;font:600 var(--ds-fs-h)/1 var(--ds-font-body)}
+.root .r-top p{margin:0;font:700 var(--ds-fs-h)/1.4 var(--ds-font-title)}
+.root > i{position:relative;grid-column:2}
+.root > i::before{content:"";position:absolute;left:46px;right:0;top:50%;height:4px;margin-top:-2px;background:var(--ds-c3)}
+.root > i::after{content:"";position:absolute;left:46px;top:-10px;bottom:-10px;width:4px;background:var(--ds-c3)}
+.root > i.r-first::after{top:50%;margin-top:-2px}.root > i.r-last::after{bottom:50%;margin-bottom:-2px}
+.root > i.r-mid::before{left:0}
+.root > u{position:relative;grid-column:4;text-decoration:none}
+.root > u::before{content:"";position:absolute;left:12px;right:16px;top:50%;height:4px;margin-top:-2px;background:var(--ds-c3)}
+.root > u::after{content:"";position:absolute;right:14px;top:50%;width:20px;height:20px;margin-top:-10px;box-sizing:border-box;border-top:4px solid var(--ds-c3);border-right:4px solid var(--ds-c3);transform:rotate(45deg)}
+.root .r-why{grid-column:3;margin:0;padding:18px 24px;border:2px solid var(--ds-line);border-radius:var(--ds-radius);display:flex;align-items:center;font-size:calc(var(--ds-fs-body) * 1.15);line-height:1.45}
+.root .r-do{grid-column:5;background:var(--ds-surface);border-radius:var(--ds-radius);box-shadow:var(--ds-shadow);color:var(--ds-on);padding:20px 32px;display:flex;flex-direction:column;justify-content:center;gap:10px;min-width:0}
+.root .r-do b{font:700 calc(var(--ds-fs-body) * 1.2)/1.35 var(--ds-font-title)}
+.root .r-do p{margin:0;font-size:var(--ds-fs-label);line-height:1.4;color:var(--ds-on-sub)}
+.root .r-do.is-key b{color:var(--ds-key)}
+
+/* ── 현안 → 해결 3 · 현안 하나에 조치 여럿: 왼쪽 현안(.f-now, 숫자 하나) + 오른쪽 조치 줄(ol, 담당 · 기한은 small). 2~4줄 ── */
+.focus{display:grid;grid-template-columns:1fr 1.35fr;gap:72px;align-items:center}
+.focus .f-now{display:flex;flex-direction:column;gap:30px;min-width:0}
+.focus .f-now span{font:700 var(--ds-fs-label)/1.2 var(--ds-font-body);color:var(--ds-sub)}
+.focus .f-now b{font:700 calc(var(--ds-fs-num) * 2)/.95 var(--ds-font-num);letter-spacing:-.02em;color:var(--ds-accent)}
+.focus .f-now b small{margin-left:8px;font:700 var(--ds-fs-num-s)/1 var(--ds-font-body);letter-spacing:0;color:var(--ds-ink)}
+.focus .f-now p{margin:0;font:700 var(--ds-fs-h)/1.4 var(--ds-font-title);text-wrap:balance}
+.focus ol{list-style:none;margin:0;padding:0;counter-reset:fo;display:flex;flex-direction:column;gap:20px;min-width:0}
+.focus li{counter-increment:fo;background:var(--ds-surface);border-radius:var(--ds-radius);box-shadow:var(--ds-shadow);color:var(--ds-on);display:grid;grid-template-columns:56px 1fr 210px;gap:0 24px;align-items:center;padding:30px 32px;min-width:0}
+.focus li::before{content:counter(fo);font:600 var(--ds-fs-num-s)/1 var(--ds-font-num);color:var(--ds-on-sub)}
+.focus li b{display:block;font:700 calc(var(--ds-fs-body) * 1.25)/1.35 var(--ds-font-title)}
+.focus li p{margin:10px 0 0;font-size:calc(var(--ds-fs-label) * 1.1);line-height:1.4;color:var(--ds-on-sub)}
+.focus li small{padding-left:22px;border-left:2px solid var(--ds-on-sub);font:600 var(--ds-fs-label)/1.5 var(--ds-font-body)}

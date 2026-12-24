@@ -74,7 +74,7 @@ DECKS.append({'id': 'var', 'name': '구성 모음', 'deck': '-var', 'flow': 'var
 # 역할마다 배치가 다른 구성 셋(src/flows/var.html) · 스타일마다 10장 예시에 쓰는 조합
 VAR = json.load(open(os.path.join(ROOT, 'data', 'variants.json'), encoding='utf-8'))
 ROLE_NAME = {r['id']: r['name'] for r in json.load(open(os.path.join(ROOT, 'data', 'roles.json'), encoding='utf-8'))['roles']}
-def pick(fam, role): return 'a' if role in ('cover', 'closing') else VAR['picks'][fam][VAR['order'].index(role)]
+def pick(fam, role): return 'a' if role in ('cover', 'closing') else None if role in VAR['extra'] else VAR['picks'][fam][VAR['order'].index(role)]
 
 # ── 상징 부품: 계열마다 다른 표지 · 목차 · 간지 · 맺음의 얼굴 ──
 def sig(fam, kind, i=0, n=5, num=''):
@@ -247,8 +247,8 @@ def guide(fam=None):
             [[p['name'], '`%s`' % p['id'], p['when'], p['cond'], part_md(p)] for p in PATTERNS]), '',
           '**역할마다 배치가 다른 구성 셋** — 같은 역할이라도 내용에 따라 배치를 고릅니다. 코드는 8에서 `구성: 역할 · 이름`으로 찾습니다.' + (' ★ = 이 스타일의 10장 예시가 쓴 구성(따라 할 필요는 없고, 내용에 맞는 것을 고릅니다).' if one else ''), '',
           T([['역할', '구성', '모습', '이럴 때', '분량', '부품']] + [['---'] * 6] +
-            [[ROLE_NAME[r] if i == 0 else '', v['name'] + (' ★' if one and pick(fam, r) == v['v'] else ''), v['look'], v['when'], v['cond'], part_md({'part': v['part']})]
-             for r in VAR['order'] for i, v in enumerate(VAR['roles'][r])]), '',
+            [[ROLE_NAME[r] if i == 0 else '', v['name'] + (' ★' if one and r in VAR['order'] and pick(fam, r) == v['v'] else ''), v['look'], v['when'], v['cond'], part_md({'part': v['part']})]
+             for r in VAR['order'] + VAR['extra'] for i, v in enumerate(VAR['roles'][r])]), '',
           '같은 역할이 한 덱에 여러 번 나오면 구성을 바꿔 가며 씁니다(모든 장이 같은 배치가 되지 않게).', '',
           '**고르는 순서** — 한 문단이 둘 이상에 맞으면 위에서부터 먼저 맞는 것:', '',
           '1. 숫자가 주인공이면 수 묶음(하나면 큰 숫자, 시간 축이 있으면 추이, 합이 100%면 구성비, 나머지는 막대 비교).',

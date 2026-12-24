@@ -117,6 +117,12 @@
 | 요약 | 세 줄 | 번호가 붙은 세 줄, 이름 + 설명 | 기억할 것이 서너 가지일 때 | 3~5개 | `.points` |
 |  | 네 칸 정리 ★ | 이름표가 붙은 네 칸 | 누가 · 무엇을 · 언제처럼 항목이 정해져 있을 때 | 3~4칸, 칸마다 2줄 | `.brief` |
 |  | 한 문장 | 화면 가운데 큰 한 문장과 받치는 말 | 한 줄로 줄일 수 있을 때 | 40자 이하 한 문장 + 1줄 | `.say` |
+| 배경 · 목적 | 근거 셋에서 목적 하나로 | 왼쪽 근거 수치를 선으로 묶어 오른쪽 목적에 잇는다 | 배경이 여럿이고 목적은 하나일 때. 가장 무난하다 | 근거 2~3줄, 목적 한 문장 | `.why` + `.w-aim` |
+|  | 배경마다 짝 목적 | 위 배경에서 아래 목적으로 짝마다 화살 | 목적이 여럿이고 배경과 하나씩 맞을 때 | 2~3짝 | `.aims` |
+|  | 필요와 지금의 격차 | 같은 단위 막대 둘, 모자란 만큼 빗금 | 모자란 양을 숫자로 말할 수 있을 때 | 막대 2개, 목적 한 문장 | `.need` + `.nd` |
+| 현안 → 해결 | 줄 맞춤과 지표 | 줄마다 현안 → 해결 | 지금 → 목표 | 현안이 여럿이고 목표 수치가 있을 때 | 2~4줄 | `.solve` + `.sv` |
+|  | 원인에서 대책으로 | 현안 하나에서 원인으로 갈라지고 원인마다 대책 | 왜 생겼는지부터 설명해야 할 때 | 현안 1, 원인 · 대책 2~3짝 | `.root` |
+|  | 현안 하나에 조치 여럿 | 왼쪽 큰 숫자 하나, 오른쪽 조치 줄마다 담당 · 기한 | 급한 현안 하나를 누가 언제까지 풀지 보고할 때 | 조치 2~4줄 | `.focus` |
 
 같은 역할이 한 덱에 여러 번 나오면 구성을 바꿔 가며 씁니다(모든 장이 같은 배치가 되지 않게).
 
@@ -387,6 +393,48 @@
 </section>
 ```
 
+구성: **배경 · 목적 · 근거 셋에서 목적 하나로**
+
+```html
+<section data-pattern="points" data-role="why" data-var="a" class="slide">
+  <div class="s-body">
+    <p class="kicker">추진 배경과 목적</p>
+    <h2 class="title">이미 쓰고 있지만, <em>배운 사람</em>은 적습니다</h2>
+    <div class="why fill">
+      <ul>
+        <li><b>6.2<small>시간</small></b><p>교직원이 한 주에 문서를 쓰는 시간</p></li>
+        <li><b>71<small>%</small></b><p>업무에 생성형 AI를 써 본 교직원</p></li>
+        <li class="is-key"><b>28<small>%</small></b><p>사용법과 주의점을 연수로 배운 교직원</p></li>
+      </ul>
+      <i aria-hidden="true"></i>
+      <div class="w-aim"><span>목적</span><b>모든 교직원이 배우고 나서 쓰게 한다</b><p>문서 쓰는 시간은 줄이고, 개인정보는 지킵니다.</p></div>
+    </div>
+  </div>
+  <p class="src">자료: ○○교육청 교직원 설문(가상 예시)</p>
+  <span class="page-no"></span>
+</section>
+```
+
+구성: **현안 → 해결 · 현안 하나에 조치 여럿**
+
+```html
+<section data-pattern="points" data-role="solve" data-var="c" class="slide">
+  <div class="s-body">
+    <p class="kicker">현안과 해결 방안</p>
+    <div class="focus fill">
+      <div class="f-now"><span>가장 급한 현안</span><b>37<small>건</small></b><p>점검한 문서 100건 가운데 개인정보가 남은 문서</p></div>
+      <ol>
+        <li><div><b>실습 전에 지우기부터 배운다</b><p>연수 첫 5분, 빠짐없이</p></div><small>교육연수원<br>3월부터</small></li>
+        <li><div><b>지우기 점검표를 나눠 준다</b><p>이름 · 연락처 · 생년월일 · 사진</p></div><small>각 학교<br>4월까지</small></li>
+        <li><div><b>분기마다 100건을 다시 점검한다</b><p>결과는 학교에 바로 알린다</p></div><small>정보 담당<br>분기 말</small></li>
+      </ol>
+    </div>
+  </div>
+  <p class="src">자료: ○○교육청 문서 점검(가상 예시)</p>
+  <span class="page-no"></span>
+</section>
+```
+
 ### 용어 정의 · `define`
 
 - 이런 내용일 때: "○○란", 용어 풀이, 개념 설명
@@ -551,6 +599,69 @@
 </section>
 ```
 
+구성: **배경 · 목적 · 배경마다 짝 목적**
+
+```html
+<section data-pattern="compare" data-role="why" data-var="b" class="slide">
+  <div class="s-body">
+    <p class="kicker">추진 배경과 목적</p>
+    <h2 class="title">세 가지 배경에 <em>목적을 하나씩</em> 답합니다</h2>
+    <div class="aims fill">
+      <div class="a-why"><span>배경 1</span><p>교직원이 한 주에 6.2시간을 문서 쓰는 데 보냅니다.</p></div>
+      <i aria-hidden="true"></i>
+      <div class="a-aim"><span>목적 1</span><b>문서 쓰는 시간을 줄인다</b><p>초안은 AI로, 확인은 사람이</p></div>
+      <div class="a-why"><span>배경 2</span><p>써 본 사람은 71%인데 배운 사람은 28%입니다.</p></div>
+      <i aria-hidden="true"></i>
+      <div class="a-aim"><span>목적 2</span><b>누구나 같은 내용을 배운다</b><p>직종과 경력에 관계없이 50분</p></div>
+      <div class="a-why"><span>배경 3</span><p>점검한 문서 100건 중 37건에 개인정보가 남아 있었습니다.</p></div>
+      <i aria-hidden="true"></i>
+      <div class="a-aim"><span>목적 3</span><b>개인정보를 지우고 쓴다</b><p>실습에 앞서 지우기부터</p></div>
+    </div>
+  </div>
+  <p class="src">자료: ○○교육청 교직원 설문 · 문서 점검(가상 예시)</p>
+  <span class="page-no"></span>
+</section>
+```
+
+구성: **현안 → 해결 · 줄 맞춤과 지표**
+
+```html
+<section data-pattern="compare" data-role="solve" data-var="a" class="slide">
+  <div class="s-body">
+    <p class="kicker">현안과 해결 방안</p>
+    <h2 class="title">현안 셋을 풀어 <em>열에 여덟은 계속 쓰게</em> 합니다</h2>
+    <div class="solve fill">
+      <div class="sv-head"><span>현안</span><span>해결</span><span>지금 → 목표</span></div>
+      <div class="sv"><p class="q">신청 1,200명, 정원 480명으로 자리가 모자란다</p><i aria-hidden="true"></i><p class="a">한 해 8회이던 연수를 20회로 늘린다</p><p class="m"><s>480</s>→<b>1,200<small>명</small></b></p></div>
+      <div class="sv"><p class="q">개인정보를 지우지 않고 넣는다</p><i aria-hidden="true"></i><p class="a">실습에 앞서 지우기 5분을 모두가 한다</p><p class="m"><s>37</s>→<b>0<small>건</small></b></p></div>
+      <div class="sv is-key"><p class="q">배우고 한 달이 지나면 쓰지 않는다</p><i aria-hidden="true"></i><p class="a">한 달 뒤 자기 사례를 들고 다시 모인다</p><p class="m"><s>54</s>→<b>80<small>%</small></b></p></div>
+    </div>
+  </div>
+  <p class="src">자료: ○○교육청 교육연수원(가상 예시) · 건수는 점검 문서 100건 기준</p>
+  <span class="page-no"></span>
+</section>
+```
+
+구성: **현안 → 해결 · 원인에서 대책으로**
+
+```html
+<section data-pattern="compare" data-role="solve" data-var="b" class="slide">
+  <div class="s-body">
+    <p class="kicker">현안과 해결 방안</p>
+    <h2 class="title">안 쓰게 되는 원인 셋, <em>내 문서로 실습</em>하는 것부터 풉니다</h2>
+    <div class="root fill" style="--n:3">
+      <span>현안</span><span>원인</span><span>대책</span>
+      <div class="r-top"><b>46<small>%</small></b><p>수료 한 달 뒤 쓰지 않는 사람</p></div>
+      <i class="r-first" aria-hidden="true"></i><p class="r-why">연수 예제가 내 업무와 다르다</p><u aria-hidden="true"></u><div class="r-do is-key"><b>내 문서로 실습한다</b><p>이번 주에 쓸 문서 한 건을 가져온다</p></div>
+      <i class="r-mid" aria-hidden="true"></i><p class="r-why">막혔을 때 물어볼 사람이 없다</p><u aria-hidden="true"></u><div class="r-do"><b>학교마다 길잡이를 한 명 둔다</b><p>먼저 배운 교직원이 맡는다</p></div>
+      <i class="r-last" aria-hidden="true"></i><p class="r-why">개인정보가 걱정돼 망설인다</p><u aria-hidden="true"></u><div class="r-do"><b>지우기 점검표를 나눠 준다</b><p>책상 위에 두는 한 쪽짜리</p></div>
+    </div>
+  </div>
+  <p class="src">자료: ○○교육청 교육연수원 수료자 설문(가상 예시)</p>
+  <span class="page-no"></span>
+</section>
+```
+
 ### 전→후 · `before-after`
 
 - 이런 내용일 때: 현행 → 개선, 사업 전 → 사업 후(숫자가 있는 짝)
@@ -687,6 +798,24 @@
     </div>
   </div>
   <p class="src">자료: ○○교육청 교육연수원 수료자 설문(가상 예시)</p>
+  <span class="page-no"></span>
+</section>
+```
+
+구성: **배경 · 목적 · 필요와 지금의 격차**
+
+```html
+<section data-pattern="bars" data-role="why" data-var="c" class="slide">
+  <div class="s-body">
+    <p class="kicker">추진 배경과 목적</p>
+    <h2 class="title">신청한 사람 다섯 중 <em>셋은 연수를 듣지 못합니다</em></h2>
+    <div class="need fill">
+      <div class="nd" style="--v:100"><span>연수 신청</span><div><i></i></div><b>1,200<small>명</small></b></div>
+      <div class="nd" style="--v:40"><span>지금 정원</span><div><i></i><u><b>720명 부족</b></u></div><b>480<small>명</small></b></div>
+      <p class="nd-aim"><span>목적</span>신청한 교직원 모두가 올해 안에 듣게 한다</p>
+    </div>
+  </div>
+  <p class="src">자료: ○○교육청 교육연수원 신청 현황(가상 예시)</p>
   <span class="page-no"></span>
 </section>
 ```
@@ -1168,6 +1297,20 @@ shadow: none
 - `.stepper` — 예: `<ol class="stepper fill">`
 - `.big` — 예: `<div class="big fill">`
 
+**배경 · 목적 / 현안 → 해결 구성: 픽셀 글꼴은 11의 배수 크기로**
+- `.why` — 예: `<div class="why fill">`
+- `.aims` — 예: `<div class="aims fill">`
+- `.a-why` — 예: `<div class="a-why">`
+- `.solve` — 예: `<div class="solve fill">`
+- `.q` — 예: `<p class="q">`
+- `.a` — 예: `<p class="a">`
+- `.root` — 예: `<div class="root fill" style="--n:3">`
+- `.r-why` — 예: `<p class="r-why">`
+- `.r-do` — 예: `<div class="r-do is-key">`
+- `.focus` — 예: `<div class="focus fill">`
+- `.a-aim` — 예: `<div class="a-aim">`
+- `.r-top` — 예: `<div class="r-top">`
+
 **사업 개요: 목적 · 대상 · 기간 · 규모 네 칸**
 - `.brief` — 예: `<div class="brief fill">`
 - `.is-key` — 예: `<li class="is-key">`
@@ -1281,6 +1424,45 @@ shadow: none
 
 **수치 · 숫자 하나 크게: 왼쪽 큰 숫자 하나, 오른쪽에 뜻 한 문장 + 받치는 두 줄**
 - `.big` — 예: `<div class="big fill">`
+
+**배경 · 목적 1 · 근거 셋에서 목적 하나로: 왼쪽 근거 줄(ul, 2~3줄) → 묶는 선(i) → 오른쪽 목적(.w-aim)**
+- `.why` — 예: `<div class="why fill">`
+- `.is-key` — 예: `<li class="is-key">`
+- `.w-aim` — 예: `<div class="w-aim">`
+
+**배경 · 목적 2 · 배경마다 짝 목적: 짝마다 위 배경(.a-why) → 화살(i) → 아래 목적(.a-aim). 2~3짝**
+- `.aims` — 예: `<div class="aims fill">`
+- `.a-why` — 예: `<div class="a-why">`
+- `.a-aim` — 예: `<div class="a-aim">`
+- `.is-key` — 예: `<li class="is-key">`
+
+**배경 · 목적 3 · 필요와 지금의 격차: 같은 단위 막대 둘(--v, 큰 쪽 = 100). 모자란 만큼은 빗금(u), 아래에 목적 한 줄(.nd-aim)**
+- `.need` — 예: `<div class="need fill">`
+- `.nd` — 예: `<div class="nd" style="--v:100">`
+- `.nd-aim` — 예: `<p class="nd-aim">`
+
+**현안 → 해결 1 · 줄 맞춤: 줄마다 현안(.q) → 해결(.a) · 지표(.m, 지금 → 목표). 머리 줄은 .sv-head. 2~4줄**
+- `.solve` — 예: `<div class="solve fill">`
+- `.sv-head` — 예: `<div class="sv-head">`
+- `.sv` — 예: `<div class="sv">`
+- `.q` — 예: `<p class="q">`
+- `.a` — 예: `<p class="a">`
+- `.m` — 예: `<p class="m">`
+- `.is-key` — 예: `<li class="is-key">`
+
+**현안 → 해결 2 · 원인에서 대책으로: 왼쪽 현안 하나(.r-top) → 원인(.r-why) → 대책(.r-do). 원인 수는 style="--n:3"**
+- `.root` — 예: `<div class="root fill" style="--n:3">`
+- `.r-top` — 예: `<div class="r-top">`
+- `.r-first` — 예: `<i class="r-first" aria-hidden="true">`
+- `.r-last` — 예: `<i class="r-last" aria-hidden="true">`
+- `.r-mid` — 예: `<i class="r-mid" aria-hidden="true">`
+- `.r-why` — 예: `<p class="r-why">`
+- `.r-do` — 예: `<div class="r-do is-key">`
+- `.is-key` — 예: `<li class="is-key">`
+
+**현안 → 해결 3 · 현안 하나에 조치 여럿: 왼쪽 현안(.f-now, 숫자 하나) + 오른쪽 조치 줄(ol, 담당 · 기한은 small). 2~4줄**
+- `.focus` — 예: `<div class="focus fill">`
+- `.f-now` — 예: `<div class="f-now">`
 
 ---
 

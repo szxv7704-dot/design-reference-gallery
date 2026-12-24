@@ -1,6 +1,7 @@
 {
- "_": "역할마다 배치가 다른 구성 셋. 코드는 src/flows/var.html(data-role · data-var). picks = 스타일마다 10장 예시에 쓰는 구성(역할 순서: flow concept compare steps case practice numbers summary)",
+ "_": "역할마다 배치가 다른 구성 셋. 코드는 src/flows/var.html(data-role · data-var). picks = 스타일마다 10장 예시에 쓰는 구성(역할 순서: flow concept compare steps case practice numbers summary). extra = 구성 셋은 있지만 10장 예시와 표지 덱의 짜임에는 넣지 않는 역할(2026-12-24)",
  "order": ["flow", "concept", "compare", "steps", "case", "practice", "numbers", "summary"],
+ "extra": ["why", "solve"],
  "picks": {"A": "ccacccab", "B": "aacaaaba", "C": "cbabbbac", "D": "aabbccca", "E": "bbbababc", "F": "bccaabcb", "G": "bbabaaba", "H": "aaccbcab", "I": "bacbcaab", "J": "caabbcbc", "K": "acbcabba", "L": "bbaccacb", "M": "aacacaba"},
  "roles": {
   "flow": [
@@ -16,7 +17,7 @@
   "compare": [
    {"v": "a", "name": "짝 줄", "look": "줄마다 왼쪽 → 오른쪽 한 짝", "when": "같은 것을 이렇게 바꾸라고 보여 줄 때", "cond": "2~3줄", "part": ".fix + .stack"},
    {"v": "b", "name": "전과 후 수치", "look": "같은 지표의 숫자를 좌우에 크게", "when": "두 쪽을 숫자로 견줄 수 있을 때", "cond": "2~3짝, 같은 단위", "part": ".ba + .ba-head"},
-   {"v": "c", "name": "기준별 두 열", "look": "기준 | 왼쪽 | 오른쪽 세 열의 대조표", "when": "여러 기준으로 두 대상을 따질 때", "cond": "기준 3~4줄, 칸마다 1줄", "part": ".vs"}
+   {"v": "c", "name": "기준별 두 열", "look": "기준 · 왼쪽 · 오른쪽 세 열의 대조표", "when": "여러 기준으로 두 대상을 따질 때", "cond": "기준 3~4줄, 칸마다 1줄", "part": ".vs"}
   ],
   "steps": [
    {"v": "a", "name": "가로 세 칸", "look": "단계마다 한 칸, 칸 안에 할 일 목록", "when": "단계마다 할 일이 여러 줄일 때", "cond": "3~4단계, 단계마다 3줄 이하", "part": ".road"},
@@ -42,6 +43,16 @@
    {"v": "a", "name": "세 줄", "look": "번호가 붙은 세 줄, 이름 + 설명", "when": "기억할 것이 서너 가지일 때", "cond": "3~5개", "part": ".points"},
    {"v": "b", "name": "네 칸 정리", "look": "이름표가 붙은 네 칸", "when": "누가 · 무엇을 · 언제처럼 항목이 정해져 있을 때", "cond": "3~4칸, 칸마다 2줄", "part": ".brief"},
    {"v": "c", "name": "한 문장", "look": "화면 가운데 큰 한 문장과 받치는 말", "when": "한 줄로 줄일 수 있을 때", "cond": "40자 이하 한 문장 + 1줄", "part": ".say"}
+  ],
+  "why": [
+   {"v": "a", "name": "근거 셋에서 목적 하나로", "look": "왼쪽 근거 수치를 선으로 묶어 오른쪽 목적에 잇는다", "when": "배경이 여럿이고 목적은 하나일 때. 가장 무난하다", "cond": "근거 2~3줄, 목적 한 문장", "part": ".why + .w-aim"},
+   {"v": "b", "name": "배경마다 짝 목적", "look": "위 배경에서 아래 목적으로 짝마다 화살", "when": "목적이 여럿이고 배경과 하나씩 맞을 때", "cond": "2~3짝", "part": ".aims"},
+   {"v": "c", "name": "필요와 지금의 격차", "look": "같은 단위 막대 둘, 모자란 만큼 빗금", "when": "모자란 양을 숫자로 말할 수 있을 때", "cond": "막대 2개, 목적 한 문장", "part": ".need + .nd"}
+  ],
+  "solve": [
+   {"v": "a", "name": "줄 맞춤과 지표", "look": "줄마다 현안 → 해결 · 지표(지금 → 목표)", "when": "현안이 여럿이고 목표 수치가 있을 때", "cond": "2~4줄", "part": ".solve + .sv"},
+   {"v": "b", "name": "원인에서 대책으로", "look": "현안 하나에서 원인으로 갈라지고 원인마다 대책", "when": "왜 생겼는지부터 설명해야 할 때", "cond": "현안 1, 원인 · 대책 2~3짝", "part": ".root"},
+   {"v": "c", "name": "현안 하나에 조치 여럿", "look": "왼쪽 큰 숫자 하나, 오른쪽 조치 줄마다 담당 · 기한", "when": "급한 현안 하나를 누가 언제까지 풀지 보고할 때", "cond": "조치 2~4줄", "part": ".focus"}
   ]
  }
 }

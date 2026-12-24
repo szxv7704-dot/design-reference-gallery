@@ -294,7 +294,7 @@
 |  | 맞는 예와 아닌 예 | 위에 낱말, 아래 두 칸에 ○ 예와 × 예 | 자주 헷갈리는 것과 선을 그어야 할 때 | 쪽마다 예 2~3개 | `.yesno` | https://szxv7704-dot.github.io/design-reference-gallery/kit/B-var.html#7 |
 | 비교 | 짝 줄 | 줄마다 왼쪽 → 오른쪽 한 짝 | 같은 것을 이렇게 바꾸라고 보여 줄 때 | 2~3줄 | `.fix + .stack` | https://szxv7704-dot.github.io/design-reference-gallery/kit/B-var.html#8 |
 |  | 전과 후 수치 | 같은 지표의 숫자를 좌우에 크게 | 두 쪽을 숫자로 견줄 수 있을 때 | 2~3짝, 같은 단위 | `.ba + .ba-head` | https://szxv7704-dot.github.io/design-reference-gallery/kit/B-var.html#9 |
-|  | 기준별 두 열 | 기준 | 왼쪽 | 오른쪽 세 열의 대조표 | 여러 기준으로 두 대상을 따질 때 | 기준 3~4줄, 칸마다 1줄 | `.vs` | https://szxv7704-dot.github.io/design-reference-gallery/kit/B-var.html#10 |
+|  | 기준별 두 열 | 기준 · 왼쪽 · 오른쪽 세 열의 대조표 | 여러 기준으로 두 대상을 따질 때 | 기준 3~4줄, 칸마다 1줄 | `.vs` | https://szxv7704-dot.github.io/design-reference-gallery/kit/B-var.html#10 |
 | 순서 · 절차 | 가로 세 칸 | 단계마다 한 칸, 칸 안에 할 일 목록 | 단계마다 할 일이 여러 줄일 때 | 3~4단계, 단계마다 3줄 이하 | `.road` | https://szxv7704-dot.github.io/design-reference-gallery/kit/B-var.html#11 |
 |  | 세로 단계 | 번호 동그라미를 세로선으로 잇고 이름 + 한 줄 | 단계가 4~5개이고 단계마다 한 줄이면 될 때 | 3~5단계, 단계마다 1줄 | `.stepper` | https://szxv7704-dot.github.io/design-reference-gallery/kit/B-var.html#12 |
 |  | 단계 표 | 단계 | 할 일 | 쓰는 것 | 시간의 표 | 단계마다 같은 항목(담당 · 도구 · 시간)을 견줄 때 | 3~5행 × 3~4열 | `.tbl` | https://szxv7704-dot.github.io/design-reference-gallery/kit/B-var.html#13 |
@@ -310,6 +310,12 @@
 | 요약 | 세 줄 | 번호가 붙은 세 줄, 이름 + 설명 | 기억할 것이 서너 가지일 때 | 3~5개 | `.points` | https://szxv7704-dot.github.io/design-reference-gallery/kit/B-var.html#23 |
 |  | 네 칸 정리 | 이름표가 붙은 네 칸 | 누가 · 무엇을 · 언제처럼 항목이 정해져 있을 때 | 3~4칸, 칸마다 2줄 | `.brief` | https://szxv7704-dot.github.io/design-reference-gallery/kit/B-var.html#24 |
 |  | 한 문장 | 화면 가운데 큰 한 문장과 받치는 말 | 한 줄로 줄일 수 있을 때 | 40자 이하 한 문장 + 1줄 | `.say` | https://szxv7704-dot.github.io/design-reference-gallery/kit/B-var.html#25 |
+| 배경 · 목적 | 근거 셋에서 목적 하나로 | 왼쪽 근거 수치를 선으로 묶어 오른쪽 목적에 잇는다 | 배경이 여럿이고 목적은 하나일 때. 가장 무난하다 | 근거 2~3줄, 목적 한 문장 | `.why + .w-aim` | https://szxv7704-dot.github.io/design-reference-gallery/kit/B-var.html#26 |
+|  | 배경마다 짝 목적 | 위 배경에서 아래 목적으로 짝마다 화살 | 목적이 여럿이고 배경과 하나씩 맞을 때 | 2~3짝 | `.aims` | https://szxv7704-dot.github.io/design-reference-gallery/kit/B-var.html#27 |
+|  | 필요와 지금의 격차 | 같은 단위 막대 둘, 모자란 만큼 빗금 | 모자란 양을 숫자로 말할 수 있을 때 | 막대 2개, 목적 한 문장 | `.need + .nd` | https://szxv7704-dot.github.io/design-reference-gallery/kit/B-var.html#28 |
+| 현안 → 해결 | 줄 맞춤과 지표 | 줄마다 현안 → 해결 · 지표(지금 → 목표) | 현안이 여럿이고 목표 수치가 있을 때 | 2~4줄 | `.solve + .sv` | https://szxv7704-dot.github.io/design-reference-gallery/kit/B-var.html#29 |
+|  | 원인에서 대책으로 | 현안 하나에서 원인으로 갈라지고 원인마다 대책 | 왜 생겼는지부터 설명해야 할 때 | 현안 1, 원인 · 대책 2~3짝 | `.root` | https://szxv7704-dot.github.io/design-reference-gallery/kit/B-var.html#30 |
+|  | 현안 하나에 조치 여럿 | 왼쪽 큰 숫자 하나, 오른쪽 조치 줄마다 담당 · 기한 | 급한 현안 하나를 누가 언제까지 풀지 보고할 때 | 조치 2~4줄 | `.focus` | https://szxv7704-dot.github.io/design-reference-gallery/kit/B-var.html#31 |
 
 그 밖의 구성(갈래 · 체계 · 추이 · 구성비 · 표 · 일정 · 사진 · 간지)과 모든 구성의 코드는 각 스타일의 적용 안내(`kit/{ID}.md`)에 들어 있다.
 **장마다 내용에 맞는 구성을 고른다.** 같은 역할이 여러 번 나오면 구성을 바꿔 쓴다. 넘치면 글자를 줄이지 말고 장을 나눈다.

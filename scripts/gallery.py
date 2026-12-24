@@ -388,12 +388,12 @@ def var_cards(role, f, up='', mark=False):
     """그 역할의 구성 셋을 스타일 f 로 나란히. mark = 그 스타일의 10장 예시가 쓴 구성에 표시"""
     out = []
     for v in VAR['roles'][role]:
-        n = VARN[(role, v['v'])]; on = mark and kit.pick(f, role) == v['v']
+        n = VARN[(role, v['v'])]; on = mark and role in VAR['order'] and kit.pick(f, role) == v['v']
         use = ' · '.join(u['name'] for u in users(role, v['v']))
         out.append('<a class="vc%s" href="%skit/%s-var.html#%d" target="_blank" rel="noopener" data-n="%d"><img src="%s%s" alt="%s · %s" loading="lazy" width="640" height="360">'
                    '<b>%s%s</b><p class="w">%s</p><p>이럴 때 · %s</p><p>분량 · %s%s</p></a>' % (
             ' on' if on else '', up, f, n, n, up, th(f, '-var', n), E(RN[role]['name']), E(v['name']), E(v['name']), ' <span class="badge ok">이 예시에 씀</span>' if on else '',
-            E(v['look']), E(v['when']), E(v['cond']), '' if mark else ('<br>10장 예시에 쓴 스타일 · ' + E(use or '없음'))))
+            E(v['look']), E(v['when']), E(v['cond']), '' if mark or role not in VAR['order'] else ('<br>10장 예시에 쓴 스타일 · ' + E(use or '없음'))))
     return '<div class="var3">%s</div>' % ''.join(out)
 
 # ── styles/{id}.html ──
@@ -415,7 +415,7 @@ for s in STYLES:
     B.append('<h2>다른 내용에 써 보기 <small>성격이 다른 본문 %d장 — 가상 주제: 학교 독서 활동</small></h2><div class="minis">%s</div>' % (len(SET2), ''.join(
         '<a class="mc" href="../kit/%s-set2.html#%d" target="_blank" rel="noopener"><img src="../%s" alt="" loading="lazy" width="640" height="360"><b>%s</b></a>' % (f, x['n'], th(f, '-set2', x['n']), E(x['title'])) for x in SET2)))
     B.append('<h2>다른 구성으로 바꾸기 <small>역할마다 배치가 다른 구성 셋 — 내용에 맞는 것을 고릅니다</small></h2><p class="note">파란 테두리가 위 10장 예시에 쓴 구성입니다. 나머지 둘도 이 스타일로 그대로 쓸 수 있습니다. <a href="../kit/%s-var.html" target="_blank" rel="noopener">구성 모음 넘겨 보기</a></p>' % f)
-    for r in VAR['order']: B.append('<h3>%s <small>%s</small></h3>%s' % (E(RN[r]['name']), E(RN[r]['purpose']), var_cards(r, f, '../', True)))
+    for r in VAR['order'] + VAR['extra']: B.append('<h3>%s <small>%s</small></h3>%s' % (E(RN[r]['name']), E(RN[r]['purpose']), var_cards(r, f, '../', True)))
     B.append('<h2>AI에게 전달하기</h2><p class="note">아래 요청문을 복사해 발표 내용과 함께 AI 대화창에 붙여 넣으세요. 주소만 건네는 것으로는 적용이 끝나지 않습니다. AI가 구성안을 먼저 보여 주면 확인한 뒤 만들게 하세요.</p><pre class="req" id="req">%s</pre>' % E(req_apply(s)))
     B.append('<details><summary>파일과 자료</summary><ul><li>적용 안내(AI용, 디자인 규칙 · 구성별 코드 · 뼈대): <a href="../kit/%s.md">kit/%s.md</a></li><li>스타일 CSS: <a href="../kit/v1/%s.css">kit/v1/%s.css</a> · 넘김 엔진: <a href="../kit/v1/deck.js">kit/v1/deck.js</a></li>'
              '<li>더 많은 구성 예시: <a href="../kit/%s-plan.html">계획안 발표 12장</a>(체계 · 일정 · 표 · 구성비) · <a href="../kit/%s.html">성과 공유회 13장</a>(막대 · 전후 · 사진)</li>'
@@ -674,7 +674,7 @@ C += ['## 제목 글자 스타일 (%d가지)' % len(TYS), '', '표지 제목 글
 for t in TYS: C.append('| %s | %s | %s | %s | %s | %s | %stype.html#%s |' % (t['name'], t['en'], t['how'], t['make'], t['when'], t['font'] + (' (가나다 전용)' if t['hand'] else ''), BASE, t['id']))
 C += ['']
 C += ['## 구성 (역할마다 배치가 다른 셋. 모든 스타일에서 같은 이름으로 쓴다)', '', '| 역할 | 구성 | 모습 | 이럴 때 | 알맞은 분량 | 부품 | 보기(B 스타일) |', '|---|---|---|---|---|---|---|']
-for r in VAR['order']:
+for r in VAR['order'] + VAR['extra']:
     for i, v in enumerate(VAR['roles'][r]): C.append('| %s | %s | %s | %s | %s | `%s` | %skit/B-var.html#%d |' % (RN[r]['name'] if i == 0 else '', v['name'], v['look'], v['when'], v['cond'], v['part'], BASE, VARN[(r, v['v'])]))
 C += ['', '그 밖의 구성(갈래 · 체계 · 추이 · 구성비 · 표 · 일정 · 사진 · 간지)과 모든 구성의 코드는 각 스타일의 적용 안내(`kit/{ID}.md`)에 들어 있다.',
       '**장마다 내용에 맞는 구성을 고른다.** 같은 역할이 여러 번 나오면 구성을 바꿔 쓴다. 넘치면 글자를 줄이지 말고 장을 나눈다.', '',
