@@ -316,6 +316,12 @@
 | 현안 → 해결 | 줄 맞춤과 지표 | 줄마다 현안 → 해결 · 지표(지금 → 목표) | 현안이 여럿이고 목표 수치가 있을 때 | 2~4줄 | `.solve + .sv` | https://szxv7704-dot.github.io/design-reference-gallery/kit/B-var.html#29 |
 |  | 원인에서 대책으로 | 현안 하나에서 원인으로 갈라지고 원인마다 대책 | 왜 생겼는지부터 설명해야 할 때 | 현안 1, 원인 · 대책 2~3짝 | `.root` | https://szxv7704-dot.github.io/design-reference-gallery/kit/B-var.html#30 |
 |  | 현안 하나에 조치 여럿 | 왼쪽 큰 숫자 하나, 오른쪽 조치 줄마다 담당 · 기한 | 급한 현안 하나를 누가 언제까지 풀지 보고할 때 | 조치 2~4줄 | `.focus` | https://szxv7704-dot.github.io/design-reference-gallery/kit/B-var.html#31 |
+| 결정 요청 | 안 둘을 견주어 정하기 | 같은 기준으로 1안 · 2안을 견주고 권하는 안에 표시, 아래 요청 한 줄 | 안이 둘이고 하나를 골라야 할 때 | 안 2, 기준 3~4줄 | `.dc + .dc-t` | https://szxv7704-dot.github.io/design-reference-gallery/kit/B-var.html#32 |
+|  | 정해 주실 것 목록 | 줄마다 정할 것 · 담당 부서 의견 · 기한 | 정할 것이 여럿일 때. 보고의 맨 끝 | 2~4줄 | `.ak` | https://szxv7704-dot.github.io/design-reference-gallery/kit/B-var.html#33 |
+| 예상 질의 답변 | 질문 하나에 수치로 답하기 | 위 질문, 아래 답과 큰 근거 수치, 이어질 질문까지 | 반드시 나올 질문 하나를 깊게 준비할 때 | 질문 1, 답 1~2문장, 수치 1 | `.rp` | https://szxv7704-dot.github.io/design-reference-gallery/kit/B-var.html#34 |
+|  | 질문 모음 | 줄마다 질문 · 답 한 문장 · 근거 수치 | 발표 뒤 질의응답 때 띄워 둘 때 | 3~5줄 | `.qa` | https://szxv7704-dot.github.io/design-reference-gallery/kit/B-var.html#35 |
+| 지적 · 조치 결과 | 지적마다 조치 결과 | 줄마다 지적 · 조치 · 상태(채운 원 = 끝남, 반원 = 하는 중) | 지적이 적어 하나씩 답할 때 | 2~4줄 | `.fu` | https://szxv7704-dot.github.io/design-reference-gallery/kit/B-var.html#36 |
+|  | 남은 것 먼저 | 왼쪽 한 칸 = 한 건 원, 오른쪽 남은 것과 기한 | 지적이 많고 남은 것만 설명하면 될 때 | 전체 6~16건, 남은 것 2~4줄 | `.lf` | https://szxv7704-dot.github.io/design-reference-gallery/kit/B-var.html#37 |
 
 그 밖의 구성(갈래 · 체계 · 추이 · 구성비 · 표 · 일정 · 사진 · 간지)과 모든 구성의 코드는 각 스타일의 적용 안내(`kit/{ID}.md`)에 들어 있다.
 **장마다 내용에 맞는 구성을 고른다.** 같은 역할이 여러 번 나오면 구성을 바꿔 쓴다. 넘치면 글자를 줄이지 말고 장을 나눈다.
@@ -343,6 +349,9 @@
 | 사례 · 화면 설명 | 실제로는 어떤 모습인가? | — |
 | 실습 과제 · 행동 안내 | 청중이 지금 무엇을 하나? | #108 내가 보이시나요? |
 | 요약 | 무엇을 기억하나? | #127 둥근 밑줄 |
+| 결정 요청 | 무엇을 정해 주면 되나? | — |
+| 예상 질의 답변 | 물으면 무엇으로 답하나? | — |
+| 지적 · 조치 결과 | 지난 지적은 어떻게 됐나? | — |
 
 ### 스타일별 10장 예시의 구성 조합
 

@@ -124,6 +124,12 @@
 | 현안 → 해결 | 줄 맞춤과 지표 | 줄마다 현안 → 해결 · 지표(지금 → 목표) | 현안이 여럿이고 목표 수치가 있을 때 | 2~4줄 | `.solve` + `.sv` |
 |  | 원인에서 대책으로 | 현안 하나에서 원인으로 갈라지고 원인마다 대책 | 왜 생겼는지부터 설명해야 할 때 | 현안 1, 원인 · 대책 2~3짝 | `.root` |
 |  | 현안 하나에 조치 여럿 | 왼쪽 큰 숫자 하나, 오른쪽 조치 줄마다 담당 · 기한 | 급한 현안 하나를 누가 언제까지 풀지 보고할 때 | 조치 2~4줄 | `.focus` |
+| 결정 요청 | 안 둘을 견주어 정하기 | 같은 기준으로 1안 · 2안을 견주고 권하는 안에 표시, 아래 요청 한 줄 | 안이 둘이고 하나를 골라야 할 때 | 안 2, 기준 3~4줄 | `.dc` + `.dc-t` |
+|  | 정해 주실 것 목록 | 줄마다 정할 것 · 담당 부서 의견 · 기한 | 정할 것이 여럿일 때. 보고의 맨 끝 | 2~4줄 | `.ak` |
+| 예상 질의 답변 | 질문 하나에 수치로 답하기 | 위 질문, 아래 답과 큰 근거 수치, 이어질 질문까지 | 반드시 나올 질문 하나를 깊게 준비할 때 | 질문 1, 답 1~2문장, 수치 1 | `.rp` |
+|  | 질문 모음 | 줄마다 질문 · 답 한 문장 · 근거 수치 | 발표 뒤 질의응답 때 띄워 둘 때 | 3~5줄 | `.qa` |
+| 지적 · 조치 결과 | 지적마다 조치 결과 | 줄마다 지적 · 조치 · 상태(채운 원 = 끝남, 반원 = 하는 중) | 지적이 적어 하나씩 답할 때 | 2~4줄 | `.fu` |
+|  | 남은 것 먼저 | 왼쪽 한 칸 = 한 건 원, 오른쪽 남은 것과 기한 | 지적이 많고 남은 것만 설명하면 될 때 | 전체 6~16건, 남은 것 2~4줄 | `.lf` |
 
 같은 역할이 한 덱에 여러 번 나오면 구성을 바꿔 가며 씁니다(모든 장이 같은 배치가 되지 않게).
 
@@ -436,6 +442,48 @@
 </section>
 ```
 
+구성: **결정 요청 · 정해 주실 것 목록**
+
+```html
+<section data-pattern="points" data-role="decide" data-var="b" class="slide">
+  <div class="s-body">
+    <p class="kicker">정해 주실 것</p>
+    <h2 class="title">오늘 정해 주실 것은 <em>세 가지</em>입니다</h2>
+    <ol class="ak fill">
+      <li><b>연수를 20회로 늘릴지</b><p><span>담당 부서 의견</span>늘려야 신청자 모두가 듣는다</p><small><span>기한</span>12월 안</small></li>
+      <li><b>학교 길잡이를 업무 분장에 넣을지</b><p><span>담당 부서 의견</span>넣어야 담당이 바뀌어도 이어진다</p><small><span>기한</span>1월 중순</small></li>
+      <li><b>점검 결과를 어디까지 알릴지</b><p><span>담당 부서 의견</span>해당 학교에만 알린다</p><small><span>기한</span>1월 말</small></li>
+    </ol>
+  </div>
+  <p class="src">자료: ○○교육청 교육연수원(가상 예시)</p>
+  <span class="page-no"></span>
+</section>
+```
+
+구성: **지적과 조치 · 남은 것 먼저**
+
+```html
+<section data-pattern="points" data-role="follow" data-var="b" class="slide">
+  <div class="s-body">
+    <p class="kicker">지난 지적과 조치 결과</p>
+    <h2 class="title">지적 12건 중 <em>3건이 남았습니다</em></h2>
+    <div class="lf fill">
+      <div>
+        <div class="lf-c" role="img" aria-label="지적 12건: 끝남 9, 하는 중 2, 시작 전 1"><i class="is-done"></i><i class="is-done"></i><i class="is-done"></i><i class="is-done"></i><i class="is-done"></i><i class="is-done"></i><i class="is-done"></i><i class="is-done"></i><i class="is-done"></i><i class="is-on"></i><i class="is-on"></i><i></i></div>
+        <p class="lf-g"><span>끝남<b>9</b></span><span>하는 중<b>2</b></span><span>시작 전<b>1</b></span></p>
+      </div>
+      <ol>
+        <li><div><b>연수 정원 늘리기</b><p>하는 중 · 20회 안을 올렸다</p></div><small>12월 안<br>교육연수원</small></li>
+        <li><div><b>학교마다 길잡이 두기</b><p>하는 중 · 절반이 정했다</p></div><small>3월까지<br>각 학교</small></li>
+        <li><div><b>점검 결과 알리는 기준</b><p>시작 전 · 범위를 먼저 정해야 한다</p></div><small>4월까지<br>정보 담당</small></li>
+      </ol>
+    </div>
+  </div>
+  <p class="src">자료: ○○교육청 2026 하반기 협의회 지적 사항(가상 예시)</p>
+  <span class="page-no"></span>
+</section>
+```
+
 ### 용어 정의 · `define`
 
 - 이런 내용일 때: "○○란", 용어 풀이, 개념 설명
@@ -663,6 +711,48 @@
 </section>
 ```
 
+구성: **결정 요청 · 안 둘을 견주어 정하기**
+
+```html
+<section data-pattern="compare" data-role="decide" data-var="a" class="slide">
+  <div class="s-body">
+    <p class="kicker">정해 주실 것</p>
+    <h2 class="title"><em>집합 연수 20회</em>로 정해 주시기를 요청합니다</h2>
+    <div class="dc fill">
+      <div class="dc-t">
+        <span></span><h3 class="is-key">1안 · 집합 연수 20회 <small>권하는 안</small></h3><h3>2안 · 집합 8회 + 녹화 강의</h3>
+        <span>듣는 사람</span><p class="is-key">1,200명</p><p>1,200명</p>
+        <span>직접 실습</span><p class="is-key">모두</p><p>480명만</p>
+        <span>드는 예산</span><p class="is-key">4,000만 원</p><p>1,800만 원</p>
+        <span>시작</span><p class="is-key">3월</p><p>2월</p>
+      </div>
+      <p class="dc-ask"><span>요청</span><b>모두가 직접 해 보는 1안으로 정해 주십시오.</b><span>12월 안에</span></p>
+    </div>
+  </div>
+  <p class="src">자료: ○○교육청 교육연수원 산출(가상 예시) · 집합 1회 200만 원, 녹화 제작 200만 원</p>
+  <span class="page-no"></span>
+</section>
+```
+
+구성: **지적과 조치 · 지적마다 조치 결과**
+
+```html
+<section data-pattern="compare" data-role="follow" data-var="a" class="slide">
+  <div class="s-body">
+    <p class="kicker">지난 지적과 조치 결과</p>
+    <h2 class="title">지적 셋 중 둘은 끝냈고 <em>하나는 결정을 기다립니다</em></h2>
+    <div class="fu fill">
+      <div class="fu-h"><span>지적</span><span>조치</span><span style="padding-left:0">상태</span></div>
+      <div class="fr"><p class="q">예제가 실제 업무와 다르다</p><p class="a">직종별 예제 24개를 새로 만들었다<small>행정 · 교무 · 급식 · 시설</small></p><div class="st is-done"><i aria-hidden="true"></i><b>끝남</b><small>10월</small></div></div>
+      <div class="fr"><p class="q">연수 뒤에 확인하지 않는다</p><p class="a">한 달 뒤 사례 나눔을 넣었다<small>수료자 전원 대상</small></p><div class="st is-done"><i aria-hidden="true"></i><b>끝남</b><small>11월</small></div></div>
+      <div class="fr is-key"><p class="q">정원이 모자라 듣지 못한다</p><p class="a">20회로 늘리는 안을 올렸다<small>정원 480명에서 1,200명으로</small></p><div class="st is-on"><i aria-hidden="true"></i><b>하는 중</b><small>12월 안에 결정</small></div></div>
+    </div>
+  </div>
+  <p class="src">자료: ○○교육청 2026 하반기 협의회 지적 사항(가상 예시)</p>
+  <span class="page-no"></span>
+</section>
+```
+
 ### 전→후 · `before-after`
 
 - 이런 내용일 때: 현행 → 개선, 사업 전 → 사업 후(숫자가 있는 짝)
@@ -773,6 +863,25 @@
     </div>
   </div>
   <p class="src">자료: ○○교육청 교육연수원 수료자 설문(가상 예시)</p>
+  <span class="page-no"></span>
+</section>
+```
+
+구성: **예상 질의 · 질문 하나에 수치로 답하기**
+
+```html
+<section data-pattern="numbers" data-role="qna" data-var="a" class="slide">
+  <div class="s-body">
+    <p class="kicker">예상 질의와 답변</p>
+    <h2 class="title">지우기부터 가르치니 <em>9건으로</em> 줄었습니다</h2>
+    <div class="rp fill">
+      <div class="rp-q"><span>질문</span><p>업무 문서를 AI에 넣어도 안전합니까?</p></div>
+      <div class="rp-a"><span>답변</span><p>개인정보를 지운 문서만 넣게 합니다. 시범 학교에서는 남은 문서가 넉 달 만에 넷 중 하나로 줄었습니다.</p>
+        <span>이어질 질문</span><p class="rp-n"><b>남은 9건은 무엇입니까?</b>파일 이름에 사람 이름이 든 문서입니다. 점검표에 더했습니다.</p></div>
+      <div class="rp-e"><span>근거</span><b><s>37건 →</s>9<small>건</small></b><p>점검한 문서 100건 가운데 개인정보가 남은 문서, 7월과 11월</p></div>
+    </div>
+  </div>
+  <p class="src">자료: ○○교육청 시범 학교 문서 점검(가상 예시)</p>
   <span class="page-no"></span>
 </section>
 ```
@@ -894,6 +1003,26 @@
       </table>
     </div>
   </div>
+  <span class="page-no"></span>
+</section>
+```
+
+구성: **예상 질의 · 질문 모음**
+
+```html
+<section data-pattern="table" data-role="qna" data-var="b" class="slide">
+  <div class="s-body">
+    <p class="kicker">예상 질의와 답변</p>
+    <h2 class="title">나올 만한 질문 넷, <em>답마다 숫자</em>를 붙였습니다</h2>
+    <div class="qa fill">
+      <div class="qa-h"><span>질문</span><span>답변</span><span>근거</span></div>
+      <div class="qr"><p class="q">듣고 나면 정말 씁니까?</p><p class="a">한 달 뒤에도 절반 넘게 씁니다</p><b>54<small>%</small></b></div>
+      <div class="qr"><p class="q">예산이 왜 더 듭니까?</p><p class="a">회차를 늘리기 때문입니다</p><b><s>8 →</s>20<small>회</small></b></div>
+      <div class="qr"><p class="q">개인정보는 안전합니까?</p><p class="a">지우고 넣게 해 크게 줄었습니다</p><b><s>37 →</s>9<small>건</small></b></div>
+      <div class="qr"><p class="q">처음 쓰는 사람도 따라옵니까?</p><p class="a">거의 모두 실습을 끝까지 마쳤습니다</p><b>96<small>%</small></b></div>
+    </div>
+  </div>
+  <p class="src">자료: ○○교육청 교육연수원(가상 예시) · 건수는 점검 문서 100건 기준</p>
   <span class="page-no"></span>
 </section>
 ```
@@ -1386,6 +1515,47 @@ radius: 6px
 **현안 → 해결 3 · 현안 하나에 조치 여럿: 왼쪽 현안(.f-now, 숫자 하나) + 오른쪽 조치 줄(ol, 담당 · 기한은 small). 2~4줄**
 - `.focus` — 예: `<div class="focus fill">`
 - `.f-now` — 예: `<div class="f-now">`
+
+**결정 요청 1 · 안 둘을 견주어 정하기: 기준(span) · 1안 · 2안 세 열 표. 권하는 안의 칸마다 .is-key, 아래에 요청 한 줄(.dc-ask)**
+- `.dc` — 예: `<div class="dc fill">`
+- `.dc-t` — 예: `<div class="dc-t">`
+- `.is-key` — 예: `<li class="is-key">`
+- `.dc-ask` — 예: `<p class="dc-ask">`
+
+**결정 요청 2 · 정해 주실 것 목록: 줄마다 번호 · 정할 것(b) + 우리 의견(p) · 기한(small). 2~4줄**
+- `.ak` — 예: `<ol class="ak fill">`
+
+**예상 질의 1 · 질문 하나에 수치로 답하기: 위 질문(.rp-q), 아래 왼쪽 답(.rp-a) · 오른쪽 근거 수치(.rp-e). 이어질 질문은 .rp-n**
+- `.rp` — 예: `<div class="rp fill">`
+- `.rp-q` — 예: `<div class="rp-q">`
+- `.rp-a` — 예: `<div class="rp-a">`
+- `.rp-n` — 예: `<p class="rp-n">`
+- `.rp-e` — 예: `<div class="rp-e">`
+
+**예상 질의 2 · 질문 모음: 줄마다 질문(.q) · 답 한 문장(.a) · 근거 수치(b). 3~5줄**
+- `.qa` — 예: `<div class="qa fill">`
+- `.qa-h` — 예: `<div class="qa-h">`
+- `.qr` — 예: `<div class="qr">`
+- `.q` — 예: `<p class="q">`
+- `.a` — 예: `<p class="a">`
+
+**지적 · 조치 1 · 지적마다 조치 결과: 줄마다 지적(.q) → 조치(.a) · 상태(.st: is-done 끝남 / is-on 하는 중 / 없음 시작 전). 2~4줄**
+- `.fu` — 예: `<div class="fu fill">`
+- `.fu-h` — 예: `<div class="fu-h">`
+- `.fr` — 예: `<div class="fr">`
+- `.q` — 예: `<p class="q">`
+- `.a` — 예: `<p class="a">`
+- `.st` — 예: `<div class="st is-done">`
+- `.is-key` — 예: `<li class="is-key">`
+- `.lf-c` — 예: `<div class="lf-c" role="img" aria-label="지적 12건: 끝남 9, 하는 중 2, 시작 전 1">`
+- `.is-done` — 예: `<div class="st is-done">`
+- `.is-on` — 예: `<div class="st is-on">`
+
+**지적 · 조치 2 · 남은 것 먼저: 왼쪽 한 칸 = 한 건 원(.lf-c)과 범례, 오른쪽 남은 것 줄(ol, 기한은 small)**
+- `.lf` — 예: `<div class="lf fill">`
+- `.lf-c` — 예: `<div class="lf-c" role="img" aria-label="지적 12건: 끝남 9, 하는 중 2, 시작 전 1">`
+- `.is-done` — 예: `<div class="st is-done">`
+- `.lf-g` — 예: `<p class="lf-g">`
 
 ---
 

@@ -1,7 +1,7 @@
 {
- "_": "역할마다 배치가 다른 구성 셋. 코드는 src/flows/var.html(data-role · data-var). picks = 스타일마다 10장 예시에 쓰는 구성(역할 순서: flow concept compare steps case practice numbers summary). extra = 구성 셋은 있지만 10장 예시와 표지 덱의 짜임에는 넣지 않는 역할(2026-12-24)",
+ "_": "역할마다 배치가 다른 구성 셋(답하는 장표 decide · qna · follow 는 한 건용 · 여러 건용 둘). 코드는 src/flows/var.html(data-role · data-var). picks = 스타일마다 10장 예시에 쓰는 구성(역할 순서: flow concept compare steps case practice numbers summary). extra = 구성 셋은 있지만 10장 예시와 표지 덱의 짜임에는 넣지 않는 역할(2026-12-24)",
  "order": ["flow", "concept", "compare", "steps", "case", "practice", "numbers", "summary"],
- "extra": ["why", "solve"],
+ "extra": ["why", "solve", "decide", "qna", "follow"],
  "picks": {"A": "ccacccab", "B": "aacaaaba", "C": "cbabbbac", "D": "aabbccca", "E": "bbbababc", "F": "bccaabcb", "G": "bbabaaba", "H": "aaccbcab", "I": "bacbcaab", "J": "caabbcbc", "K": "acbcabba", "L": "bbaccacb", "M": "aacacaba"},
  "roles": {
   "flow": [
@@ -53,6 +53,18 @@
    {"v": "a", "name": "줄 맞춤과 지표", "look": "줄마다 현안 → 해결 · 지표(지금 → 목표)", "when": "현안이 여럿이고 목표 수치가 있을 때", "cond": "2~4줄", "part": ".solve + .sv"},
    {"v": "b", "name": "원인에서 대책으로", "look": "현안 하나에서 원인으로 갈라지고 원인마다 대책", "when": "왜 생겼는지부터 설명해야 할 때", "cond": "현안 1, 원인 · 대책 2~3짝", "part": ".root"},
    {"v": "c", "name": "현안 하나에 조치 여럿", "look": "왼쪽 큰 숫자 하나, 오른쪽 조치 줄마다 담당 · 기한", "when": "급한 현안 하나를 누가 언제까지 풀지 보고할 때", "cond": "조치 2~4줄", "part": ".focus"}
+  ],
+  "decide": [
+   {"v": "a", "name": "안 둘을 견주어 정하기", "look": "같은 기준으로 1안 · 2안을 견주고 권하는 안에 표시, 아래 요청 한 줄", "when": "안이 둘이고 하나를 골라야 할 때", "cond": "안 2, 기준 3~4줄", "part": ".dc + .dc-t"},
+   {"v": "b", "name": "정해 주실 것 목록", "look": "줄마다 정할 것 · 담당 부서 의견 · 기한", "when": "정할 것이 여럿일 때. 보고의 맨 끝", "cond": "2~4줄", "part": ".ak"}
+  ],
+  "qna": [
+   {"v": "a", "name": "질문 하나에 수치로 답하기", "look": "위 질문, 아래 답과 큰 근거 수치, 이어질 질문까지", "when": "반드시 나올 질문 하나를 깊게 준비할 때", "cond": "질문 1, 답 1~2문장, 수치 1", "part": ".rp"},
+   {"v": "b", "name": "질문 모음", "look": "줄마다 질문 · 답 한 문장 · 근거 수치", "when": "발표 뒤 질의응답 때 띄워 둘 때", "cond": "3~5줄", "part": ".qa"}
+  ],
+  "follow": [
+   {"v": "a", "name": "지적마다 조치 결과", "look": "줄마다 지적 · 조치 · 상태(채운 원 = 끝남, 반원 = 하는 중)", "when": "지적이 적어 하나씩 답할 때", "cond": "2~4줄", "part": ".fu"},
+   {"v": "b", "name": "남은 것 먼저", "look": "왼쪽 한 칸 = 한 건 원, 오른쪽 남은 것과 기한", "when": "지적이 많고 남은 것만 설명하면 될 때", "cond": "전체 6~16건, 남은 것 2~4줄", "part": ".lf"}
   ]
  }
 }

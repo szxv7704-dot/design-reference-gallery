@@ -419,6 +419,92 @@ body{overflow:hidden;word-break:keep-all;overflow-wrap:break-word;-webkit-font-s
 .focus li p{margin:10px 0 0;font-size:calc(var(--ds-fs-label) * 1.1);line-height:1.4;color:var(--ds-on-sub)}
 .focus li small{padding-left:22px;border-left:2px solid var(--ds-on-sub);font:600 var(--ds-fs-label)/1.5 var(--ds-font-body)}
 
+/* ── 결정 요청 1 · 안 둘을 견주어 정하기: 기준(span) · 1안 · 2안 세 열 표. 권하는 안의 칸마다 .is-key, 아래에 요청 한 줄(.dc-ask) ── */
+.dc{display:flex;flex-direction:column;justify-content:center;gap:36px}
+.dc-t{display:grid;grid-template-columns:260px 1fr 1fr;column-gap:28px}
+.dc-t > *{margin:0;min-width:0;padding:20px 36px;display:flex;align-items:center;gap:16px;font:600 calc(var(--ds-fs-body) * 1.2)/1.35 var(--ds-font-body);border-bottom:2px solid var(--ds-line)}
+.dc-t > span{padding-left:0;font:600 var(--ds-fs-body)/1.35 var(--ds-font-body);color:var(--ds-sub)}
+.dc-t > h3{font:700 var(--ds-fs-h)/1.3 var(--ds-font-title);padding-top:26px;padding-bottom:26px;border-bottom:0;border-top:4px solid var(--ds-c3)}
+.dc-t > .is-key{background:var(--ds-surface);color:var(--ds-on)}
+.dc-t > h3.is-key{border-top:8px solid var(--ds-accent);padding-top:22px}
+.dc-t > h3 small{margin-left:auto;font:700 var(--ds-fs-label)/1.2 var(--ds-font-body);color:var(--ds-key);white-space:nowrap}
+.dc-ask{margin:0;display:grid;grid-template-columns:260px 1fr auto;gap:0 28px;align-items:center;font:700 var(--ds-fs-h)/1.4 var(--ds-font-title)}
+.dc-ask span{font:600 var(--ds-fs-body)/1.4 var(--ds-font-body);color:var(--ds-sub)}
+.dc-ask b{font:700 var(--ds-fs-h)/1.4 var(--ds-font-title)}
+
+/* ── 결정 요청 2 · 정해 주실 것 목록: 줄마다 번호 · 정할 것(b) + 우리 의견(p) · 기한(small). 2~4줄 ── */
+.ak{list-style:none;margin:0;padding:0;counter-reset:ak;display:flex;flex-direction:column;justify-content:center;gap:20px}
+.ak li{counter-increment:ak;background:var(--ds-surface);border-radius:var(--ds-radius);box-shadow:var(--ds-shadow);color:var(--ds-on);display:grid;grid-template-columns:80px 1.1fr 1fr 210px;gap:0 32px;align-items:center;padding:30px 40px;min-height:160px}
+.ak li::before{content:counter(ak);font:600 var(--ds-fs-num)/1 var(--ds-font-num);color:var(--ds-on-sub)}
+.ak b{font:700 var(--ds-fs-h)/1.35 var(--ds-font-title)}
+.ak p{margin:0;font-size:calc(var(--ds-fs-body) * 1.1);line-height:1.45}
+.ak p span,.ak small span{display:block;margin-bottom:6px;font:600 var(--ds-fs-label)/1.3 var(--ds-font-body);color:var(--ds-on-sub)}
+.ak small{padding-left:28px;border-left:2px solid var(--ds-on-sub);font:700 var(--ds-fs-body)/1.35 var(--ds-font-body)}
+
+/* ── 예상 질의 1 · 질문 하나에 수치로 답하기: 위 질문(.rp-q), 아래 왼쪽 답(.rp-a) · 오른쪽 근거 수치(.rp-e). 이어질 질문은 .rp-n ── */
+.rp{display:grid;grid-template-columns:1.25fr 1fr;gap:44px 64px;align-content:center;align-items:stretch}
+.rp span{font:700 var(--ds-fs-label)/1.2 var(--ds-font-body);color:var(--ds-sub)}
+.rp-q{grid-column:1 / -1;display:grid;grid-template-columns:168px 1fr;align-items:baseline;padding-bottom:36px;border-bottom:2px solid var(--ds-line)}
+.rp-q p{margin:0;font:700 var(--ds-fs-num-s)/1.35 var(--ds-font-title)}
+.rp-a{display:grid;grid-template-columns:168px 1fr;align-items:baseline;align-content:space-between;row-gap:40px}
+.rp-a p{margin:0;font:700 var(--ds-fs-h)/1.5 var(--ds-font-title)}
+.rp-a .rp-n{font:400 calc(var(--ds-fs-body) * 1.05)/1.5 var(--ds-font-body)}
+.rp-a .rp-n b{display:block;font-weight:700}
+.rp-e{background:var(--ds-surface);border-radius:var(--ds-radius);box-shadow:var(--ds-shadow);color:var(--ds-on);padding:40px 44px;display:flex;flex-direction:column;gap:26px}
+.rp-e span{color:var(--ds-on-sub)}
+.rp-e b{display:flex;align-items:baseline;gap:22px;font:600 calc(var(--ds-fs-num) * 1.4)/1 var(--ds-font-num);color:var(--ds-key);white-space:nowrap}
+.rp-e b s{text-decoration:none;font-size:var(--ds-fs-num-s);color:var(--ds-on-sub)}
+.rp-e b small{margin-left:-14px;font:600 var(--ds-fs-h)/1 var(--ds-font-body);color:var(--ds-on)}
+.rp-e p{margin:auto 0 0;font-size:var(--ds-fs-body);line-height:1.5}
+
+/* ── 예상 질의 2 · 질문 모음: 줄마다 질문(.q) · 답 한 문장(.a) · 근거 수치(b). 3~5줄 ── */
+.qa{display:flex;flex-direction:column;justify-content:center;gap:14px}
+.qa > div{display:grid;grid-template-columns:1fr 1.2fr 320px;align-items:stretch}
+.qa .qa-h{font:700 var(--ds-fs-label)/1.2 var(--ds-font-body);color:var(--ds-sub)}
+.qa .qa-h span + span{padding-left:36px}
+.qa .qr{min-height:124px}
+.qa .qr p{margin:0;padding:16px 36px;display:flex;align-items:center;font-size:calc(var(--ds-fs-body) * 1.1);line-height:1.4}
+.qa .qr .q{padding-left:0;border-top:2px solid var(--ds-line);font-weight:700}
+.qa .qr:last-child .q{border-bottom:2px solid var(--ds-line)}
+.qa .qr .a,.qa .qr > b{background:var(--ds-surface);color:var(--ds-on)}
+.qa .qr > b{display:flex;align-items:center;gap:12px;padding:16px 36px;font:600 var(--ds-fs-num-s)/1 var(--ds-font-num);white-space:nowrap}
+.qa .qr > b s{text-decoration:none;font-size:var(--ds-fs-h);color:var(--ds-on-sub)}
+.qa .qr > b small{margin-left:-6px;font:600 var(--ds-fs-sub)/1 var(--ds-font-body);color:var(--ds-on-sub)}
+
+/* ── 지적 · 조치 1 · 지적마다 조치 결과: 줄마다 지적(.q) → 조치(.a) · 상태(.st: is-done 끝남 / is-on 하는 중 / 없음 시작 전). 2~4줄 ── */
+.fu{display:flex;flex-direction:column;justify-content:center;gap:18px}
+.fu > div{display:grid;grid-template-columns:1fr 1.2fr 330px;align-items:stretch}
+.fu .fu-h{font:700 var(--ds-fs-label)/1.2 var(--ds-font-body);color:var(--ds-sub)}
+.fu .fu-h span + span{padding-left:36px}
+.fu .fr{min-height:150px}
+.fu .fr p{margin:0;padding:18px 36px;display:flex;flex-direction:column;justify-content:center;gap:8px;font-size:calc(var(--ds-fs-body) * 1.15);line-height:1.4}
+.fu .fr .q{padding-left:0;border-top:2px solid var(--ds-line);border-bottom:2px solid var(--ds-line)}
+.fu .fr .a{background:var(--ds-surface);color:var(--ds-on);font-weight:700}
+.fu .fr p small{font:400 var(--ds-fs-label)/1.4 var(--ds-font-body);color:var(--ds-sub)}
+.fu .fr .a small{color:var(--ds-on-sub)}
+.fu .st{background:var(--ds-surface);color:var(--ds-on);padding:18px 36px 18px 0;display:grid;grid-template-columns:36px 1fr;gap:4px 18px;align-content:center;align-items:center;font:700 var(--ds-fs-h)/1.2 var(--ds-font-title)}
+.fu .st small{grid-column:2;font:600 var(--ds-fs-label)/1.3 var(--ds-font-body);color:var(--ds-on-sub)}
+.fu .fr.is-key .st b{color:var(--ds-key)}
+.fu .st b{font-weight:inherit}
+/* 상태 표시: 색이 아니라 채움으로 — 채운 원 = 끝남, 반원 = 하는 중, 빈 원 = 시작 전 */
+.fu .st i,.lf-c i{display:block;box-sizing:border-box;border-radius:50%;border:4px solid currentColor}
+.fu .st i{width:36px;height:36px}
+.fu .st.is-done i,.lf-c i.is-done{background:currentColor}
+.fu .st.is-on i,.lf-c i.is-on{background:linear-gradient(90deg,currentColor 50%,transparent 50%)}
+
+/* ── 지적 · 조치 2 · 남은 것 먼저: 왼쪽 한 칸 = 한 건 원(.lf-c)과 범례, 오른쪽 남은 것 줄(ol, 기한은 small) ── */
+.lf{display:grid;grid-template-columns:1fr 1.35fr;gap:80px;align-items:center}
+.lf-c{display:grid;grid-template-columns:repeat(4,84px);gap:24px;color:var(--ds-c3)}
+.lf-c i{width:84px;height:84px;border-width:6px}
+.lf-c i:not(.is-done){color:var(--ds-accent)}
+.lf-g{margin:40px 0 0;display:flex;flex-wrap:wrap;gap:12px 36px;font-size:var(--ds-fs-body);line-height:1.4}
+.lf-g b{margin-left:8px;font:600 var(--ds-fs-h)/1 var(--ds-font-num)}
+.lf ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:20px}
+.lf li{background:var(--ds-surface);border-radius:var(--ds-radius);box-shadow:var(--ds-shadow);color:var(--ds-on);display:grid;grid-template-columns:1fr 220px;gap:0 28px;align-items:center;padding:30px 36px}
+.lf li b{font:700 var(--ds-fs-h)/1.35 var(--ds-font-title)}
+.lf li p{margin:10px 0 0;font-size:var(--ds-fs-body);line-height:1.4;color:var(--ds-on-sub)}
+.lf li small{padding-left:26px;border-left:2px solid var(--ds-on-sub);font:700 var(--ds-fs-body)/1.4 var(--ds-font-body)}
+
 /* M 스위스 그리드 — 덱 키트 v1 (deck.css 다음에 불러옴)
    국제 타이포그래피 양식(스위스 스타일): 12칸 기둥 격자, 그로테스크 한 서체, 먹 · 회색 + 빨강 한 곳, 모두 왼쪽 축에 맞춘다.
    근거: 사용자가 보낸 'Swiss Motion Graphics — Five Rules for a Poster' 화면 녹화(2026-11-29, docs/worklog.md).
